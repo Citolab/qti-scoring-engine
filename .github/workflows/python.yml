@@ -27,7 +27,7 @@ jobs:
         python-version: ['3.11', '3.15']
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: ${{ matrix.python-version }}
           enable-cache: true
@@ -53,7 +53,7 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2
       - name: Check the tag matches pyproject.toml
         run: test "pypi-v$(uv version --short)" = "$GITHUB_REF_NAME"
       - run: uv build
