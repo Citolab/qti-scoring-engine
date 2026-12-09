@@ -10,7 +10,8 @@ This is the TypeScript port of the C# [Citolab QTI Scoring Engine](https://githu
 - Reads QTI **2.x and 3.0** items and tests, and **QTI Results Reporting 2.x** assessment results.
 - Works on XML strings or DOM `Document`s. Nothing is read from or written to disk, and the
   documents you pass in are never changed.
-- One dependency, `@xmldom/xmldom`, and only outside the browser.
+- No dependencies in the browser; `@xmldom/xmldom` elsewhere, and `fflate` for reading
+  package zips in Node.
 
 ## Installation
 
@@ -109,6 +110,34 @@ const test = addTotalAndCategoryScores(testXml);
 Adds `SCORE_TOTAL`, `SCORE_TOTAL_WEIGHTED` and the same per category to the outcome
 processing of a copy of the test.
 
+## Scoring a QTI package (Node only)
+
+The port of the C# `Console.ScoringEngine`. It scores every assessment result (`*.xml`) in a
+folder with the items and the test of a QTI package, and writes the scored results to
+`<results-folder>/processed`:
+
+```bash
+npx qti-score mypackage.zip ./assessmentResults
+```
+
+The package can be a zip file or the folder it was unzipped to. Items and the test are found
+through the package's `imsmanifest.xml`. Options: `--out <folder>`, `--responses-only`,
+`--outcomes-only`, `--strip-alphanumerics`, `--verbose`, `--quiet`; `--help` lists them.
+
+The same from code, through the Node-only `/node` entry:
+
+```ts
+import { scorePackage } from '@citolab/qti-scoring-engine/node';
+
+const { outputFolder, files } = await scorePackage({
+  packagePath: 'mypackage.zip',
+  resultsFolder: './assessmentResults',
+  logger: console,
+});
+```
+
+`openPackage(path)` and `openPackageZip(bytes)` read a package without scoring anything.
+
 ## Browser and Node
 
 The package has two builds, picked by your bundler or runtime through the `exports` map:
@@ -116,6 +145,8 @@ The package has two builds, picked by your bundler or runtime through the `expor
 - **browser**: XML goes through the browser's own `DOMParser` and `XMLSerializer`. Nothing
   else is bundled.
 - **default** (Node, Deno, Bun, workers): XML goes through `@xmldom/xmldom`.
+- **`/node`**: the default build plus reading QTI packages from disk. Node only; the browser
+  build never includes it, nor its zip library (`fflate`).
 
 Both are tested on the same suite: in Node, and in Chromium, Firefox and WebKit.
 

@@ -9,7 +9,8 @@
     "outcome-processing",
     "1edtech",
     "ims",
-    "citolab"
+    "citolab",
+    "cli"
   ],
   "license": "MIT",
   "author": "Citolab",
@@ -30,9 +31,18 @@
         "default": "./dist/universal.js"
       }
     },
+    "./node": {
+      "node": {
+        "types": "./dist/node.d.ts",
+        "default": "./dist/node.js"
+      }
+    },
     "./package.json": "./package.json"
   },
   "types": "./dist/universal.d.ts",
+  "bin": {
+    "qti-score": "./dist/cli.js"
+  },
   "files": [
     "dist",
     "README.md",
@@ -53,7 +63,8 @@
     "prepublishOnly": "npm run check"
   },
   "dependencies": {
-    "@xmldom/xmldom": "^0.9.12"
+    "@xmldom/xmldom": "^0.9.12",
+    "fflate": "^0.8.4"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",

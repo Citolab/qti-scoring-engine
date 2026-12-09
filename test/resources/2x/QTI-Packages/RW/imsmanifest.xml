@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest identifier="MAN-RW_E7_4ITM" xmlns="http://www.imsglobal.org/xsd/imscp_v1p1">
+  <metadata>
+    <schema>QTIv2.1 Package</schema>
+    <schemaversion>1.0.0</schemaversion>
+  </metadata>
+  <organizations />
+  <resources>
+    <resource identifier="TST-RW_E7_4ITM" type="imsqti_test_xmlv2p1" href="Test/RW_E7_4ITM.xml">
+      <file href="Test/RW_E7_4ITM.xml" />
+    </resource>
+    <resource identifier="ITM-72757" type="imsqti_item_xmlv2p1" href="Items/72757.xml">
+      <file href="Items/72757.xml" />
+    </resource>
+    <resource identifier="ITM-72759" type="imsqti_item_xmlv2p1" href="Items/72759.xml">
+      <file href="Items/72759.xml" />
+    </resource>
+    <resource identifier="ITM-72784" type="imsqti_item_xmlv2p1" href="Items/72784.xml">
+      <file href="Items/72784.xml" />
+    </resource>
+    <resource identifier="ITM-72833" type="imsqti_item_xmlv2p1" href="Items/72833.xml">
+      <file href="Items/72833.xml" />
+    </resource>
+  </resources>
+</manifest>

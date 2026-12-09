@@ -17,6 +17,18 @@ with it and runs on both builds. This file lists where the port behaves differen
 - A custom operator is a function rather than an `ICustomOperator` class.
 - XML with a leading byte order mark is accepted, as `XDocument` does.
 
+## Console.ScoringEngine
+
+Ported as the `qti-score` command and `scorePackage()` in the `/node` entry, Node only.
+
+- Arguments only: there is no `appsettings.json`.
+- The zip is read in memory instead of being extracted to a temporary folder, and an unzipped
+  package folder works too.
+- A package without a test runs the response processing only, with a warning, where the C#
+  tool threw a NullReferenceException. `--responses-only` and `--outcomes-only` are new.
+- No "press any key" at the end; the exit code is 0 when the results were written, 1 when the
+  package or results could not be read, and 2 on wrong arguments.
+
 ## Numbers
 
 C# keeps `float` (32 bits) and `double` (64 bits) apart; JavaScript only has 64-bit numbers.

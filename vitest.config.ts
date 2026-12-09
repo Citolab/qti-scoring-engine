@@ -17,6 +17,8 @@ export default defineConfig({
         test: {
           name: 'browser',
           include: ['test/**/*.spec.ts'],
+          // reading packages from disk is Node only
+          exclude: ['test/node/**'],
           browser: {
             enabled: true,
             headless: true,
