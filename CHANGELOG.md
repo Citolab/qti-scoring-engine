@@ -1,4 +1,23 @@
-﻿## 1.6.0
+# Changelog
+
+The NuGet, npm and PyPI packages are released together, under one version. Each entry covers
+all three unless it names one.
+
+## 1.7.0 (unreleased)
+
+### Added
+
+- The engine for TypeScript and JavaScript: `@citolab/qti-scoring-engine` on npm, for the browser and Node, with the `qti-score` command for scoring a QTI package (the port of `Console.ScoringEngine`)
+- The engine for Python: `citolab-qti-scoring-engine` on PyPI, with the same `qti-score` command
+- Shared test fixtures and conformance cases: the expected scores come from the C# engine, and the tests of every package must reproduce them (`conformance/`)
+- One version for every package, released by pushing a tag `v<version>`; `scripts/version.py` sets it
+
+### Changed
+
+- NuGet: scoring is unchanged. The repository now holds the C# code in `dotnet/`, and the package readme points to the npm and PyPI packages
+- The npm preview versions 0.1.0 and 0.1.1 and the PyPI preview 0.1.0 are superseded by 1.7.0
+
+## 1.6.0
 
 ### Added
 

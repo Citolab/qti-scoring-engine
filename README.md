@@ -47,14 +47,24 @@ cd python && uv sync && uv run pytest
 
 ## Releases
 
-Each package is released on its own:
+The three packages are released together, under one version, so a version number means the
+same scoring everywhere. To release:
 
-- **NuGet**: CI publishes `Citolab.QTI.ScoringEngine` from `main` whenever the version in
-  `dotnet/Scoring/ScoringEngine.csproj` is new.
-- **npm**: CI publishes `@citolab/qti-scoring-engine` when a tag `npm-v<version>` is pushed,
-  matching the version in `typescript/package.json`.
-- **PyPI**: CI publishes `citolab-qti-scoring-engine` when a tag `pypi-v<version>` is pushed,
-  matching the version in `python/pyproject.toml`.
+1. Set the version of every package, and describe the release in [CHANGELOG.md](CHANGELOG.md):
+
+   ```bash
+   python3 scripts/version.py 1.8.0
+   ```
+
+2. Commit, then push a tag with that version:
+
+   ```bash
+   git tag v1.8.0 && git push origin v1.8.0
+   ```
+
+The tag starts the workflow of each package: it runs the tests, checks that the tag matches the
+version, and publishes to NuGet, npm and PyPI with trusted publishing. CI also fails when the
+versions of the packages differ.
 
 ## License
 

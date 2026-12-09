@@ -139,8 +139,9 @@ uv run pytest
 uv run ruff check && uv run ruff format --check && uv run mypy
 ```
 
-Releases are published from CI when a `pypi-v*` tag is pushed, such as `pypi-v0.1.0` (PyPI
-trusted publishing).
+Releases are published from CI, together with the NuGet and the other package, when a version
+tag such as `v1.7.0` is pushed; see
+[Releases](https://github.com/Citolab/qti-scoring-engine#releases).
 
 ## License
 

@@ -171,5 +171,6 @@ npm run test:all      # in Node and in the three browsers
 npm run check         # typecheck, all tests, build and package lint
 ```
 
-Releases are published from CI when an `npm-v*` tag is pushed, such as `npm-v0.1.0` (npm
-trusted publishing).
+Releases are published from CI, together with the NuGet and the other package, when a version
+tag such as `v1.7.0` is pushed; see
+[Releases](https://github.com/Citolab/qti-scoring-engine#releases).

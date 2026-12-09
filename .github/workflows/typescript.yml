@@ -1,15 +1,16 @@
 name: TypeScript
 
 # Runs when the npm package, the shared fixtures or the conformance cases change, and on a
-# release tag (npm-v1.2.3): GitHub does not apply path filters to tag pushes.
+# release tag (v1.2.3), which releases the NuGet, npm and PyPI packages together: GitHub does
+# not apply path filters to tag pushes.
 on:
   push:
     branches: [main]
-    tags: ['npm-v*']
-    paths: ['typescript/**', 'fixtures/**', 'conformance/**', '.github/workflows/typescript.yml']
+    tags: ['v*']
+    paths: ['typescript/**', 'fixtures/**', 'conformance/**', 'scripts/**', '.github/workflows/typescript.yml']
   pull_request:
     branches: [main]
-    paths: ['typescript/**', 'fixtures/**', 'conformance/**', '.github/workflows/typescript.yml']
+    paths: ['typescript/**', 'fixtures/**', 'conformance/**', 'scripts/**', '.github/workflows/typescript.yml']
 
 defaults:
   run:
@@ -27,6 +28,8 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: typescript/package-lock.json
+      # every package has the same version: scripts/version.py
+      - run: python3 ../scripts/version.py
       - run: npm ci
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run typecheck
@@ -36,13 +39,13 @@ jobs:
       - run: npm run build
       - run: npm run lint:package
 
-  # Publishes when a release tag (npm-v1.2.3) is pushed. Uses npm trusted publishing: no token
+  # Publishes when a release tag (v1.2.3) is pushed. Uses npm trusted publishing: no token
   # is stored; GitHub's OIDC token is exchanged for a short-lived one, and the package gets a
   # provenance statement. Configure the trusted publisher on npmjs.com for this workflow
   # (typescript.yml) first.
   publish:
     needs: test
-    if: startsWith(github.ref, 'refs/tags/npm-v')
+    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -54,7 +57,7 @@ jobs:
           node-version: 24
           registry-url: https://registry.npmjs.org
       - run: npm ci
-      - name: Check the tag matches package.json
-        run: test "npm-v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - name: Check the tag matches the version
+        run: python3 ../scripts/version.py --check "$GITHUB_REF_NAME"
       - run: npm run build
       - run: npm publish --access public --provenance --ignore-scripts
