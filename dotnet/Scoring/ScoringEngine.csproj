@@ -41,7 +41,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<None Include="..\citolab.jpeg">
+		<None Include="..\..\citolab.jpeg">
 			<Pack>True</Pack>
 			<PackagePath></PackagePath>
 		</None>
@@ -49,7 +49,7 @@
 			<Pack>True</Pack>
 			<PackagePath></PackagePath>
 		</None>
-		<None Include="..\LICENSE">
+		<None Include="..\..\LICENSE">
 			<Pack>True</Pack>
 			<PackagePath></PackagePath>
 		</None>
