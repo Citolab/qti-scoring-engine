@@ -55,7 +55,7 @@ is `null`. `testResults` is left out when a result has none.
 3. Check the expected values: they are what the C# engine does, which is not always what the
    QTI specification asks. Commit the case.
 4. Run the tests of every package. A package that fails the case has a bug to fix, or a
-   deliberate difference to document (for TypeScript, in `typescript/PORTING.md`).
+   deliberate difference to document (in `typescript/PORTING.md` or `python/PORTING.md`).
 
 When the C# engine changes behaviour on purpose, the C# conformance test fails until the
 generator is run again; the changed `expected` values then show the other packages what to
@@ -67,3 +67,4 @@ change.
   generator in `dotnet/Conformance/ConformanceCase.cs`.
 - TypeScript: `typescript/test/conformance.spec.ts`, in Node and in Chromium, Firefox and
   WebKit.
+- Python: `python/tests/test_conformance.py`.

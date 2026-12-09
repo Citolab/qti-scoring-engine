@@ -1,0 +1,60 @@
+name: Python
+
+# Runs when the PyPI package, the shared fixtures or the conformance cases change, and on a
+# release tag (pypi-v1.2.3): GitHub does not apply path filters to tag pushes.
+on:
+  push:
+    branches: [main]
+    tags: ['pypi-v*']
+    paths: ['python/**', 'fixtures/**', 'conformance/**', '.github/workflows/python.yml']
+  pull_request:
+    branches: [main]
+    paths: ['python/**', 'fixtures/**', 'conformance/**', '.github/workflows/python.yml']
+
+defaults:
+  run:
+    working-directory: python
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        # the oldest and the newest supported Python
+        python-version: ['3.11', '3.15']
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          python-version: ${{ matrix.python-version }}
+          enable-cache: true
+          cache-dependency-glob: python/uv.lock
+      - run: uv sync --locked
+      - run: uv run ruff check
+      - run: uv run ruff format --check
+      - run: uv run mypy
+      # the ported unit tests and the conformance cases
+      - run: uv run pytest
+      - run: uv build
+
+  # Publishes when a release tag (pypi-v1.2.3) is pushed. Uses PyPI trusted publishing: no token
+  # is stored; GitHub's OIDC token is exchanged for a short-lived one. Configure the trusted
+  # publisher on pypi.org for this workflow (python.yml) and the environment "pypi" first.
+  publish:
+    needs: test
+    if: startsWith(github.ref, 'refs/tags/pypi-v')
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+      - name: Check the tag matches pyproject.toml
+        run: test "pypi-v$(uv version --short)" = "$GITHUB_REF_NAME"
+      - run: uv build
+      - run: uv publish

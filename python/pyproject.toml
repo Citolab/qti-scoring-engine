@@ -1,0 +1,59 @@
+[project]
+name = "citolab-qti-scoring-engine"
+version = "0.1.0"
+description = "Scores QTI assessment results: response processing of QTI 2.x and 3.0 items and outcome processing of tests. Python port of Citolab.QTI.ScoringEngine."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Citolab" }]
+requires-python = ">=3.11"
+dependencies = ["lxml>=5.3"]
+keywords = ["qti", "scoring", "assessment", "ims", "1edtech", "citolab"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Education",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Education :: Testing",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/Citolab/qti-scoring-engine/tree/main/python"
+Repository = "https://github.com/Citolab/qti-scoring-engine"
+Issues = "https://github.com/Citolab/qti-scoring-engine/issues"
+
+[project.scripts]
+qti-score = "qti_scoring_engine.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8", "mypy>=1.13", "lxml-stubs>=0.5"]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/qti_scoring_engine"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# tests in subfolders import tests/helpers.py; importlib mode allows equal file names in
+# different folders
+pythonpath = ["tests"]
+addopts = "-q --import-mode=importlib"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["src"]
+check_untyped_defs = true
+warn_unused_ignores = true
