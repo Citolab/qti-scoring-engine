@@ -5,6 +5,7 @@ import {
   formatValue,
   roundToDecimals,
   roundToSignificantDigits,
+  toInt,
   tryParseFloat,
   tryParseInt,
 } from '../src/core/numbers.js';
@@ -76,5 +77,16 @@ describe('numbers behave as in the C# engine', () => {
     expect(roundToSignificantDigits(3.175, 3)).toBe(3.18);
     expect(roundToSignificantDigits(3.1749, 3)).toBe(3.17);
     expect(roundToSignificantDigits(-1234.5, 2)).toBe(-1200);
+  });
+
+  it('casts to int like (int) in .NET 9: truncating, and saturating outside the int range', () => {
+    expect(toInt(3.7)).toBe(3);
+    expect(toInt(-3.7)).toBe(-3);
+    expect(toInt(2147483647.9)).toBe(2147483647);
+    expect(toInt(1e10)).toBe(2147483647);
+    expect(toInt(-1e10)).toBe(-2147483648);
+    expect(toInt(Infinity)).toBe(2147483647);
+    expect(toInt(-Infinity)).toBe(-2147483648);
+    expect(toInt(NaN)).toBe(0);
   });
 });

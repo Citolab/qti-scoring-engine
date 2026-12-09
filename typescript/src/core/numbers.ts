@@ -83,10 +83,13 @@ export function tryParseIntLiteral(value: string | null | undefined): number | n
   return parsed >= -2147483648 && parsed <= 2147483647 ? parsed : null;
 }
 
-/** The C# (int) cast of a double: drops the fraction. */
+/**
+ * The C# (int) cast of a double: drops the fraction. Since .NET 9 the cast saturates: a value
+ * beyond the int range, infinity included, becomes int.MaxValue or int.MinValue, and NaN 0.
+ */
 export function toInt(value: number): number {
   if (Number.isNaN(value)) return 0;
-  return Math.trunc(value);
+  return Math.min(2147483647, Math.max(-2147483648, Math.trunc(value)));
 }
 
 /** Writes a number without an exponent, the way C# custom format strings do. */
