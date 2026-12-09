@@ -4,8 +4,10 @@ Scores QTI assessment results: it runs the response processing of your items and
 processing of your test, and writes the outcome variables into the assessment results it
 returns. Runs in the browser and in Node (and Deno, Bun and workers).
 
-This is the TypeScript port of the C# [Citolab QTI Scoring Engine](https://github.com/Citolab/qti-scoring-engine)
-(NuGet `Citolab.QTI.ScoringEngine`). It is ported from version 1.6.0 and runs the same test suite.
+This is the TypeScript port of the C# [Citolab QTI Scoring Engine](https://github.com/Citolab/qti-scoring-engine/tree/main/dotnet)
+(NuGet `Citolab.QTI.ScoringEngine`), in the same [repository](https://github.com/Citolab/qti-scoring-engine).
+It is ported from version 1.6.0, runs the same test suite on the same fixtures, and is checked
+against the repository's conformance cases, whose expected scores come from the C# engine.
 
 - Reads QTI **2.x and 3.0** items and tests, and **QTI Results Reporting 2.x** assessment results.
 - Works on XML strings or DOM `Document`s. Nothing is read from or written to disk, and the
@@ -156,7 +158,12 @@ See [PORTING.md](PORTING.md).
 
 ## Development
 
+The package lives in the `typescript/` folder of the repository. Its tests read the XML
+fixtures in `fixtures/` and the conformance cases in `conformance/` at the root of the
+repository, shared with the C# package.
+
 ```bash
+cd typescript
 npm install
 npx playwright install chromium firefox webkit   # once, for the browser tests
 npm test              # the suite in Node
@@ -164,4 +171,5 @@ npm run test:all      # in Node and in the three browsers
 npm run check         # typecheck, all tests, build and package lint
 ```
 
-Releases are published from CI when a `v*` tag is pushed (npm trusted publishing).
+Releases are published from CI when an `npm-v*` tag is pushed, such as `npm-v0.1.0` (npm
+trusted publishing).

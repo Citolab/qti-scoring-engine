@@ -1,0 +1,47 @@
+{
+  "description": "QTI 3 gap match, a correct and an incorrect result.",
+  "processing": "responses",
+  "items": [
+    "30/ResponseProcessing/gap-match-item.xml"
+  ],
+  "results": [
+    "30/ResponseProcessing/gap-match-result.xml",
+    "30/ResponseProcessing/gap-match-result-fout.xml"
+  ],
+  "expected": {
+    "30/ResponseProcessing/gap-match-result.xml": {
+      "itemResults": {
+        "_gap_match": {
+          "SCORE": "1",
+          "MAXSCORE": "1",
+          "RAWSCORE": "1",
+          "completionStatus": "completed"
+        }
+      },
+      "testResults": {
+        "_123": {
+          "SCORE": "65",
+          "MAXSCORE": "283",
+          "SESSION_STATE": null
+        }
+      }
+    },
+    "30/ResponseProcessing/gap-match-result-fout.xml": {
+      "itemResults": {
+        "_gap_match": {
+          "SCORE": "0",
+          "MAXSCORE": "1",
+          "RAWSCORE": "0",
+          "completionStatus": "completed"
+        }
+      },
+      "testResults": {
+        "_123": {
+          "SCORE": "65",
+          "MAXSCORE": "283",
+          "SESSION_STATE": null
+        }
+      }
+    }
+  }
+}

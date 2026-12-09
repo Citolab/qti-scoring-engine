@@ -1,0 +1,83 @@
+{
+  "description": "QTI 3 hotspot, scored with custom response processing.",
+  "processing": "responses",
+  "items": [
+    "30/ResponseProcessing/hs-workaround.xml"
+  ],
+  "results": [
+    "30/ResponseProcessing/hs-result-correct-1.xml",
+    "30/ResponseProcessing/hs-result-correct-2.xml",
+    "30/ResponseProcessing/hs-result-incorrect-1.xml",
+    "30/ResponseProcessing/hs-result-incorrect-2.xml"
+  ],
+  "expected": {
+    "30/ResponseProcessing/hs-result-correct-1.xml": {
+      "itemResults": {
+        "_111": {
+          "completionStatus": "completed",
+          "RAWSCORE_ANSWERSET1": "1",
+          "RAWSCORE_ANSWERSET2": "0",
+          "RAWSCORE_ANSWERSET3": "0",
+          "RAWSCORE_ANSWERSET4": "0",
+          "SCORE": "1"
+        }
+      },
+      "testResults": {
+        "_2c5fa3d8-7a09-4df3-8e16-3dc4135858d6": {
+          "AFNAME_DATUM": "2024-2-6"
+        }
+      }
+    },
+    "30/ResponseProcessing/hs-result-correct-2.xml": {
+      "itemResults": {
+        "_111": {
+          "completionStatus": "completed",
+          "RAWSCORE_ANSWERSET1": "1",
+          "RAWSCORE_ANSWERSET2": "0",
+          "RAWSCORE_ANSWERSET3": "0",
+          "RAWSCORE_ANSWERSET4": "0",
+          "SCORE": "1"
+        }
+      },
+      "testResults": {
+        "_2c5fa3d8-7a09-4df3-8e16-3dc4135858d6": {
+          "AFNAME_DATUM": "2024-2-6"
+        }
+      }
+    },
+    "30/ResponseProcessing/hs-result-incorrect-1.xml": {
+      "itemResults": {
+        "_111": {
+          "completionStatus": "completed",
+          "RAWSCORE_ANSWERSET1": "0",
+          "RAWSCORE_ANSWERSET2": "0",
+          "RAWSCORE_ANSWERSET3": "0",
+          "RAWSCORE_ANSWERSET4": "0",
+          "SCORE": "0"
+        }
+      },
+      "testResults": {
+        "_2c5fa3d8-7a09-4df3-8e16-3dc4135858d6": {
+          "AFNAME_DATUM": "2024-2-6"
+        }
+      }
+    },
+    "30/ResponseProcessing/hs-result-incorrect-2.xml": {
+      "itemResults": {
+        "_111": {
+          "completionStatus": "completed",
+          "RAWSCORE_ANSWERSET1": "0",
+          "RAWSCORE_ANSWERSET2": "0",
+          "RAWSCORE_ANSWERSET3": "0",
+          "RAWSCORE_ANSWERSET4": "0",
+          "SCORE": "0"
+        }
+      },
+      "testResults": {
+        "_2c5fa3d8-7a09-4df3-8e16-3dc4135858d6": {
+          "AFNAME_DATUM": "2024-2-6"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "description": "An item scored with map_response.",
+  "processing": "responses",
+  "items": [
+    "2x/ResponseProcessing/ITM-50069_Mapping.xml"
+  ],
+  "results": [
+    "2x/ResponseProcessing/AssessmentResult_Add_OutcomeVariable.xml",
+    "2x/ResponseProcessing/AssessmentResult_Mapping_A.xml",
+    "2x/ResponseProcessing/AssessmentResult_No_Candidate_Response.xml",
+    "2x/ResponseProcessing/AssessmentResult_Update_OutcomeVariable.xml"
+  ],
+  "expected": {
+    "2x/ResponseProcessing/AssessmentResult_Add_OutcomeVariable.xml": {
+      "itemResults": {
+        "ITM-50069": {
+          "completion_status": "completed",
+          "SCORE": "0"
+        },
+        "ITM-50066": {
+          "completion_status": "completed"
+        }
+      }
+    },
+    "2x/ResponseProcessing/AssessmentResult_Mapping_A.xml": {
+      "itemResults": {
+        "ITM-50069": {
+          "completion_status": "completed",
+          "SCORE": "0"
+        }
+      }
+    },
+    "2x/ResponseProcessing/AssessmentResult_No_Candidate_Response.xml": {
+      "itemResults": {
+        "ITM-50069": {
+          "completion_status": "completed",
+          "SCORE": "0"
+        }
+      },
+      "testResults": {
+        "TST-Test_toets": {}
+      }
+    },
+    "2x/ResponseProcessing/AssessmentResult_Update_OutcomeVariable.xml": {
+      "itemResults": {
+        "ITM-50069": {
+          "completion_status": "completed",
+          "SCORE": "0"
+        },
+        "ITM-50066": {
+          "completion_status": "completed",
+          "SCORE": "2"
+        }
+      }
+    }
+  }
+}

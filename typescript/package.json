@@ -16,7 +16,8 @@
   "author": "Citolab",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Citolab/qti-scoring-engine-ts.git"
+    "url": "git+https://github.com/Citolab/qti-scoring-engine.git",
+    "directory": "typescript"
   },
   "type": "module",
   "sideEffects": false,

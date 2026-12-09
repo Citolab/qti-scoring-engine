@@ -33,7 +33,7 @@ describe('ConcurrencyAndIsolationTests', () => {
 
   // The item files of the package, as the C# test lists the folder: sorted by name.
   const itemFiles = Object.keys(
-    import.meta.glob('../resources/2x/QTI-Packages/RW/Items/*.xml', { query: '?raw', import: 'default' }),
+    import.meta.glob('../../../fixtures/2x/QTI-Packages/RW/Items/*.xml', { query: '?raw', import: 'default' }),
   )
     .map((key) => key.replace(/^.*\/Items\//, ''))
     .sort();

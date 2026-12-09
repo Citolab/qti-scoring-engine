@@ -1,0 +1,28 @@
+{
+  "description": "A numeric QTI 3 item.",
+  "processing": "responses",
+  "items": [
+    "30/ResponseProcessing/e726a093-a5dd-456e-8cc4-fd987cd05438.xml"
+  ],
+  "results": [
+    "30/ResponseProcessing/result_numeric.xml"
+  ],
+  "expected": {
+    "30/ResponseProcessing/result_numeric.xml": {
+      "itemResults": {
+        "_e726a093-a5dd-456e-8cc4-fd987cd05438": {
+          "completionStatus": "completed",
+          "RAWSCORE_RESPONSE1": "1",
+          "RAWSCORE_RESPONSE2": "1",
+          "RAWSCORE_RESPONSE3": "1",
+          "SCORE": "3"
+        }
+      },
+      "testResults": {
+        "_2c5fa3d8-7a09-4df3-8e16-3dc4135858d6": {
+          "AFNAME_DATUM": "2024-2-6"
+        }
+      }
+    }
+  }
+}

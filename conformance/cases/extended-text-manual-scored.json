@@ -1,0 +1,20 @@
+{
+  "description": "An extended text item scored by a human: the engine leaves the score alone.",
+  "processing": "responses",
+  "items": [
+    "2x/ResponseProcessing/IMS-examples/extended_text.xml"
+  ],
+  "results": [
+    "2x/OutcomeProcessing/AssessmentResult_Manual_Scored.xml"
+  ],
+  "expected": {
+    "2x/OutcomeProcessing/AssessmentResult_Manual_Scored.xml": {
+      "itemResults": {
+        "extendedTextEntry": {
+          "completion_status": "completed",
+          "SCORE": "2"
+        }
+      }
+    }
+  }
+}

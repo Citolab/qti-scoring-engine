@@ -1,0 +1,21 @@
+{
+  "description": "lookupOutcomeValue with an interpolation table.",
+  "processing": "responses",
+  "items": [
+    "2x/ResponseProcessing/083-Verklanking-Speciale-Tekens.xml"
+  ],
+  "results": [
+    "2x/ResponseProcessing/AssessmentResult_Interpolation.xml"
+  ],
+  "expected": {
+    "2x/ResponseProcessing/AssessmentResult_Interpolation.xml": {
+      "itemResults": {
+        "ITM-083-Verklanking-Speciale-Tekens": {
+          "completion_status": "completed",
+          "RAW_SCORE": "1",
+          "SCORE": "8"
+        }
+      }
+    }
+  }
+}

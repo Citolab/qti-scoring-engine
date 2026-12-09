@@ -1,0 +1,131 @@
+{
+  "description": "QTI 3 gap match with two gaps, scored with custom response processing.",
+  "processing": "responses",
+  "items": [
+    "30/ResponseProcessing/2gaps-workaround.xml"
+  ],
+  "results": [
+    "30/ResponseProcessing/2gaps-result-correct-1.xml",
+    "30/ResponseProcessing/2gaps-result-correct-2.xml",
+    "30/ResponseProcessing/2gaps-result-incorrect-1.xml",
+    "30/ResponseProcessing/2gaps-result-incorrect-2.xml",
+    "30/ResponseProcessing/2gaps-result-incorrect-3.xml"
+  ],
+  "expected": {
+    "30/ResponseProcessing/2gaps-result-correct-1.xml": {
+      "itemResults": {
+        "_2gaps": {
+          "completionStatus": "completed",
+          "RAWSCORE_ANSWERSET1_RESPONSE1": "1",
+          "RAWSCORE_ANSWERSET1_RESPONSE2": "1",
+          "RAWSCORE_ANSWERSET2_RESPONSE1": "0",
+          "RAWSCORE_ANSWERSET2_RESPONSE2": "0",
+          "RAWSCORE_ANSWERSET3_RESPONSE1": "0",
+          "RAWSCORE_ANSWERSET3_RESPONSE2": "0",
+          "RAWSCORE_ANSWERSET4_RESPONSE1": "1",
+          "RAWSCORE_ANSWERSET4_RESPONSE2": "1",
+          "RAWSCORE_ANSWERSET5_RESPONSE1": "1",
+          "RAWSCORE_ANSWERSET5_RESPONSE2": "0",
+          "SCORE": "1"
+        }
+      },
+      "testResults": {
+        "_2c5fa3d8-7a09-4df3-8e16-3dc4135858d6": {
+          "AFNAME_DATUM": "2024-2-6"
+        }
+      }
+    },
+    "30/ResponseProcessing/2gaps-result-correct-2.xml": {
+      "itemResults": {
+        "_2gaps": {
+          "completionStatus": "completed",
+          "RAWSCORE_ANSWERSET1_RESPONSE1": "1",
+          "RAWSCORE_ANSWERSET1_RESPONSE2": "0",
+          "RAWSCORE_ANSWERSET2_RESPONSE1": "0",
+          "RAWSCORE_ANSWERSET2_RESPONSE2": "0",
+          "RAWSCORE_ANSWERSET3_RESPONSE1": "0",
+          "RAWSCORE_ANSWERSET3_RESPONSE2": "0",
+          "RAWSCORE_ANSWERSET4_RESPONSE1": "1",
+          "RAWSCORE_ANSWERSET4_RESPONSE2": "0",
+          "RAWSCORE_ANSWERSET5_RESPONSE1": "1",
+          "RAWSCORE_ANSWERSET5_RESPONSE2": "1",
+          "SCORE": "1"
+        }
+      },
+      "testResults": {
+        "_2c5fa3d8-7a09-4df3-8e16-3dc4135858d6": {
+          "AFNAME_DATUM": "2024-2-6"
+        }
+      }
+    },
+    "30/ResponseProcessing/2gaps-result-incorrect-1.xml": {
+      "itemResults": {
+        "_2gaps": {
+          "completionStatus": "completed",
+          "RAWSCORE_ANSWERSET1_RESPONSE1": "1",
+          "RAWSCORE_ANSWERSET1_RESPONSE2": "0",
+          "RAWSCORE_ANSWERSET2_RESPONSE1": "0",
+          "RAWSCORE_ANSWERSET2_RESPONSE2": "0",
+          "RAWSCORE_ANSWERSET3_RESPONSE1": "0",
+          "RAWSCORE_ANSWERSET3_RESPONSE2": "0",
+          "RAWSCORE_ANSWERSET4_RESPONSE1": "1",
+          "RAWSCORE_ANSWERSET4_RESPONSE2": "0",
+          "RAWSCORE_ANSWERSET5_RESPONSE1": "1",
+          "RAWSCORE_ANSWERSET5_RESPONSE2": "0",
+          "SCORE": "0"
+        }
+      },
+      "testResults": {
+        "_2c5fa3d8-7a09-4df3-8e16-3dc4135858d6": {
+          "AFNAME_DATUM": "2024-2-6"
+        }
+      }
+    },
+    "30/ResponseProcessing/2gaps-result-incorrect-2.xml": {
+      "itemResults": {
+        "_2gaps": {
+          "completionStatus": "completed",
+          "RAWSCORE_ANSWERSET1_RESPONSE1": "0",
+          "RAWSCORE_ANSWERSET1_RESPONSE2": "0",
+          "RAWSCORE_ANSWERSET2_RESPONSE1": "0",
+          "RAWSCORE_ANSWERSET2_RESPONSE2": "0",
+          "RAWSCORE_ANSWERSET3_RESPONSE1": "0",
+          "RAWSCORE_ANSWERSET3_RESPONSE2": "0",
+          "RAWSCORE_ANSWERSET4_RESPONSE1": "0",
+          "RAWSCORE_ANSWERSET4_RESPONSE2": "0",
+          "RAWSCORE_ANSWERSET5_RESPONSE1": "0",
+          "RAWSCORE_ANSWERSET5_RESPONSE2": "0",
+          "SCORE": "0"
+        }
+      },
+      "testResults": {
+        "_2c5fa3d8-7a09-4df3-8e16-3dc4135858d6": {
+          "AFNAME_DATUM": "2024-2-6"
+        }
+      }
+    },
+    "30/ResponseProcessing/2gaps-result-incorrect-3.xml": {
+      "itemResults": {
+        "_2gaps": {
+          "completionStatus": "completed",
+          "RAWSCORE_ANSWERSET1_RESPONSE1": "1",
+          "RAWSCORE_ANSWERSET1_RESPONSE2": "0",
+          "RAWSCORE_ANSWERSET2_RESPONSE1": "0",
+          "RAWSCORE_ANSWERSET2_RESPONSE2": "0",
+          "RAWSCORE_ANSWERSET3_RESPONSE1": "0",
+          "RAWSCORE_ANSWERSET3_RESPONSE2": "0",
+          "RAWSCORE_ANSWERSET4_RESPONSE1": "1",
+          "RAWSCORE_ANSWERSET4_RESPONSE2": "0",
+          "RAWSCORE_ANSWERSET5_RESPONSE1": "1",
+          "RAWSCORE_ANSWERSET5_RESPONSE2": "0",
+          "SCORE": "0"
+        }
+      },
+      "testResults": {
+        "_2c5fa3d8-7a09-4df3-8e16-3dc4135858d6": {
+          "AFNAME_DATUM": "2024-2-6"
+        }
+      }
+    }
+  }
+}

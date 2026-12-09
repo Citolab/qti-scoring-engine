@@ -9,7 +9,7 @@ import { openPackageZip, readManifest, scorePackage } from '../../src/node.js';
 import { parse } from '../../src/universal.js';
 import { getScoreForItem, getScoreForTest } from '../helpers.js';
 
-const rwFolder = path.join(path.dirname(fileURLToPath(import.meta.url)), '../resources/2x/QTI-Packages/RW');
+const rwFolder = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../../fixtures/2x/QTI-Packages/RW');
 const packageFiles = [
   'imsmanifest.xml',
   'Test/RW_E7_4ITM.xml',

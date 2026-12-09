@@ -1,0 +1,48 @@
+{
+  "description": "The RW package: four weighted items and a test with categories.",
+  "processing": "both",
+  "items": [
+    "2x/QTI-Packages/RW/Items/72757.xml",
+    "2x/QTI-Packages/RW/Items/72759.xml",
+    "2x/QTI-Packages/RW/Items/72784.xml",
+    "2x/QTI-Packages/RW/Items/72833.xml"
+  ],
+  "test": "2x/QTI-Packages/RW/Test/RW_E7_4ITM.xml",
+  "results": [
+    "2x/QTI-Packages/RW/AssessmentResults/result1.xml"
+  ],
+  "expected": {
+    "2x/QTI-Packages/RW/AssessmentResults/result1.xml": {
+      "itemResults": {
+        "ITM-72757": {
+          "ItemFunctionalType": "Regular",
+          "completionStatus": "completed",
+          "SCORE": "1"
+        },
+        "ITM-72759": {
+          "ItemFunctionalType": "Regular",
+          "completionStatus": "completed",
+          "SCORE": "1"
+        },
+        "ITM-72784": {
+          "ItemFunctionalType": "Regular",
+          "completionStatus": "completed",
+          "SCORE": "1"
+        },
+        "ITM-72833": {
+          "ItemFunctionalType": "Regular",
+          "completionStatus": "completed",
+          "SCORE": "1"
+        }
+      },
+      "testResults": {
+        "TST-RW_E7_4ITM": {
+          "SCORE": "7",
+          "SCORE_N": "4",
+          "SCORE_CATEGORY_aftrekken": "3",
+          "SCORE_CATEGORY_optellen": "4"
+        }
+      }
+    }
+  }
+}

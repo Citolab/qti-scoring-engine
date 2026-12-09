@@ -1,10 +1,13 @@
 name: .NET
 
+# Runs when the C# package, the shared fixtures or the conformance cases change.
 on:
   push:
     branches: [ main ]
+    paths: [ 'dotnet/**', 'fixtures/**', 'conformance/**', 'LICENSE', 'citolab.jpeg', '.github/workflows/dotnet.yml' ]
   pull_request:
     branches: [ main ]
+    paths: [ 'dotnet/**', 'fixtures/**', 'conformance/**', 'LICENSE', 'citolab.jpeg', '.github/workflows/dotnet.yml' ]
 
 jobs:
   build:
@@ -14,6 +17,10 @@ jobs:
     permissions:
       contents: read
       id-token: write   # required for Trusted Publishing: lets GitHub issue the OIDC token
+
+    defaults:
+      run:
+        working-directory: dotnet
 
     steps:
     - uses: actions/checkout@v7
@@ -25,6 +32,7 @@ jobs:
       run: dotnet restore
     - name: Build
       run: dotnet build --configuration Release --no-restore
+    # includes the conformance cases: their expected values must still be what this engine gives
     - name: Test
       run: dotnet test --configuration Release --no-build --verbosity normal
     - name: Pack

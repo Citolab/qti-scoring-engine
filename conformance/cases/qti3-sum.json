@@ -1,0 +1,51 @@
+{
+  "description": "A QTI 3 item that sums its outcomes.",
+  "processing": "responses",
+  "items": [
+    "30/ResponseProcessing/sum_item.xml"
+  ],
+  "results": [
+    "30/ResponseProcessing/sum_result.xml",
+    "30/ResponseProcessing/sum_result_2.xml"
+  ],
+  "expected": {
+    "30/ResponseProcessing/sum_result.xml": {
+      "itemResults": {
+        "_sum": {
+          "RAWSCORE_RESPONSE2": "1",
+          "RAWSCORE_RESPONSE3": "1",
+          "RAWSCORE_RESPONSE4": "1",
+          "SCORE": "1",
+          "MAXSCORE": "4",
+          "RAWSCORE_RESPONSE1": "1",
+          "completionStatus": "completed"
+        }
+      },
+      "testResults": {
+        "_123": {
+          "SCORE": "36",
+          "MAXSCORE": "231"
+        }
+      }
+    },
+    "30/ResponseProcessing/sum_result_2.xml": {
+      "itemResults": {
+        "_sum": {
+          "RAWSCORE_RESPONSE2": "1",
+          "RAWSCORE_RESPONSE3": "0",
+          "RAWSCORE_RESPONSE4": "0",
+          "SCORE": "0",
+          "MAXSCORE": "4",
+          "RAWSCORE_RESPONSE1": "1",
+          "completionStatus": "completed"
+        }
+      },
+      "testResults": {
+        "_8c1512a5-95f0-422e-a4b8-5a399f424606": {
+          "SCORE": "34",
+          "MAXSCORE": "231"
+        }
+      }
+    }
+  }
+}

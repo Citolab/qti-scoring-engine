@@ -49,15 +49,16 @@ export const isBrowser = platform === browserPlatform;
 /** The engine, bound to the platform of the environment. */
 export const engine = createScoringEngine(platform);
 
-const resources = import.meta.glob<string>('./resources/**/*.xml', {
+// the fixtures folder at the root of the repository, shared with the C# and Python tests
+const resources = import.meta.glob<string>('../../fixtures/**/*.xml', {
   query: '?raw',
   import: 'default',
   eager: true,
 });
 
-/** The text of a test resource, by its path below test/resources: "2x/ResponseProcessing/1004.xml". */
+/** The text of a test resource, by its path below fixtures/: "2x/ResponseProcessing/1004.xml". */
 export function loadResource(path: string): string {
-  const key = `./resources/${path.replace(/^Resources\//, '')}`;
+  const key = `../../fixtures/${path.replace(/^Resources\//, '')}`;
   const text = resources[key];
   if (text === undefined) {
     throw new Error(`Test resource not found: ${path}`);

@@ -4,6 +4,10 @@ Scores QTI assessment results: it runs the response processing of your items and
 processing of your test, and writes the outcome variables into the assessment results it
 returns.
 
+Also available for TypeScript and JavaScript, in the browser and in Node:
+[`@citolab/qti-scoring-engine`](https://github.com/Citolab/qti-scoring-engine/tree/main/typescript)
+on npm, from the same repository and checked against the same conformance cases.
+
 - Reads QTI **2.x and 3.0** items and tests, and **QTI Results Reporting 2.x** assessment results.
 - Works on `XDocument`s, so nothing is read from or written to disk.
 - Not every expression of the specification is implemented, but everything in

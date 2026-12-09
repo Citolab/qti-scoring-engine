@@ -1,0 +1,39 @@
+{
+  "description": "The IMS QTI 2 text entry example, with externally scored results.",
+  "processing": "responses",
+  "items": [
+    "2x/ResponseProcessing/IMS-examples/text_entry.xml"
+  ],
+  "results": [
+    "30/ResponseProcessing/IMS-examples/assessment_result_external_machine.xml",
+    "30/ResponseProcessing/IMS-examples/assessment_result_human.xml"
+  ],
+  "expected": {
+    "30/ResponseProcessing/IMS-examples/assessment_result_external_machine.xml": {
+      "itemResults": {
+        "textEntry": {
+          "completionStatus": "completed",
+          "SCORE": "0.5"
+        }
+      },
+      "testResults": {
+        "SAMPLE": {
+          "SCORE": "0"
+        }
+      }
+    },
+    "30/ResponseProcessing/IMS-examples/assessment_result_human.xml": {
+      "itemResults": {
+        "textEntry": {
+          "completionStatus": "completed",
+          "SCORE": "1"
+        }
+      },
+      "testResults": {
+        "SAMPLE": {
+          "SCORE": "0"
+        }
+      }
+    }
+  }
+}

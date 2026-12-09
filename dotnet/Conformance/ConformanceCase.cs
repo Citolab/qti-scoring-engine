@@ -1,0 +1,144 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text.Encodings.Web;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using System.Xml.Linq;
+using Citolab.QTI.ScoringEngine.Interfaces;
+
+namespace Citolab.QTI.ScoringEngine.Conformance
+{
+    /// <summary>
+    /// A case of the conformance suite shared by the C#, TypeScript and Python packages: fixture
+    /// files to score, how to score them, and the outcome values every engine must give. See
+    /// conformance/README.md.
+    /// </summary>
+    public class ConformanceCase
+    {
+        public static readonly JsonSerializerOptions JsonOptions = new JsonSerializerOptions
+        {
+            WriteIndented = true,
+            NewLine = "\n",
+            Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+        };
+
+        public string Name { get; private set; }
+        public string FilePath { get; private set; }
+        public JsonObject Json { get; private set; }
+
+        public JsonNode Expected => Json["expected"];
+
+        public static ConformanceCase Load(string filePath) => new ConformanceCase
+        {
+            Name = Path.GetFileNameWithoutExtension(filePath),
+            FilePath = filePath,
+            Json = JsonNode.Parse(File.ReadAllText(filePath)).AsObject(),
+        };
+
+        public static IEnumerable<ConformanceCase> LoadAll(string casesFolder) =>
+            Directory.GetFiles(casesFolder, "*.json")
+                .OrderBy(file => file, StringComparer.Ordinal)
+                .Select(Load);
+
+        /// <summary>Scores the case and returns its outcome values, by result file.</summary>
+        public JsonObject Run(string fixturesFolder)
+        {
+            XDocument load(string path) => XDocument.Load(Path.Combine(fixturesFolder, path));
+            List<string> paths(string key) =>
+                Json[key]?.AsArray().Select(node => node.GetValue<string>()).ToList() ?? new List<string>();
+
+            var resultPaths = paths("results");
+            var items = paths("items").Select(load).ToList();
+            var test = Json["test"] is JsonNode testPath ? load(testPath.GetValue<string>()) : null;
+
+            var options = new ResponseProcessingScoringsOptions();
+            if (Json["options"] is JsonObject optionsJson)
+            {
+                options.StripAlphanumericsFromNumericResponses =
+                    optionsJson["stripAlphanumericsFromNumericResponses"]?.GetValue<bool>() ?? false;
+                if (optionsJson["qtiContextFields"] is JsonObject fields)
+                {
+                    options.QtiContextFields = fields.ToDictionary(field => field.Key, field => field.Value.GetValue<string>());
+                }
+            }
+
+            var context = new ScoringContext
+            {
+                AssessmentItems = items,
+                AssessmentTest = test,
+                AssessmentmentResults = resultPaths.Select(load).ToList(),
+            };
+            var engine = new ScoringEngine();
+            var processing = Json["processing"]?.GetValue<string>() ?? "both";
+            var scored = processing switch
+            {
+                "responses" => engine.ProcessResponses(context, options),
+                "outcomes" => engine.ProcessOutcomes(context),
+                "both" => engine.ProcessResponsesAndOutcomes(context, options),
+                _ => throw new InvalidOperationException($"{Name}: unknown processing '{processing}'"),
+            };
+
+            var expected = new JsonObject();
+            for (var i = 0; i < resultPaths.Count; i++)
+            {
+                expected[resultPaths[i]] = Outcomes(scored[i]);
+            }
+            return expected;
+        }
+
+        /// <summary>The outcome variables of every item and test result, by identifier.</summary>
+        public static JsonObject Outcomes(XDocument assessmentResult)
+        {
+            JsonObject collect(string elementName)
+            {
+                var byIdentifier = new JsonObject();
+                foreach (var result in assessmentResult.Root.Elements().Where(e => e.Name.LocalName == elementName))
+                {
+                    var outcomes = new JsonObject();
+                    foreach (var outcome in result.Elements().Where(e => e.Name.LocalName == "outcomeVariable"))
+                    {
+                        outcomes[outcome.Attribute("identifier")?.Value ?? ""] = Value(outcome);
+                    }
+                    byIdentifier[result.Attribute("identifier")?.Value ?? ""] = outcomes;
+                }
+                return byIdentifier;
+            }
+
+            var json = new JsonObject { ["itemResults"] = collect("itemResult") };
+            var testResults = collect("testResult");
+            if (testResults.Count > 0)
+            {
+                json["testResults"] = testResults;
+            }
+            return json;
+        }
+
+        /// <summary>
+        /// A value as JSON: a string for a single value, an array for multiple and ordered, an
+        /// object by field identifier for a record, and null when there is no value.
+        /// </summary>
+        private static JsonNode Value(XElement outcomeVariable)
+        {
+            var values = outcomeVariable.Elements().Where(e => e.Name.LocalName == "value").ToList();
+            switch (outcomeVariable.Attribute("cardinality")?.Value)
+            {
+                case "record":
+                    var record = new JsonObject();
+                    foreach (var value in values)
+                    {
+                        record[value.Attribute("fieldIdentifier")?.Value ?? ""] = value.Value;
+                    }
+                    return record;
+                case "multiple":
+                case "ordered":
+                    return new JsonArray(values.Select(value => (JsonNode)JsonValue.Create(value.Value)).ToArray());
+                default:
+                    return values.Count == 0 ? null
+                        : values.Count == 1 ? JsonValue.Create(values[0].Value)
+                        : new JsonArray(values.Select(value => (JsonNode)JsonValue.Create(value.Value)).ToArray());
+            }
+        }
+    }
+}

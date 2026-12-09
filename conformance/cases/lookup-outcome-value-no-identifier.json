@@ -1,0 +1,21 @@
+{
+  "description": "lookupOutcomeValue whose variable has no identifier.",
+  "processing": "responses",
+  "items": [
+    "2x/ResponseProcessing/083-Verklanking-Speciale-Tekens_No_Identifier_For_Variable_In_LookupOutcomeValue.xml"
+  ],
+  "results": [
+    "2x/ResponseProcessing/AssessmentResult_Interpolation.xml"
+  ],
+  "expected": {
+    "2x/ResponseProcessing/AssessmentResult_Interpolation.xml": {
+      "itemResults": {
+        "ITM-083-Verklanking-Speciale-Tekens": {
+          "completion_status": "completed",
+          "RAW_SCORE": "1",
+          "SCORE": "0"
+        }
+      }
+    }
+  }
+}

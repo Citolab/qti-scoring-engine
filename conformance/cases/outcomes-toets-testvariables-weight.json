@@ -1,0 +1,177 @@
+{
+  "description": "Outcome processing of Test_Toets_TestVariables_Weight.xml over every result of the outcome processing fixtures.",
+  "processing": "outcomes",
+  "test": "2x/OutcomeProcessing/Test_Toets_TestVariables_Weight.xml",
+  "results": [
+    "2x/OutcomeProcessing/AssessmentResult_Add_OutcomeVariable.xml",
+    "2x/OutcomeProcessing/AssessmentResult_BaseType_Check.xml",
+    "2x/OutcomeProcessing/AssessmentResult_Correct.xml",
+    "2x/OutcomeProcessing/AssessmentResult_Incorrect.xml",
+    "2x/OutcomeProcessing/AssessmentResult_Invalid_ItemRef.xml",
+    "2x/OutcomeProcessing/AssessmentResult_Manual_Scored.xml",
+    "2x/OutcomeProcessing/AssessmentResult_Update_OutcomeVariable.xml",
+    "2x/OutcomeProcessing/AssessmentResult_Update_OutcomeVariable_With_Score.xml"
+  ],
+  "expected": {
+    "2x/OutcomeProcessing/AssessmentResult_Add_OutcomeVariable.xml": {
+      "itemResults": {
+        "ITM-SN02945": {
+          "completion_status": "completed",
+          "SCORE": "1"
+        },
+        "ITM-SN02946": {
+          "completion_status": "completed",
+          "SCORE": "1"
+        }
+      },
+      "testResults": {
+        "TST-Test_toets": {
+          "SCORE": "1",
+          "SCORE_CAT_1": "1",
+          "SCORE_CAT_2": "0",
+          "SCORE_CAT_COMBINED": "1"
+        }
+      }
+    },
+    "2x/OutcomeProcessing/AssessmentResult_BaseType_Check.xml": {
+      "itemResults": {
+        "ITM-SN02945": {
+          "completion_status": "completed",
+          "SCORE": "1"
+        },
+        "ITM-SN02946": {
+          "completion_status": "completed",
+          "SCORE": "1"
+        }
+      },
+      "testResults": {
+        "TST-Test_toets": {
+          "SCORE": "1",
+          "SCORE_CAT_1": "1",
+          "SCORE_CAT_2": "0",
+          "SCORE_CAT_COMBINED": "1"
+        }
+      }
+    },
+    "2x/OutcomeProcessing/AssessmentResult_Correct.xml": {
+      "itemResults": {
+        "ITM-SN02945": {
+          "completion_status": "completed",
+          "SCORE": "1"
+        },
+        "ITM-SN02946": {
+          "completion_status": "completed",
+          "SCORE": "1"
+        }
+      },
+      "testResults": {
+        "TST-Test_toets": {
+          "SCORE": "1",
+          "SCORE_CAT_1": "1",
+          "SCORE_CAT_2": "0",
+          "SCORE_CAT_COMBINED": "1"
+        }
+      }
+    },
+    "2x/OutcomeProcessing/AssessmentResult_Incorrect.xml": {
+      "itemResults": {
+        "ITM-SN02945": {
+          "completion_status": "completed",
+          "SCORE": "0"
+        },
+        "ITM-SN02946": {
+          "completion_status": "completed",
+          "SCORE": "0"
+        }
+      },
+      "testResults": {
+        "TST-Test_toets": {
+          "SCORE": "0",
+          "SCORE_CAT_1": "0",
+          "SCORE_CAT_2": "0",
+          "SCORE_CAT_COMBINED": "0"
+        }
+      }
+    },
+    "2x/OutcomeProcessing/AssessmentResult_Invalid_ItemRef.xml": {
+      "itemResults": {
+        "ITM-SN02940": {
+          "completion_status": "completed",
+          "SCORE": "1"
+        },
+        "ITM-SN02946": {
+          "completion_status": "completed",
+          "SCORE": "1"
+        }
+      },
+      "testResults": {
+        "TST-Test_toets": {
+          "SCORE": "0",
+          "SCORE_CAT_1": "0",
+          "SCORE_CAT_2": "0",
+          "SCORE_CAT_COMBINED": "0"
+        }
+      }
+    },
+    "2x/OutcomeProcessing/AssessmentResult_Manual_Scored.xml": {
+      "itemResults": {
+        "extendedTextEntry": {
+          "completion_status": "completed",
+          "SCORE": "2"
+        }
+      },
+      "testResults": {
+        "TST-Test_toets": {
+          "SCORE": "0",
+          "SCORE_CAT_1": "0",
+          "SCORE_CAT_2": "0",
+          "SCORE_CAT_COMBINED": "0"
+        }
+      }
+    },
+    "2x/OutcomeProcessing/AssessmentResult_Update_OutcomeVariable.xml": {
+      "itemResults": {
+        "ITM-SN02945": {
+          "completion_status": "completed",
+          "SCORE": "1"
+        },
+        "ITM-SN02946": {
+          "completion_status": "completed",
+          "SCORE": "1"
+        }
+      },
+      "testResults": {
+        "TST-Test_toets": {
+          "SCORE_TOTAL": "10",
+          "SCORE_TOTAL_WEIGHTED": "10",
+          "SCORE": "1",
+          "SCORE_CAT_1": "1",
+          "SCORE_CAT_2": "0",
+          "SCORE_CAT_COMBINED": "1"
+        }
+      }
+    },
+    "2x/OutcomeProcessing/AssessmentResult_Update_OutcomeVariable_With_Score.xml": {
+      "itemResults": {
+        "ITM-SN02945": {
+          "completion_status": "completed",
+          "SCORE": "1"
+        },
+        "ITM-SN02946": {
+          "completion_status": "completed",
+          "SCORE": "1"
+        }
+      },
+      "testResults": {
+        "TST-Test_toets": {
+          "SCORE": "1",
+          "SCORE_TOTAL": "10",
+          "SCORE_TOTAL_WEIGHTED": "10",
+          "SCORE_CAT_1": "1",
+          "SCORE_CAT_2": "0",
+          "SCORE_CAT_COMBINED": "1"
+        }
+      }
+    }
+  }
+}
