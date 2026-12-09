@@ -1,0 +1,68 @@
+{
+  "name": "@citolab/qti-scoring-engine",
+  "version": "0.1.0",
+  "description": "Scores QTI assessment results: runs the response processing of QTI 2.x/3.0 items and the outcome processing of a test. Works in the browser and in Node.",
+  "keywords": [
+    "qti",
+    "scoring",
+    "response-processing",
+    "outcome-processing",
+    "1edtech",
+    "ims",
+    "citolab"
+  ],
+  "license": "MIT",
+  "author": "Citolab",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Citolab/qti-scoring-engine-ts.git"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "browser": {
+        "types": "./dist/browser.d.ts",
+        "default": "./dist/browser.js"
+      },
+      "default": {
+        "types": "./dist/universal.d.ts",
+        "default": "./dist/universal.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/universal.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --project node",
+    "test:browser": "vitest run --project browser",
+    "test:all": "vitest run",
+    "test:watch": "vitest --project node",
+    "lint:package": "publint && attw --pack . --profile esm-only",
+    "check": "npm run typecheck && npm run test:all && npm run build && npm run lint:package",
+    "prepublishOnly": "npm run check"
+  },
+  "dependencies": {
+    "@xmldom/xmldom": "^0.9.12"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@types/node": "^26.6.11",
+    "@vitest/browser-playwright": "^5.1.2",
+    "playwright": "^1.65.2",
+    "publint": "^0.3.25",
+    "tsdown": "^0.23.9",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

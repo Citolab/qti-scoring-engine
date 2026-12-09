@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run typecheck
+      # the same specs, in Node (xmldom) and in Chromium, Firefox and WebKit (native DOMParser)
+      - run: npm run test:all
+      - run: npm run build
+      - run: npm run lint:package
+
+  # Publishes when a version tag (v1.2.3) is pushed. Uses npm trusted publishing: no token is
+  # stored; GitHub's OIDC token is exchanged for a short-lived one, and the package gets a
+  # provenance statement. Configure the trusted publisher on npmjs.com for this workflow first.
+  publish:
+    needs: test
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - name: Check the tag matches package.json
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: npm run build
+      - run: npm publish --access public --provenance --ignore-scripts
