@@ -38,6 +38,10 @@
 		<AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
 			<_Parameter1>ScoringEngine.Tests</_Parameter1>
 		</AssemblyAttribute>
+		<!-- the conformance generator evaluates the expression cases with the expression classes -->
+		<AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
+			<_Parameter1>Conformance</_Parameter1>
+		</AssemblyAttribute>
 	</ItemGroup>
 
 	<ItemGroup>

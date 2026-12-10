@@ -1,0 +1,81 @@
+{
+  "description": "String operators on their own: string match, substring and pattern match.",
+  "processing": "expressions",
+  "expressions": [
+    {
+      "description": "qti-string-match: different strings",
+      "expression": "<qti-string-match><qti-base-value base-type='string'>myanswer</qti-base-value><qti-base-value base-type='string'>correctAnswer</qti-base-value></qti-string-match>",
+      "expected": false
+    },
+    {
+      "description": "qti-string-match: the same string",
+      "expression": "<qti-string-match><qti-base-value base-type='string'>correctAnswer</qti-base-value><qti-base-value base-type='string'>correctAnswer</qti-base-value></qti-string-match>",
+      "expected": true
+    },
+    {
+      "description": "qti-string-match is case-sensitive by default",
+      "expression": "<qti-string-match><qti-base-value base-type='string'>correctAnswer</qti-base-value><qti-base-value base-type='string'>CorrectAnswer</qti-base-value></qti-string-match>",
+      "expected": false
+    },
+    {
+      "description": "qti-string-match, case-sensitive",
+      "expression": "<qti-string-match case-sensitive='true'><qti-base-value base-type='string'>correctAnswer</qti-base-value><qti-base-value base-type='string'>CorrectAnswer</qti-base-value></qti-string-match>",
+      "expected": false
+    },
+    {
+      "description": "qti-string-match, not case-sensitive",
+      "expression": "<qti-string-match case-sensitive='false'><qti-base-value base-type='string'>correctAnswer</qti-base-value><qti-base-value base-type='string'>CorrectAnswer</qti-base-value></qti-string-match>",
+      "expected": true
+    },
+    {
+      "description": "qti-string-match compares text: 1 and 1.0",
+      "expression": "<qti-string-match case-sensitive='false'><qti-base-value base-type='float'>1</qti-base-value><qti-base-value base-type='string'>1.0</qti-base-value></qti-string-match>",
+      "expected": false
+    },
+    {
+      "description": "qti-string-match compares text: 1 and 1",
+      "expression": "<qti-string-match case-sensitive='false'><qti-base-value base-type='float'>1</qti-base-value><qti-base-value base-type='string'>1</qti-base-value></qti-string-match>",
+      "expected": true
+    },
+    {
+      "description": "qti-substring: the first string is in the second",
+      "expression": "<qti-substring><qti-base-value base-type='string'>Me</qti-base-value><qti-base-value base-type='string'>TestMe!</qti-base-value></qti-substring>",
+      "expected": true
+    },
+    {
+      "description": "qti-substring: the first string is not in the second",
+      "expression": "<qti-substring><qti-base-value base-type='string'>Not</qti-base-value><qti-base-value base-type='string'>TestMe!</qti-base-value></qti-substring>",
+      "expected": false
+    },
+    {
+      "description": "qti-substring is case-sensitive by default",
+      "expression": "<qti-substring><qti-base-value base-type='string'>me</qti-base-value><qti-base-value base-type='string'>TestMe!</qti-base-value></qti-substring>",
+      "expected": false
+    },
+    {
+      "description": "qti-substring, not case-sensitive",
+      "expression": "<qti-substring case-sensitive='false'><qti-base-value base-type='string'>me</qti-base-value><qti-base-value base-type='string'>TestMe!</qti-base-value></qti-substring>",
+      "expected": true
+    },
+    {
+      "description": "qti-pattern-match matches the whole value",
+      "expression": "<qti-pattern-match pattern='[0-9]{3}'><qti-base-value base-type='string'>123</qti-base-value></qti-pattern-match>",
+      "expected": true
+    },
+    {
+      "description": "qti-pattern-match: too long",
+      "expression": "<qti-pattern-match pattern='[0-9]{3}'><qti-base-value base-type='string'>1234</qti-base-value></qti-pattern-match>",
+      "expected": false
+    },
+    {
+      "description": "qti-pattern-match: a letter",
+      "expression": "<qti-pattern-match pattern='[0-9]{3}'><qti-base-value base-type='string'>12a</qti-base-value></qti-pattern-match>",
+      "expected": false
+    },
+    {
+      "description": "qti-pattern-match with an invalid pattern is false",
+      "expression": "<qti-pattern-match pattern='[0-9'><qti-base-value base-type='string'>123</qti-base-value></qti-pattern-match>",
+      "expected": false
+    }
+  ]
+}

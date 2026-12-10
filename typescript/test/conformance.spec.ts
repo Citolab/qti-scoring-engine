@@ -1,14 +1,22 @@
 import { describe, expect, it } from 'vitest';
+import type { BaseValue } from '../src/core/model/types.js';
 import type { ResponseProcessingOptions } from '../src/core/options.js';
 import { elements, getAttributeValue, localName, rootElement, textValue } from '../src/core/xml.js';
-import { engine, loadResource } from './helpers.js';
+import {
+  createAssessmentItem,
+  engine,
+  getDefaultResponseProcessingContext,
+  getExpressionFactory,
+  loadResource,
+  parseElement,
+} from './helpers.js';
 
 /**
  * The conformance cases at the root of the repository, shared with the C# and Python packages.
  * The C# engine wrote their expected values (dotnet/Conformance); this engine must score every
  * case the same. See conformance/README.md.
  */
-interface ConformanceCase {
+interface ScoringCase {
   description: string;
   processing: 'responses' | 'outcomes' | 'both';
   items?: string[];
@@ -17,6 +25,15 @@ interface ConformanceCase {
   options?: ResponseProcessingOptions;
   expected: Record<string, unknown>;
 }
+
+/** Expressions on their own, with their results: see conformance/README.md. */
+interface ExpressionCase {
+  description: string;
+  processing: 'expressions';
+  expressions: { description: string; expression: string; expected?: unknown }[];
+}
+
+type ConformanceCase = ScoringCase | ExpressionCase;
 
 const cases = import.meta.glob<ConformanceCase>('../../conformance/cases/*.json', {
   eager: true,
@@ -60,7 +77,34 @@ function outcomes(assessmentResult: Document) {
   };
 }
 
-function run(conformanceCase: ConformanceCase): Document[] {
+/** A value as the C# generator writes it: base type, cardinality, then value, values or fields. */
+function valueJson(value: BaseValue | null): unknown {
+  if (!value) return null;
+  const json: Record<string, unknown> = { baseType: value.baseType };
+  if (value.cardinality != null) json.cardinality = value.cardinality;
+  if (value.value != null) json.value = value.value;
+  if (value.values != null) json.values = value.values;
+  if (value.fields != null) {
+    json.fields = Object.fromEntries(
+      [...value.fields.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([key, field]) => [key, valueJson(field)]),
+    );
+  }
+  return json;
+}
+
+/** An expression on its own, in the response processing of an item without declarations. */
+function evaluate(expressionXml: string): unknown {
+  const context = getDefaultResponseProcessingContext(createAssessmentItem([], null, 'ITM-EXPRESSION'));
+  const factory = getExpressionFactory();
+  const element = parseElement(expressionXml);
+  const condition = factory.getConditionExpression(element, false);
+  if (condition) return condition.execute(context);
+  const expression = factory.getValueExpression(element, false);
+  if (!expression) throw new Error(`Not an expression: ${localName(element)}`);
+  return valueJson(expression.apply(context));
+}
+
+function run(conformanceCase: ScoringCase): Document[] {
   // the fixtures as text, the way most callers pass them
   const assessmentResults = conformanceCase.results.map(loadResource);
   const assessmentItems = (conformanceCase.items ?? []).map(loadResource);
@@ -78,12 +122,22 @@ function run(conformanceCase: ConformanceCase): Document[] {
 
 describe('conformance', () => {
   const entries = Object.entries(cases).map(([path, c]) => [path.replace(/^.*\/|\.json$/g, ''), c] as const);
+  const scoring = entries.filter((entry): entry is [string, ScoringCase] => entry[1].processing !== 'expressions');
+  const expressions = entries
+    .filter((entry): entry is [string, ExpressionCase] => entry[1].processing === 'expressions')
+    .flatMap(([name, c]) => c.expressions.map((e) => [`${name}: ${e.description}`, e] as const));
 
   it('finds the cases', () => {
-    expect(entries.length).toBeGreaterThan(0);
+    expect(scoring.length).toBeGreaterThan(0);
+    expect(expressions.length).toBeGreaterThan(0);
   });
 
-  it.each(entries)('%s', (_name, conformanceCase) => {
+  it.each(expressions)('%s', (_name, entry) => {
+    expect(entry).toHaveProperty('expected');
+    expect(evaluate(entry.expression)).toEqual(entry.expected);
+  });
+
+  it.each(scoring)('%s', (_name, conformanceCase) => {
     const scored = run(conformanceCase);
     const actual = Object.fromEntries(conformanceCase.results.map((path, i) => [path, outcomes(scored[i]!)]));
     expect(actual).toEqual(conformanceCase.expected);

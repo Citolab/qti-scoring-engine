@@ -23,11 +23,10 @@ namespace ScoringEngine.Tests
         public void ScoresAsTheCaseExpects(string name)
         {
             var conformanceCase = ConformanceCase.Load(Path.Combine("Conformance", $"{name}.json"));
-            var actual = conformanceCase.Run("Resources");
+            var differences = conformanceCase.Differences(conformanceCase.WithExpectedValues("Resources")).ToList();
             Assert.True(
-                JsonNode.DeepEquals(conformanceCase.Expected, actual),
-                $"{name} scores differently than conformance/cases/{name}.json expects. Scored:\n" +
-                actual.ToJsonString(ConformanceCase.JsonOptions));
+                differences.Count == 0,
+                $"{name} differs from what conformance/cases/{name}.json expects:\n" + string.Join("\n", differences));
         }
     }
 }

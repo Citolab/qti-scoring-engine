@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Equal } from '../../../src/core/expressions/condition/equal.js';
 import {
-  getDefaultResponseProcessingContext,
   getDefaultResponseProcessingContextAndLogger,
   getExpressionFactory,
   loggedTimes,
@@ -13,51 +12,8 @@ function stringValue(value: string): string {
   return `<qti-base-value base-type="string">${value}</qti-base-value>`;
 }
 
+/** The results of qti-equal are expression cases: conformance/cases/expressions-comparison.json. */
 describe('EqualTest', () => {
-  it('IncorrectAnswer', () => {
-    // arrange
-    const context = getDefaultResponseProcessingContext(null);
-    const base1 = stringValue('1');
-    const base2 = stringValue('0');
-    const equal = new Equal();
-    const equalElement = parseElement(`<qti-equal tolerance-mode="exact">${base1}${base2}</qti-equal>`);
-    // act
-    equal.init(equalElement, getExpressionFactory());
-    const result = equal.execute(context);
-    // assert
-    expect(result).toBe(false);
-  });
-
-  it('CorrectAnswer', () => {
-    // arrange
-    const context = getDefaultResponseProcessingContext(null);
-    const base1 = stringValue('1.234');
-    const base2 = stringValue('1.234');
-    const equal = new Equal();
-    const equalElement = parseElement(`<qti-equal>${base1}${base2}</qti-equal>`);
-    // act
-    equal.init(equalElement, getExpressionFactory());
-    const result = equal.execute(context);
-
-    // assert
-    expect(result).toBe(true);
-  });
-
-  it('IncorrectAnswerDecimalPoint', () => {
-    // arrange
-    const context = getDefaultResponseProcessingContext(null);
-    const base1 = stringValue('1.234');
-    const base2 = stringValue('1,234');
-    const equal = new Equal();
-    const equalElement = parseElement(`<qti-equal>${base1}${base2}</qti-equal>`);
-    // act
-    equal.init(equalElement, getExpressionFactory());
-    const result = equal.execute(context);
-
-    // assert
-    expect(result).toBe(false);
-  });
-
   it('ErrorNoFloat', () => {
     // arrange
     const contextInfo = getDefaultResponseProcessingContextAndLogger(null);

@@ -1,0 +1,105 @@
+{
+  "description": "Container operators on their own: building, counting, searching and changing containers.",
+  "processing": "expressions",
+  "expressions": [
+    {
+      "description": "qti-multiple builds a container",
+      "expression": "<qti-multiple><qti-base-value base-type='identifier'>ChoiceA</qti-base-value><qti-base-value base-type='identifier'>ChoiceB</qti-base-value></qti-multiple>",
+      "expected": {
+        "baseType": "identifier",
+        "cardinality": "multiple",
+        "values": [
+          "ChoiceA",
+          "ChoiceB"
+        ]
+      }
+    },
+    {
+      "description": "qti-multiple flattens containers and leaves out NULL",
+      "expression": "<qti-multiple><qti-multiple><qti-base-value base-type='identifier'>ChoiceA</qti-base-value><qti-base-value base-type='identifier'>ChoiceB</qti-base-value></qti-multiple><qti-null/><qti-base-value base-type='identifier'>ChoiceC</qti-base-value></qti-multiple>",
+      "expected": {
+        "baseType": "identifier",
+        "cardinality": "multiple",
+        "values": [
+          "ChoiceA",
+          "ChoiceB",
+          "ChoiceC"
+        ]
+      }
+    },
+    {
+      "description": "qti-container-size counts the values",
+      "expression": "<qti-container-size><qti-multiple><qti-base-value base-type='identifier'>ChoiceA</qti-base-value><qti-base-value base-type='identifier'>ChoiceB</qti-base-value></qti-multiple></qti-container-size>",
+      "expected": {
+        "baseType": "integer",
+        "value": "2"
+      }
+    },
+    {
+      "description": "qti-container-size of NULL is 0",
+      "expression": "<qti-container-size><qti-null/></qti-container-size>",
+      "expected": {
+        "baseType": "integer",
+        "value": "0"
+      }
+    },
+    {
+      "description": "qti-contains finds a value",
+      "expression": "<qti-contains><qti-multiple><qti-base-value base-type='identifier'>ChoiceA</qti-base-value><qti-base-value base-type='identifier'>ChoiceB</qti-base-value></qti-multiple><qti-multiple><qti-base-value base-type='identifier'>ChoiceA</qti-base-value></qti-multiple></qti-contains>",
+      "expected": true
+    },
+    {
+      "description": "qti-contains is false when the value is not there",
+      "expression": "<qti-contains><qti-multiple><qti-base-value base-type='identifier'>ChoiceA</qti-base-value><qti-base-value base-type='identifier'>ChoiceB</qti-base-value></qti-multiple><qti-multiple><qti-base-value base-type='identifier'>ChoiceC</qti-base-value></qti-multiple></qti-contains>",
+      "expected": false
+    },
+    {
+      "description": "qti-contains needs every value of the second container",
+      "expression": "<qti-contains><qti-multiple><qti-base-value base-type='identifier'>ChoiceA</qti-base-value></qti-multiple><qti-multiple><qti-base-value base-type='identifier'>ChoiceA</qti-base-value><qti-base-value base-type='identifier'>ChoiceB</qti-base-value></qti-multiple></qti-contains>",
+      "expected": false
+    },
+    {
+      "description": "qti-contains on ordered containers finds a subsequence",
+      "expression": "<qti-contains><qti-ordered><qti-base-value base-type='identifier'>A</qti-base-value><qti-base-value base-type='identifier'>B</qti-base-value><qti-base-value base-type='identifier'>C</qti-base-value></qti-ordered><qti-ordered><qti-base-value base-type='identifier'>B</qti-base-value><qti-base-value base-type='identifier'>C</qti-base-value></qti-ordered></qti-contains>",
+      "expected": true
+    },
+    {
+      "description": "qti-contains on ordered containers needs the same order",
+      "expression": "<qti-contains><qti-ordered><qti-base-value base-type='identifier'>A</qti-base-value><qti-base-value base-type='identifier'>B</qti-base-value><qti-base-value base-type='identifier'>C</qti-base-value></qti-ordered><qti-ordered><qti-base-value base-type='identifier'>C</qti-base-value><qti-base-value base-type='identifier'>B</qti-base-value></qti-ordered></qti-contains>",
+      "expected": false
+    },
+    {
+      "description": "qti-delete removes every occurrence",
+      "expression": "<qti-delete><qti-base-value base-type='identifier'>DoorA</qti-base-value><qti-multiple><qti-base-value base-type='identifier'>DoorA</qti-base-value><qti-base-value base-type='identifier'>DoorB</qti-base-value><qti-base-value base-type='identifier'>DoorA</qti-base-value><qti-base-value base-type='identifier'>DoorC</qti-base-value></qti-multiple></qti-delete>",
+      "expected": {
+        "baseType": "identifier",
+        "cardinality": "multiple",
+        "values": [
+          "DoorB",
+          "DoorC"
+        ]
+      }
+    },
+    {
+      "description": "qti-repeat builds an ordered container",
+      "expression": "<qti-repeat number-repeats='3'><qti-base-value base-type='identifier'>A</qti-base-value><qti-base-value base-type='identifier'>B</qti-base-value></qti-repeat>",
+      "expected": {
+        "baseType": "identifier",
+        "cardinality": "ordered",
+        "values": [
+          "A",
+          "B",
+          "A",
+          "B",
+          "A",
+          "B"
+        ]
+      }
+    },
+    {
+      "description": "qti-repeat without repeats is NULL",
+      "expression": "<qti-repeat number-repeats='0'><qti-base-value base-type='identifier'>A</qti-base-value></qti-repeat>",
+      "expected": null
+    }
+  ]
+}

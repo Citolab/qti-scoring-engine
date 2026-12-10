@@ -1,0 +1,269 @@
+{
+  "description": "Math operators on their own: arithmetic, rounding, statistics, min and max.",
+  "processing": "expressions",
+  "expressions": [
+    {
+      "description": "qti-product multiplies its children",
+      "expression": "<qti-product><qti-base-value base-type='integer'>3</qti-base-value><qti-base-value base-type='integer'>50</qti-base-value></qti-product>",
+      "expected": {
+        "baseType": "float",
+        "value": "150"
+      }
+    },
+    {
+      "description": "qti-divide returns a float",
+      "expression": "<qti-divide><qti-base-value base-type='float'>10.0</qti-base-value><qti-base-value base-type='float'>2.0</qti-base-value></qti-divide>",
+      "expected": {
+        "baseType": "float",
+        "value": "5"
+      }
+    },
+    {
+      "description": "qti-divide by zero is NULL",
+      "expression": "<qti-divide><qti-base-value base-type='float'>10.0</qti-base-value><qti-base-value base-type='float'>0</qti-base-value></qti-divide>",
+      "expected": null
+    },
+    {
+      "description": "qti-integer-divide rounds down",
+      "expression": "<qti-integer-divide><qti-base-value base-type='integer'>7</qti-base-value><qti-base-value base-type='integer'>3</qti-base-value></qti-integer-divide>",
+      "expected": {
+        "baseType": "integer",
+        "value": "2"
+      }
+    },
+    {
+      "description": "qti-integer-modulus returns the remainder",
+      "expression": "<qti-integer-modulus><qti-base-value base-type='integer'>7</qti-base-value><qti-base-value base-type='integer'>3</qti-base-value></qti-integer-modulus>",
+      "expected": {
+        "baseType": "integer",
+        "value": "1"
+      }
+    },
+    {
+      "description": "qti-power raises to the power of the second child",
+      "expression": "<qti-power><qti-base-value base-type='float'>2</qti-base-value><qti-base-value base-type='float'>3</qti-base-value></qti-power>",
+      "expected": {
+        "baseType": "float",
+        "value": "8"
+      }
+    },
+    {
+      "description": "qti-round-to rounds to decimal places",
+      "expression": "<qti-round-to figures='2' rounding-mode='decimalPlaces'><qti-base-value base-type='float'>3.14159</qti-base-value></qti-round-to>",
+      "expected": {
+        "baseType": "float",
+        "value": "3.14"
+      }
+    },
+    {
+      "description": "qti-round-to rounds to significant figures",
+      "expression": "<qti-round-to figures='3' rounding-mode='significantFigures'><qti-base-value base-type='float'>3.14159</qti-base-value></qti-round-to>",
+      "expected": {
+        "baseType": "float",
+        "value": "3.14"
+      }
+    },
+    {
+      "description": "qti-truncate cuts towards zero",
+      "expression": "<qti-truncate><qti-base-value base-type='float'>6.8</qti-base-value></qti-truncate>",
+      "expected": {
+        "baseType": "integer",
+        "value": "6"
+      }
+    },
+    {
+      "description": "qti-truncate cuts a negative number towards zero",
+      "expression": "<qti-truncate><qti-base-value base-type='float'>-6.8</qti-base-value></qti-truncate>",
+      "expected": {
+        "baseType": "integer",
+        "value": "-6"
+      }
+    },
+    {
+      "description": "qti-integer-to-float changes the base type",
+      "expression": "<qti-integer-to-float><qti-base-value base-type='integer'>3</qti-base-value></qti-integer-to-float>",
+      "expected": {
+        "baseType": "float",
+        "value": "3"
+      }
+    },
+    {
+      "description": "qti-math-operator sqrt",
+      "expression": "<qti-math-operator name='sqrt'><qti-base-value base-type='float'>16</qti-base-value></qti-math-operator>",
+      "expected": {
+        "baseType": "float",
+        "value": "4"
+      }
+    },
+    {
+      "description": "qti-math-operator abs",
+      "expression": "<qti-math-operator name='abs'><qti-base-value base-type='float'>-2</qti-base-value></qti-math-operator>",
+      "expected": {
+        "baseType": "float",
+        "value": "2"
+      }
+    },
+    {
+      "description": "qti-math-operator log is the logarithm to base 10",
+      "expression": "<qti-math-operator name='log'><qti-base-value base-type='float'>1000</qti-base-value></qti-math-operator>",
+      "expected": {
+        "baseType": "float",
+        "value": "3"
+      }
+    },
+    {
+      "description": "qti-math-operator ln is the natural logarithm",
+      "expression": "<qti-math-operator name='ln'><qti-base-value base-type='float'>2.718281828459045</qti-base-value></qti-math-operator>",
+      "expected": {
+        "baseType": "float",
+        "value": "1"
+      }
+    },
+    {
+      "description": "qti-math-operator without a finite result is NULL",
+      "expression": "<qti-math-operator name='sqrt'><qti-base-value base-type='float'>-1</qti-base-value></qti-math-operator>",
+      "expected": null
+    },
+    {
+      "description": "qti-math-constant pi",
+      "expression": "<qti-math-constant name='pi'/>",
+      "expected": {
+        "baseType": "float",
+        "value": "3.141592653589793"
+      }
+    },
+    {
+      "description": "qti-math-constant e",
+      "expression": "<qti-math-constant name='e'/>",
+      "expected": {
+        "baseType": "float",
+        "value": "2.718281828459045"
+      }
+    },
+    {
+      "description": "qti-stats-operator mean",
+      "expression": "<qti-stats-operator name='mean'><qti-multiple><qti-base-value base-type='float'>2</qti-base-value><qti-base-value base-type='float'>4</qti-base-value><qti-base-value base-type='float'>9</qti-base-value></qti-multiple></qti-stats-operator>",
+      "expected": {
+        "baseType": "float",
+        "value": "5"
+      }
+    },
+    {
+      "description": "qti-stats-operator median",
+      "expression": "<qti-stats-operator name='median'><qti-multiple><qti-base-value base-type='float'>1</qti-base-value><qti-base-value base-type='float'>3</qti-base-value><qti-base-value base-type='float'>4</qti-base-value><qti-base-value base-type='float'>7</qti-base-value></qti-multiple></qti-stats-operator>",
+      "expected": {
+        "baseType": "float",
+        "value": "3.5"
+      }
+    },
+    {
+      "description": "qti-stats-operator popSD: the population standard deviation",
+      "expression": "<qti-stats-operator name='popSD'><qti-multiple><qti-base-value base-type='float'>2</qti-base-value><qti-base-value base-type='float'>4</qti-base-value><qti-base-value base-type='float'>4</qti-base-value><qti-base-value base-type='float'>4</qti-base-value><qti-base-value base-type='float'>5</qti-base-value><qti-base-value base-type='float'>5</qti-base-value><qti-base-value base-type='float'>7</qti-base-value><qti-base-value base-type='float'>9</qti-base-value></qti-multiple></qti-stats-operator>",
+      "expected": {
+        "baseType": "float",
+        "value": "2"
+      }
+    },
+    {
+      "description": "qti-stats-operator sampleSD: the sample standard deviation",
+      "expression": "<qti-stats-operator name='sampleSD'><qti-multiple><qti-base-value base-type='float'>2</qti-base-value><qti-base-value base-type='float'>4</qti-base-value><qti-base-value base-type='float'>4</qti-base-value><qti-base-value base-type='float'>5</qti-base-value><qti-base-value base-type='float'>5</qti-base-value><qti-base-value base-type='float'>7</qti-base-value></qti-multiple></qti-stats-operator>",
+      "expected": {
+        "baseType": "float",
+        "value": "1.6431676725154984"
+      }
+    },
+    {
+      "description": "qti-gcd",
+      "expression": "<qti-gcd><qti-base-value base-type='integer'>12</qti-base-value><qti-base-value base-type='integer'>18</qti-base-value><qti-base-value base-type='integer'>24</qti-base-value></qti-gcd>",
+      "expected": {
+        "baseType": "integer",
+        "value": "6"
+      }
+    },
+    {
+      "description": "qti-lcm",
+      "expression": "<qti-lcm><qti-base-value base-type='integer'>4</qti-base-value><qti-base-value base-type='integer'>6</qti-base-value></qti-lcm>",
+      "expected": {
+        "baseType": "integer",
+        "value": "12"
+      }
+    },
+    {
+      "description": "A child that is not a number makes the operator NULL",
+      "expression": "<qti-product><qti-base-value base-type='integer'>3</qti-base-value><qti-null/></qti-product>",
+      "expected": null
+    },
+    {
+      "description": "qti-round rounds 6.5 up",
+      "expression": "<qti-round><qti-base-value base-type='float'>6.5</qti-base-value></qti-round>",
+      "expected": {
+        "baseType": "float",
+        "value": "7"
+      }
+    },
+    {
+      "description": "qti-round rounds 6.8 up",
+      "expression": "<qti-round><qti-base-value base-type='float'>6.8</qti-base-value></qti-round>",
+      "expected": {
+        "baseType": "float",
+        "value": "7"
+      }
+    },
+    {
+      "description": "qti-round rounds 6.49 down",
+      "expression": "<qti-round><qti-base-value base-type='float'>6.49</qti-base-value></qti-round>",
+      "expected": {
+        "baseType": "float",
+        "value": "6"
+      }
+    },
+    {
+      "description": "qti-max of 0 and 0",
+      "expression": "<qti-max><qti-base-value base-type='float'>0</qti-base-value><qti-base-value base-type='float'>0</qti-base-value></qti-max>",
+      "expected": {
+        "baseType": "float",
+        "value": "0"
+      }
+    },
+    {
+      "description": "qti-max of 0, 1 and 0",
+      "expression": "<qti-max><qti-base-value base-type='float'>0</qti-base-value><qti-base-value base-type='float'>1</qti-base-value><qti-base-value base-type='float'>0</qti-base-value></qti-max>",
+      "expected": {
+        "baseType": "float",
+        "value": "1"
+      }
+    },
+    {
+      "description": "qti-max of 3, 1 and 2",
+      "expression": "<qti-max><qti-base-value base-type='float'>3</qti-base-value><qti-base-value base-type='float'>1</qti-base-value><qti-base-value base-type='float'>2</qti-base-value></qti-max>",
+      "expected": {
+        "baseType": "float",
+        "value": "3"
+      }
+    },
+    {
+      "description": "qti-min of 0 and 0",
+      "expression": "<qti-min><qti-base-value base-type='float'>0</qti-base-value><qti-base-value base-type='float'>0</qti-base-value></qti-min>",
+      "expected": {
+        "baseType": "float",
+        "value": "0"
+      }
+    },
+    {
+      "description": "qti-min of 2, 1 and 4",
+      "expression": "<qti-min><qti-base-value base-type='float'>2</qti-base-value><qti-base-value base-type='float'>1</qti-base-value><qti-base-value base-type='float'>4</qti-base-value></qti-min>",
+      "expected": {
+        "baseType": "float",
+        "value": "1"
+      }
+    },
+    {
+      "description": "qti-min of 3, 0 and 2",
+      "expression": "<qti-min><qti-base-value base-type='float'>3</qti-base-value><qti-base-value base-type='float'>0</qti-base-value><qti-base-value base-type='float'>2</qti-base-value></qti-min>",
+      "expected": {
+        "baseType": "float",
+        "value": "0"
+      }
+    }
+  ]
+}

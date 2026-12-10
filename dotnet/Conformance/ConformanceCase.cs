@@ -30,6 +30,9 @@ namespace Citolab.QTI.ScoringEngine.Conformance
 
         public JsonNode Expected => Json["expected"];
 
+        /// <summary>An expression case: expressions with their results instead of files to score.</summary>
+        public bool IsExpressionCase => Json["processing"]?.GetValue<string>() == "expressions";
+
         public static ConformanceCase Load(string filePath) => new ConformanceCase
         {
             Name = Path.GetFileNameWithoutExtension(filePath),
@@ -41,6 +44,53 @@ namespace Citolab.QTI.ScoringEngine.Conformance
             Directory.GetFiles(casesFolder, "*.json")
                 .OrderBy(file => file, StringComparer.Ordinal)
                 .Select(Load);
+
+        /// <summary>
+        /// The case as this engine would write it: for an expression case, the result of every
+        /// expression in its "expected"; otherwise the outcome values of every result file.
+        /// </summary>
+        public JsonObject WithExpectedValues(string fixturesFolder)
+        {
+            var json = Json.DeepClone().AsObject();
+            if (IsExpressionCase)
+            {
+                foreach (var entry in json["expressions"].AsArray().Select(node => node.AsObject()))
+                {
+                    entry["expected"] = ExpressionCase.Evaluate(entry["expression"].GetValue<string>());
+                }
+            }
+            else
+            {
+                json["expected"] = Run(fixturesFolder);
+            }
+            return json;
+        }
+
+        /// <summary>
+        /// What differs between the case and the case as this engine would write it: the
+        /// description of each expression whose result differs, or the scored outcome values.
+        /// </summary>
+        public IEnumerable<string> Differences(JsonObject withExpectedValues)
+        {
+            if (!IsExpressionCase)
+            {
+                if (!JsonNode.DeepEquals(Expected, withExpectedValues["expected"]))
+                {
+                    yield return "Scored:\n" + withExpectedValues["expected"].ToJsonString(JsonOptions);
+                }
+                yield break;
+            }
+            var expected = Json["expressions"].AsArray();
+            var actual = withExpectedValues["expressions"].AsArray();
+            for (var i = 0; i < expected.Count; i++)
+            {
+                var entry = expected[i].AsObject();
+                if (!entry.ContainsKey("expected") || !JsonNode.DeepEquals(entry["expected"], actual[i]["expected"]))
+                {
+                    yield return $"{entry["description"]}: {entry["expression"]}\n  gives {actual[i]["expected"]?.ToJsonString() ?? "null"}";
+                }
+            }
+        }
 
         /// <summary>Scores the case and returns its outcome values, by result file.</summary>
         public JsonObject Run(string fixturesFolder)

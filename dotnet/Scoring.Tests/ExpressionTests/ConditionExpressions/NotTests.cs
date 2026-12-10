@@ -14,6 +14,7 @@ using Citolab.QTI.ScoringEngine.Interfaces;
 
 namespace ScoringEngine.Tests.ExpressionsTests.ConditionExpressions
 {
+    /// <summary>The results of qti-not are expression cases: conformance/cases/expressions-logic.json.</summary>
     public class NotTests
     {
         public NotTests()
@@ -22,45 +23,6 @@ namespace ScoringEngine.Tests.ExpressionsTests.ConditionExpressions
             ReturnFalse.Init();
         }
 
-        [Fact]
-        public void IsFalse()
-        {
-            // arrange
-            var context = TestHelper.GetDefaultResponseProcessingContext(null);
-
-            var not = new Not();
-
-            var notElement = XElement.Parse("<qti-not></qti-not>");
-            notElement.Add(XElement.Parse("<returnTrue/>"));
-
-
-            // act
-            not.Init(notElement, TestHelper.GetExpressionFactory());
-            var result = not.Execute(context);
-
-            //assert
-            Assert.False(result);
-        }
-
-        [Fact]
-        public void IsTrue()
-        {
-            // arrange
-            var context = TestHelper.GetDefaultResponseProcessingContext(null);
-
-            var not = new Not();
-
-            var notElement = XElement.Parse("<qti-not></qti-not>");
-            notElement.Add(XElement.Parse("<returnFalse/>"));
-
-
-            // act
-            not.Init(notElement, TestHelper.GetExpressionFactory());
-            var result = not.Execute(context);
-
-            //assert
-            Assert.True(result);
-        }
         [Fact]
         public void ErrorTwoChilds ()
         {
@@ -74,7 +36,6 @@ namespace ScoringEngine.Tests.ExpressionsTests.ConditionExpressions
             var notElement = XElement.Parse("<qti-not></qti-not>");
             notElement.Add(XElement.Parse("<returnTrue/>"));
             notElement.Add(XElement.Parse("<returnTrue/>"));
-
 
             // act
             not.Init(notElement, TestHelper.GetExpressionFactory());

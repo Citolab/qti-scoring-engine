@@ -1,4 +1,7 @@
-"""Ported from typescript/test/expressions/condition/not.spec.ts."""
+"""Ported from typescript/test/expressions/condition/not.spec.ts.
+
+The results of qti-not are expression cases: conformance/cases/expressions-logic.json.
+"""
 
 from __future__ import annotations
 
@@ -7,7 +10,6 @@ import pytest
 from helpers import (
     ReturnFalse,
     ReturnTrue,
-    get_default_response_processing_context,
     get_default_response_processing_context_and_logger,
     get_expression_factory,
     logged_times,
@@ -20,34 +22,6 @@ from qti_scoring_engine.core.expressions.condition.not_ import Not
 def _register_return_true_and_false() -> None:
     ReturnTrue.register()
     ReturnFalse.register()
-
-
-def test_is_false() -> None:
-    # arrange
-    context = get_default_response_processing_context(None)
-    not_ = Not()
-    not_element = parse_element("<qti-not><returnTrue/></qti-not>")
-
-    # act
-    not_.init(not_element, get_expression_factory())
-    result = not_.execute(context)
-
-    # assert
-    assert result is False
-
-
-def test_is_true() -> None:
-    # arrange
-    context = get_default_response_processing_context(None)
-    not_ = Not()
-    not_element = parse_element("<qti-not><returnFalse/></qti-not>")
-
-    # act
-    not_.init(not_element, get_expression_factory())
-    result = not_.execute(context)
-
-    # assert
-    assert result is True
 
 
 def test_error_two_childs() -> None:

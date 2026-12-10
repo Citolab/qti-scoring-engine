@@ -24,13 +24,12 @@ namespace Citolab.QTI.ScoringEngine.Conformance
             foreach (var conformanceCase in ConformanceCase.LoadAll(Path.Combine(root, "conformance", "cases")))
             {
                 total++;
-                var expected = conformanceCase.Run(fixtures);
-                if (JsonNode.DeepEquals(conformanceCase.Expected, expected))
+                var updated = conformanceCase.WithExpectedValues(fixtures);
+                if (JsonNode.DeepEquals(conformanceCase.Json, updated))
                 {
                     continue;
                 }
-                conformanceCase.Json["expected"] = expected;
-                File.WriteAllText(conformanceCase.FilePath, conformanceCase.Json.ToJsonString(ConformanceCase.JsonOptions) + "\n");
+                File.WriteAllText(conformanceCase.FilePath, updated.ToJsonString(ConformanceCase.JsonOptions) + "\n");
                 Console.WriteLine($"updated {conformanceCase.Name}");
                 changed++;
             }

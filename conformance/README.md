@@ -43,9 +43,42 @@ A single value is a string, exactly as it is written in the result; `multiple` a
 values are arrays, a `record` is an object by field identifier, and an outcome without a value
 is `null`. `testResults` is left out when a result has none.
 
+## An expression case
+
+An expression case checks QTI expressions on their own, without files to score. Each
+expression is evaluated in the response processing of an item without declarations; write
+attributes in single quotes, so the XML needs no escaping in JSON.
+
+```json
+{
+  "description": "Math operators on their own.",
+  "processing": "expressions",
+  "expressions": [
+    {
+      "description": "qti-product multiplies its children",
+      "expression": "<qti-product><qti-base-value base-type='integer'>3</qti-base-value><qti-base-value base-type='integer'>50</qti-base-value></qti-product>",
+      "expected": { "baseType": "float", "value": "150" }
+    }
+  ]
+}
+```
+
+`expected` is written by the generator, as for the other cases:
+
+- a condition (`qti-match`, `qti-gt`, `qti-and`, ...) gives `true` or `false`;
+- any other expression gives `null` for NULL, or an object with the `baseType`, the
+  `cardinality` when the value has one, and then `value` for a single value, `values` for the
+  members of a container, or `fields` for a record.
+
+A value is compared as text, the way the engine writes it: `"150"` is not `"150.0"`.
+
+Keep a test in the package itself when it checks what no case can: what is logged, a random
+value, or the API of the package.
+
 ## Adding or changing a case
 
-1. Put any new XML in `fixtures/` and write the case file, with `"expected": {}`.
+1. Put any new XML in `fixtures/` and write the case file, with `"expected": {}`. In an
+   expression case, leave `expected` out of a new expression.
 2. Write the expected values with the C# engine, from the repository root:
 
    ```bash

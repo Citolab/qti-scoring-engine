@@ -11,6 +11,12 @@ from typing import Any
 import pytest
 from lxml import etree
 
+from helpers import (
+    create_assessment_item,
+    get_default_response_processing_context,
+    get_expression_factory,
+    parse_element,
+)
 from qti_scoring_engine import (
     ResponseProcessingOptions,
     process_outcomes,
@@ -21,6 +27,16 @@ from qti_scoring_engine import (
 REPOSITORY = Path(__file__).resolve().parents[2]
 FIXTURES = REPOSITORY / "fixtures"
 CASES = sorted((REPOSITORY / "conformance" / "cases").glob("*.json"))
+SCORING_CASES = [
+    path for path in CASES if json.loads(path.read_text(encoding="utf-8"))["processing"] != "expressions"
+]
+EXPRESSIONS = [
+    pytest.param(entry, id=f"{path.stem}: {entry['description']}")
+    for path in CASES
+    for case in [json.loads(path.read_text(encoding="utf-8"))]
+    if case["processing"] == "expressions"
+    for entry in case["expressions"]
+]
 
 
 def _local_name(element: etree._Element) -> str:
@@ -68,6 +84,35 @@ def _outcomes(assessment_result: etree._ElementTree) -> dict[str, Any]:
     return outcomes
 
 
+def _value(value: Any) -> Any:
+    """A value as the C# generator writes it: base type, cardinality, then value, values or fields."""
+    if value is None:
+        return None
+    json_value: dict[str, Any] = {"baseType": value.base_type}
+    if value.cardinality is not None:
+        json_value["cardinality"] = value.cardinality
+    if value.value is not None:
+        json_value["value"] = value.value
+    if value.values is not None:
+        json_value["values"] = list(value.values)
+    if value.fields is not None:
+        json_value["fields"] = {key: _value(value.fields[key]) for key in sorted(value.fields)}
+    return json_value
+
+
+def _evaluate(expression_xml: str) -> Any:
+    """An expression on its own, in the response processing of an item without declarations."""
+    context = get_default_response_processing_context(create_assessment_item([], None, "ITM-EXPRESSION"))
+    factory = get_expression_factory()
+    element = parse_element(expression_xml)
+    condition = factory.get_condition_expression(element, False)
+    if condition is not None:
+        return condition.execute(context)
+    expression = factory.get_value_expression(element, False)
+    assert expression is not None, f"Not an expression: {_local_name(element)}"
+    return _value(expression.apply(context))
+
+
 def _read(path: str) -> str:
     # the fixtures as text, the way most callers pass them
     return (FIXTURES / path).read_text(encoding="utf-8-sig")
@@ -100,10 +145,17 @@ def _run(case: dict[str, Any]) -> list[etree._ElementTree]:
 
 
 def test_finds_the_cases() -> None:
-    assert CASES
+    assert SCORING_CASES
+    assert EXPRESSIONS
 
 
-@pytest.mark.parametrize("case_file", CASES, ids=[case.stem for case in CASES])
+@pytest.mark.parametrize("entry", EXPRESSIONS)
+def test_expression(entry: dict[str, Any]) -> None:
+    assert "expected" in entry, "run the generator: dotnet run --project dotnet/Conformance"
+    assert _evaluate(entry["expression"]) == entry["expected"]
+
+
+@pytest.mark.parametrize("case_file", SCORING_CASES, ids=[case.stem for case in SCORING_CASES])
 def test_conformance(case_file: Path) -> None:
     case = json.loads(case_file.read_text(encoding="utf-8"))
     scored = _run(case)

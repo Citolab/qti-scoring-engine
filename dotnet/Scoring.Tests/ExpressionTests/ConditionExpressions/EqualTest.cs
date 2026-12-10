@@ -12,70 +12,9 @@ using Xunit;
 
 namespace ScoringEngine.Tests.ExpressionsTests.ConditionExpressions
 {
+    /// <summary>The results of qti-equal are expression cases: conformance/cases/expressions-comparison.json.</summary>
     public class EqualTest
     {
-        [Fact]
-        public void IncorrectAnswer()
-        {
-            // arrange
-            var context = TestHelper.GetDefaultResponseProcessingContext(null);
-
-            var base1 = "1".ToBaseValue();
-            var base2 = "0".ToBaseValue();
-
-            var equal = new Equal();
-            var equalElement = XElement.Parse(@"<qti-equal tolerance-mode=""exact""></qti-equal>");
-            equalElement.Add(base1.ToXElement());
-            equalElement.Add(base2.ToXElement());
-            // act
-            equal.Init(equalElement, TestHelper.GetExpressionFactory());
-            var result = equal.Execute(context);
-            //assert
-            Assert.False(result);
-        }
-
-        [Fact]
-        public void CorrectAnswer()
-        {
-            // arrange
-            var context = TestHelper.GetDefaultResponseProcessingContext(null);
-
-            var base1 = "1.234".ToBaseValue();
-            var base2 = "1.234".ToBaseValue();
-
-            var equal = new Equal();
-            var equalElement = XElement.Parse("<qti-equal></qti-equal>");
-            equalElement.Add(base1.ToXElement());
-            equalElement.Add(base2.ToXElement());
-            // act
-            equal.Init(equalElement, TestHelper.GetExpressionFactory());
-            var result = equal.Execute(context);
-
-            //assert
-            Assert.True(result);
-        }
-
-        [Fact]
-        public void IncorrectAnswerDecimalPoint()
-        {
-            // arrange
-            var context = TestHelper.GetDefaultResponseProcessingContext(null);
-
-            var base1 = "1.234".ToBaseValue();
-            var base2 = "1,234".ToBaseValue();
-
-            var equal = new Equal();
-            var equalElement = XElement.Parse("<qti-equal></qti-equal>");
-            equalElement.Add(base1.ToXElement());
-            equalElement.Add(base2.ToXElement());
-            // act
-            equal.Init(equalElement, TestHelper.GetExpressionFactory());
-            var result = equal.Execute(context);
-
-            //assert
-            Assert.False(result);
-        }
-
         [Fact]
         public void ErrorNoFloat()
         {

@@ -1,0 +1,61 @@
+{
+  "description": "Logic operators on their own. The conditions they combine are qti-gte of 1 and 1 (true) and of 0 and 1 (false).",
+  "processing": "expressions",
+  "expressions": [
+    {
+      "description": "qti-and of true and true",
+      "expression": "<qti-and><qti-gte><qti-base-value base-type='float'>1</qti-base-value><qti-base-value base-type='float'>1</qti-base-value></qti-gte><qti-gte><qti-base-value base-type='float'>1</qti-base-value><qti-base-value base-type='float'>1</qti-base-value></qti-gte></qti-and>",
+      "expected": true
+    },
+    {
+      "description": "qti-and of true and false",
+      "expression": "<qti-and><qti-gte><qti-base-value base-type='float'>1</qti-base-value><qti-base-value base-type='float'>1</qti-base-value></qti-gte><qti-gte><qti-base-value base-type='float'>0</qti-base-value><qti-base-value base-type='float'>1</qti-base-value></qti-gte></qti-and>",
+      "expected": false
+    },
+    {
+      "description": "qti-and of false and false",
+      "expression": "<qti-and><qti-gte><qti-base-value base-type='float'>0</qti-base-value><qti-base-value base-type='float'>1</qti-base-value></qti-gte><qti-gte><qti-base-value base-type='float'>0</qti-base-value><qti-base-value base-type='float'>1</qti-base-value></qti-gte></qti-and>",
+      "expected": false
+    },
+    {
+      "description": "qti-or of true and true",
+      "expression": "<qti-or><qti-gte><qti-base-value base-type='float'>1</qti-base-value><qti-base-value base-type='float'>1</qti-base-value></qti-gte><qti-gte><qti-base-value base-type='float'>1</qti-base-value><qti-base-value base-type='float'>1</qti-base-value></qti-gte></qti-or>",
+      "expected": true
+    },
+    {
+      "description": "qti-or of true and false",
+      "expression": "<qti-or><qti-gte><qti-base-value base-type='float'>1</qti-base-value><qti-base-value base-type='float'>1</qti-base-value></qti-gte><qti-gte><qti-base-value base-type='float'>0</qti-base-value><qti-base-value base-type='float'>1</qti-base-value></qti-gte></qti-or>",
+      "expected": true
+    },
+    {
+      "description": "qti-or of false and false",
+      "expression": "<qti-or><qti-gte><qti-base-value base-type='float'>0</qti-base-value><qti-base-value base-type='float'>1</qti-base-value></qti-gte><qti-gte><qti-base-value base-type='float'>0</qti-base-value><qti-base-value base-type='float'>1</qti-base-value></qti-gte></qti-or>",
+      "expected": false
+    },
+    {
+      "description": "qti-not of true",
+      "expression": "<qti-not><qti-gte><qti-base-value base-type='float'>1</qti-base-value><qti-base-value base-type='float'>1</qti-base-value></qti-gte></qti-not>",
+      "expected": false
+    },
+    {
+      "description": "qti-not of false",
+      "expression": "<qti-not><qti-gte><qti-base-value base-type='float'>0</qti-base-value><qti-base-value base-type='float'>1</qti-base-value></qti-gte></qti-not>",
+      "expected": true
+    },
+    {
+      "description": "qti-any-n is true between min and max",
+      "expression": "<qti-any-n min='2' max='3'><qti-gte><qti-base-value base-type='float'>1</qti-base-value><qti-base-value base-type='float'>1</qti-base-value></qti-gte><qti-gte><qti-base-value base-type='float'>1</qti-base-value><qti-base-value base-type='float'>1</qti-base-value></qti-gte><qti-gte><qti-base-value base-type='float'>0</qti-base-value><qti-base-value base-type='float'>1</qti-base-value></qti-gte></qti-any-n>",
+      "expected": true
+    },
+    {
+      "description": "qti-any-n is false below min",
+      "expression": "<qti-any-n min='2' max='3'><qti-gte><qti-base-value base-type='float'>1</qti-base-value><qti-base-value base-type='float'>1</qti-base-value></qti-gte><qti-gte><qti-base-value base-type='float'>0</qti-base-value><qti-base-value base-type='float'>1</qti-base-value></qti-gte><qti-gte><qti-base-value base-type='float'>0</qti-base-value><qti-base-value base-type='float'>1</qti-base-value></qti-gte></qti-any-n>",
+      "expected": false
+    },
+    {
+      "description": "qti-any-n is false above max",
+      "expression": "<qti-any-n min='1' max='2'><qti-gte><qti-base-value base-type='float'>1</qti-base-value><qti-base-value base-type='float'>1</qti-base-value></qti-gte><qti-gte><qti-base-value base-type='float'>1</qti-base-value><qti-base-value base-type='float'>1</qti-base-value></qti-gte><qti-gte><qti-base-value base-type='float'>1</qti-base-value><qti-base-value base-type='float'>1</qti-base-value></qti-gte></qti-any-n>",
+      "expected": false
+    }
+  ]
+}

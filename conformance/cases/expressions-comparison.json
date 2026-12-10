@@ -1,0 +1,146 @@
+{
+  "description": "Comparisons on their own: numbers, rounded numbers, durations, and a point inside a shape.",
+  "processing": "expressions",
+  "expressions": [
+    {
+      "description": "qti-gt: 1 > 0",
+      "expression": "<qti-gt><qti-base-value base-type='float'>1</qti-base-value><qti-base-value base-type='float'>0</qti-base-value></qti-gt>",
+      "expected": true
+    },
+    {
+      "description": "qti-gt: 0 > 1",
+      "expression": "<qti-gt><qti-base-value base-type='float'>0</qti-base-value><qti-base-value base-type='float'>1</qti-base-value></qti-gt>",
+      "expected": false
+    },
+    {
+      "description": "qti-gt: 1 > 1",
+      "expression": "<qti-gt><qti-base-value base-type='float'>1</qti-base-value><qti-base-value base-type='float'>1</qti-base-value></qti-gt>",
+      "expected": false
+    },
+    {
+      "description": "qti-gte: 1 >= 0",
+      "expression": "<qti-gte><qti-base-value base-type='float'>1</qti-base-value><qti-base-value base-type='float'>0</qti-base-value></qti-gte>",
+      "expected": true
+    },
+    {
+      "description": "qti-gte: 0 >= 1",
+      "expression": "<qti-gte><qti-base-value base-type='float'>0</qti-base-value><qti-base-value base-type='float'>1</qti-base-value></qti-gte>",
+      "expected": false
+    },
+    {
+      "description": "qti-gte: 1 >= 1",
+      "expression": "<qti-gte><qti-base-value base-type='float'>1</qti-base-value><qti-base-value base-type='float'>1</qti-base-value></qti-gte>",
+      "expected": true
+    },
+    {
+      "description": "qti-lt: 1 < 0",
+      "expression": "<qti-lt><qti-base-value base-type='float'>1</qti-base-value><qti-base-value base-type='float'>0</qti-base-value></qti-lt>",
+      "expected": false
+    },
+    {
+      "description": "qti-lt: 0 < 1",
+      "expression": "<qti-lt><qti-base-value base-type='float'>0</qti-base-value><qti-base-value base-type='float'>1</qti-base-value></qti-lt>",
+      "expected": true
+    },
+    {
+      "description": "qti-lt: 1 < 1",
+      "expression": "<qti-lt><qti-base-value base-type='float'>1</qti-base-value><qti-base-value base-type='float'>1</qti-base-value></qti-lt>",
+      "expected": false
+    },
+    {
+      "description": "qti-lte: 1 <= 0",
+      "expression": "<qti-lte><qti-base-value base-type='float'>1</qti-base-value><qti-base-value base-type='float'>0</qti-base-value></qti-lte>",
+      "expected": false
+    },
+    {
+      "description": "qti-lte: 0 <= 1",
+      "expression": "<qti-lte><qti-base-value base-type='float'>0</qti-base-value><qti-base-value base-type='float'>1</qti-base-value></qti-lte>",
+      "expected": true
+    },
+    {
+      "description": "qti-lte: 1 <= 1",
+      "expression": "<qti-lte><qti-base-value base-type='float'>1</qti-base-value><qti-base-value base-type='float'>1</qti-base-value></qti-lte>",
+      "expected": true
+    },
+    {
+      "description": "qti-equal, exact: 1 and 0",
+      "expression": "<qti-equal tolerance-mode='exact'><qti-base-value base-type='string'>1</qti-base-value><qti-base-value base-type='string'>0</qti-base-value></qti-equal>",
+      "expected": false
+    },
+    {
+      "description": "qti-equal: 1.234 and 1.234",
+      "expression": "<qti-equal><qti-base-value base-type='string'>1.234</qti-base-value><qti-base-value base-type='string'>1.234</qti-base-value></qti-equal>",
+      "expected": true
+    },
+    {
+      "description": "qti-equal: a decimal comma is not a number",
+      "expression": "<qti-equal><qti-base-value base-type='string'>1.234</qti-base-value><qti-base-value base-type='string'>1,234</qti-base-value></qti-equal>",
+      "expected": false
+    },
+    {
+      "description": "qti-equal-rounded, 2 significant figures: 3.175 and 3.183",
+      "expression": "<qti-equal-rounded rounding-mode='significantFigures' figures='2'><qti-base-value base-type='float'>3.175</qti-base-value><qti-base-value base-type='float'>3.183</qti-base-value></qti-equal-rounded>",
+      "expected": true
+    },
+    {
+      "description": "qti-equal-rounded rounds to significant figures by default",
+      "expression": "<qti-equal-rounded figures='2'><qti-base-value base-type='float'>3.175</qti-base-value><qti-base-value base-type='float'>3.183</qti-base-value></qti-equal-rounded>",
+      "expected": true
+    },
+    {
+      "description": "qti-equal-rounded, 3 significant figures: 3.175 and 3.1749",
+      "expression": "<qti-equal-rounded rounding-mode='significantFigures' figures='3'><qti-base-value base-type='float'>3.175</qti-base-value><qti-base-value base-type='float'>3.1749</qti-base-value></qti-equal-rounded>",
+      "expected": true
+    },
+    {
+      "description": "qti-equal-rounded, 2 decimal places: 1.68572 and 1.69",
+      "expression": "<qti-equal-rounded rounding-mode='decimalPlaces' figures='2'><qti-base-value base-type='float'>1.68572</qti-base-value><qti-base-value base-type='float'>1.69</qti-base-value></qti-equal-rounded>",
+      "expected": true
+    },
+    {
+      "description": "qti-equal-rounded, 2 decimal places: 1.68572 and 1.68432",
+      "expression": "<qti-equal-rounded rounding-mode='decimalPlaces' figures='2'><qti-base-value base-type='float'>1.68572</qti-base-value><qti-base-value base-type='float'>1.68432</qti-base-value></qti-equal-rounded>",
+      "expected": false
+    },
+    {
+      "description": "qti-duration-lt: 10.5 < 20",
+      "expression": "<qti-duration-lt><qti-base-value base-type='duration'>10.5</qti-base-value><qti-base-value base-type='duration'>20</qti-base-value></qti-duration-lt>",
+      "expected": true
+    },
+    {
+      "description": "qti-duration-lt: 20 < 20",
+      "expression": "<qti-duration-lt><qti-base-value base-type='duration'>20</qti-base-value><qti-base-value base-type='duration'>20</qti-base-value></qti-duration-lt>",
+      "expected": false
+    },
+    {
+      "description": "qti-duration-gte: 20 >= 20",
+      "expression": "<qti-duration-gte><qti-base-value base-type='duration'>20</qti-base-value><qti-base-value base-type='duration'>20</qti-base-value></qti-duration-gte>",
+      "expected": true
+    },
+    {
+      "description": "qti-duration-gte: 10 >= 20",
+      "expression": "<qti-duration-gte><qti-base-value base-type='duration'>10</qti-base-value><qti-base-value base-type='duration'>20</qti-base-value></qti-duration-gte>",
+      "expected": false
+    },
+    {
+      "description": "qti-inside: a point inside a circle",
+      "expression": "<qti-inside shape='circle' coords='100,100,15'><qti-base-value base-type='point'>100 105</qti-base-value></qti-inside>",
+      "expected": true
+    },
+    {
+      "description": "qti-inside: a point outside a circle",
+      "expression": "<qti-inside shape='circle' coords='100,100,15'><qti-base-value base-type='point'>200 200</qti-base-value></qti-inside>",
+      "expected": false
+    },
+    {
+      "description": "qti-inside: a point inside a rect",
+      "expression": "<qti-inside shape='rect' coords='0,0,100,100'><qti-base-value base-type='point'>50 50</qti-base-value></qti-inside>",
+      "expected": true
+    },
+    {
+      "description": "qti-inside: a point outside a rect",
+      "expression": "<qti-inside shape='rect' coords='0,0,100,100'><qti-base-value base-type='point'>150 50</qti-base-value></qti-inside>",
+      "expected": false
+    }
+  ]
+}
