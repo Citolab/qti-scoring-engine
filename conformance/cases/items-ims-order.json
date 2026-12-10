@@ -1,0 +1,100 @@
+{
+  "description": "Order interaction: 2x/ResponseProcessing/IMS-examples/order.xml.",
+  "processing": "responses",
+  "items": [
+    "2x/ResponseProcessing/IMS-examples/order.xml"
+  ],
+  "candidates": [
+    {
+      "description": "Correct: RESPONSE [DriverC, DriverA, DriverB]",
+      "responses": {
+        "order": {
+          "RESPONSE": {
+            "baseType": "identifier",
+            "cardinality": "ordered",
+            "values": [
+              "DriverC",
+              "DriverA",
+              "DriverB"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "order": {
+            "SCORE": "1"
+          }
+        }
+      }
+    },
+    {
+      "description": "Incorrect: RESPONSE [DriverA, DriverC, DriverB]",
+      "responses": {
+        "order": {
+          "RESPONSE": {
+            "baseType": "identifier",
+            "cardinality": "ordered",
+            "values": [
+              "DriverA",
+              "DriverC",
+              "DriverB"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "order": {
+            "SCORE": "0"
+          }
+        }
+      }
+    },
+    {
+      "description": "Incorrect3: RESPONSE [DriverA, DriverA, DriverA]",
+      "responses": {
+        "order": {
+          "RESPONSE": {
+            "baseType": "identifier",
+            "cardinality": "ordered",
+            "values": [
+              "DriverA",
+              "DriverA",
+              "DriverA"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "order": {
+            "SCORE": "0"
+          }
+        }
+      }
+    },
+    {
+      "description": "Incorrect2: RESPONSE [DriverA, DriverB]",
+      "responses": {
+        "order": {
+          "RESPONSE": {
+            "baseType": "identifier",
+            "cardinality": "ordered",
+            "values": [
+              "DriverA",
+              "DriverB"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "order": {
+            "SCORE": "0"
+          }
+        }
+      }
+    }
+  ]
+}

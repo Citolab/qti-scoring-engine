@@ -1,0 +1,55 @@
+{
+  "description": "Order interaction: 2x/ResponseProcessing/IMS-examples/order_partial_scoring.xml.",
+  "processing": "responses",
+  "items": [
+    "2x/ResponseProcessing/IMS-examples/order_partial_scoring.xml"
+  ],
+  "candidates": [
+    {
+      "description": "Correct partial scoring: RESPONSE [DriverC, DriverB, DriverA]",
+      "responses": {
+        "orderPartialScoring": {
+          "RESPONSE": {
+            "baseType": "identifier",
+            "cardinality": "ordered",
+            "values": [
+              "DriverC",
+              "DriverB",
+              "DriverA"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "orderPartialScoring": {
+            "SCORE": "1"
+          }
+        }
+      }
+    },
+    {
+      "description": "Correct partial scoring incorrect: RESPONSE [DriverA, DriverB, DriverC]",
+      "responses": {
+        "orderPartialScoring": {
+          "RESPONSE": {
+            "baseType": "identifier",
+            "cardinality": "ordered",
+            "values": [
+              "DriverA",
+              "DriverB",
+              "DriverC"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "orderPartialScoring": {
+            "SCORE": "0"
+          }
+        }
+      }
+    }
+  ]
+}

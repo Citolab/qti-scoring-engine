@@ -21,9 +21,25 @@ interface ScoringCase {
   processing: 'responses' | 'outcomes' | 'both';
   items?: string[];
   test?: string;
-  results: string[];
+  /** Result files to score, or candidates whose responses are in the case. */
+  results?: string[];
+  candidates?: Candidate[];
   options?: ResponseProcessingOptions;
-  expected: Record<string, unknown>;
+  expected?: Record<string, unknown>;
+}
+
+interface ResponseJson {
+  baseType: string;
+  cardinality: string;
+  value?: string | null;
+  values?: string[];
+}
+
+/** A candidate's responses by item and response identifier, with the outcome values they score. */
+interface Candidate {
+  description: string;
+  responses: Record<string, Record<string, ResponseJson>>;
+  expected?: unknown;
 }
 
 /** Expressions on their own, with their results: see conformance/README.md. */
@@ -104,9 +120,26 @@ function evaluate(expressionXml: string): unknown {
   return valueJson(expression.apply(context));
 }
 
-function run(conformanceCase: ScoringCase): Document[] {
+function escapeXml(text: string): string {
+  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+/** The assessment result of a candidate, as the C# generator builds it (CandidateResult). */
+function candidateResult(responses: Candidate['responses']): string {
+  const itemResults = Object.entries(responses).map(([item, variables]) => {
+    const responseVariables = Object.entries(variables).map(([identifier, variable]) => {
+      const values = variable.values ?? (variable.value != null ? [variable.value] : []);
+      const valueElements = values.map((value) => `<value>${escapeXml(value)}</value>`).join('');
+      return `<responseVariable identifier="${identifier}" cardinality="${variable.cardinality}" baseType="${variable.baseType}"><candidateResponse>${valueElements}</candidateResponse></responseVariable>`;
+    });
+    return `<itemResult identifier="${item}" sessionStatus="final">${responseVariables.join('')}</itemResult>`;
+  });
+  return `<assessmentResult xmlns="http://www.imsglobal.org/xsd/imsqti_result_v2p2"><context sourcedId="900001"/>${itemResults.join('')}</assessmentResult>`;
+}
+
+function run(conformanceCase: ScoringCase, results?: string[]): Document[] {
   // the fixtures as text, the way most callers pass them
-  const assessmentResults = conformanceCase.results.map(loadResource);
+  const assessmentResults = results ?? (conformanceCase.results ?? []).map(loadResource);
   const assessmentItems = (conformanceCase.items ?? []).map(loadResource);
   const assessmentTest = conformanceCase.test ? loadResource(conformanceCase.test) : null;
   const options = conformanceCase.options ?? null;
@@ -122,7 +155,11 @@ function run(conformanceCase: ScoringCase): Document[] {
 
 describe('conformance', () => {
   const entries = Object.entries(cases).map(([path, c]) => [path.replace(/^.*\/|\.json$/g, ''), c] as const);
-  const scoring = entries.filter((entry): entry is [string, ScoringCase] => entry[1].processing !== 'expressions');
+  const scoringCases = entries.filter((entry): entry is [string, ScoringCase] => entry[1].processing !== 'expressions');
+  const scoring = scoringCases.filter(([, c]) => !c.candidates);
+  const candidates = scoringCases.flatMap(([name, c]) =>
+    (c.candidates ?? []).map((candidate) => [`${name}: ${candidate.description}`, c, candidate] as const),
+  );
   const expressions = entries
     .filter((entry): entry is [string, ExpressionCase] => entry[1].processing === 'expressions')
     .flatMap(([name, c]) => c.expressions.map((e) => [`${name}: ${e.description}`, e] as const));
@@ -130,6 +167,13 @@ describe('conformance', () => {
   it('finds the cases', () => {
     expect(scoring.length).toBeGreaterThan(0);
     expect(expressions.length).toBeGreaterThan(0);
+    expect(candidates.length).toBeGreaterThan(0);
+  });
+
+  it.each(candidates)('%s', (_name, conformanceCase, candidate) => {
+    expect(candidate).toHaveProperty('expected');
+    const [scored] = run(conformanceCase, [candidateResult(candidate.responses)]);
+    expect(outcomes(scored!)).toEqual(candidate.expected);
   });
 
   it.each(expressions)('%s', (_name, entry) => {
@@ -139,7 +183,7 @@ describe('conformance', () => {
 
   it.each(scoring)('%s', (_name, conformanceCase) => {
     const scored = run(conformanceCase);
-    const actual = Object.fromEntries(conformanceCase.results.map((path, i) => [path, outcomes(scored[i]!)]));
+    const actual = Object.fromEntries((conformanceCase.results ?? []).map((path, i) => [path, outcomes(scored[i]!)]));
     expect(actual).toEqual(conformanceCase.expected);
   });
 });

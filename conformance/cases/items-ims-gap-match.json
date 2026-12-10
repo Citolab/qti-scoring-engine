@@ -1,0 +1,88 @@
+{
+  "description": "Gap match interaction: 2x/ResponseProcessing/IMS-examples/gap_match.xml.",
+  "processing": "responses",
+  "items": [
+    "2x/ResponseProcessing/IMS-examples/gap_match.xml"
+  ],
+  "candidates": [
+    {
+      "description": "Missing: no response",
+      "responses": {
+        "gapMatch": {}
+      },
+      "expected": {
+        "itemResults": {
+          "gapMatch": {
+            "SCORE": "0"
+          }
+        }
+      }
+    },
+    {
+      "description": "Incorrect: RESPONSE [A G1, Sp G2]",
+      "responses": {
+        "gapMatch": {
+          "RESPONSE": {
+            "baseType": "directedPair",
+            "cardinality": "multiple",
+            "values": [
+              "A G1",
+              "Sp G2"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "gapMatch": {
+            "SCORE": "0"
+          }
+        }
+      }
+    },
+    {
+      "description": "Correct: RESPONSE [W G1, Su G2]",
+      "responses": {
+        "gapMatch": {
+          "RESPONSE": {
+            "baseType": "directedPair",
+            "cardinality": "multiple",
+            "values": [
+              "W G1",
+              "Su G2"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "gapMatch": {
+            "SCORE": "3"
+          }
+        }
+      }
+    },
+    {
+      "description": "Party correct: RESPONSE [Sp G1, Su G2]",
+      "responses": {
+        "gapMatch": {
+          "RESPONSE": {
+            "baseType": "directedPair",
+            "cardinality": "multiple",
+            "values": [
+              "Sp G1",
+              "Su G2"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "gapMatch": {
+            "SCORE": "1"
+          }
+        }
+      }
+    }
+  ]
+}

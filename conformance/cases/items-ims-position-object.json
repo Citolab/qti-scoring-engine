@@ -1,0 +1,123 @@
+{
+  "description": "Position object interaction: 2x/ResponseProcessing/IMS-examples/position_object.xml.",
+  "processing": "responses",
+  "items": [
+    "2x/ResponseProcessing/IMS-examples/position_object.xml"
+  ],
+  "candidates": [
+    {
+      "description": "Incorrect: RESPONSE [0 0, 0 0, 0 0]",
+      "responses": {
+        "positionObjects": {
+          "RESPONSE": {
+            "baseType": "point",
+            "cardinality": "multiple",
+            "values": [
+              "0 0",
+              "0 0",
+              "0 0"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "positionObjects": {
+            "SCORE": "0"
+          }
+        }
+      }
+    },
+    {
+      "description": "Partly correct: RESPONSE [118 184, 150 235]",
+      "responses": {
+        "positionObjects": {
+          "RESPONSE": {
+            "baseType": "point",
+            "cardinality": "multiple",
+            "values": [
+              "118 184",
+              "150 235"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "positionObjects": {
+            "SCORE": "2"
+          }
+        }
+      }
+    },
+    {
+      "description": "Correct: RESPONSE [118 184, 150 235, 96 114]",
+      "responses": {
+        "positionObjects": {
+          "RESPONSE": {
+            "baseType": "point",
+            "cardinality": "multiple",
+            "values": [
+              "118 184",
+              "150 235",
+              "96 114"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "positionObjects": {
+            "SCORE": "3"
+          }
+        }
+      }
+    },
+    {
+      "description": "One just outside its radius partly correct: RESPONSE [118 184, 150 235, 109 114]",
+      "responses": {
+        "positionObjects": {
+          "RESPONSE": {
+            "baseType": "point",
+            "cardinality": "multiple",
+            "values": [
+              "118 184",
+              "150 235",
+              "109 114"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "positionObjects": {
+            "SCORE": "2"
+          }
+        }
+      }
+    },
+    {
+      "description": "Off centre but inside correct: RESPONSE [126 184, 158 235, 104 114]",
+      "responses": {
+        "positionObjects": {
+          "RESPONSE": {
+            "baseType": "point",
+            "cardinality": "multiple",
+            "values": [
+              "126 184",
+              "158 235",
+              "104 114"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "positionObjects": {
+            "SCORE": "3"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "description": "Hottext interaction: 2x/ResponseProcessing/IMS-examples/hottext.xml.",
+  "processing": "responses",
+  "items": [
+    "2x/ResponseProcessing/IMS-examples/hottext.xml"
+  ],
+  "candidates": [
+    {
+      "description": "Missing: no response",
+      "responses": {
+        "IMS00004_StemError": {}
+      },
+      "expected": {
+        "itemResults": {
+          "IMS00004_StemError": {
+            "SCORE": "0"
+          }
+        }
+      }
+    },
+    {
+      "description": "Correct: RESPONSE B",
+      "responses": {
+        "IMS00004_StemError": {
+          "RESPONSE": {
+            "baseType": "identifier",
+            "cardinality": "single",
+            "value": "B"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "IMS00004_StemError": {
+            "SCORE": "1"
+          }
+        }
+      }
+    },
+    {
+      "description": "Incorrect: RESPONSE C",
+      "responses": {
+        "IMS00004_StemError": {
+          "RESPONSE": {
+            "baseType": "identifier",
+            "cardinality": "single",
+            "value": "C"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "IMS00004_StemError": {
+            "SCORE": "0"
+          }
+        }
+      }
+    }
+  ]
+}

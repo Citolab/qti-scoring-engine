@@ -1,0 +1,85 @@
+{
+  "description": "Text entry with a float response.: 2x/ResponseProcessing/210091-CustomOperator.xml.",
+  "processing": "responses",
+  "items": [
+    "2x/ResponseProcessing/210091-CustomOperator.xml"
+  ],
+  "candidates": [
+    {
+      "description": "Correct custom interaction point: RESPONSE 0.63",
+      "responses": {
+        "ITM-210091": {
+          "RESPONSE": {
+            "baseType": "float",
+            "cardinality": "single",
+            "value": "0.63"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "ITM-210091": {
+            "SCORE": "1"
+          }
+        }
+      }
+    },
+    {
+      "description": "Correct custom interaction comma: RESPONSE 0,63",
+      "responses": {
+        "ITM-210091": {
+          "RESPONSE": {
+            "baseType": "float",
+            "cardinality": "single",
+            "value": "0,63"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "ITM-210091": {
+            "SCORE": "1"
+          }
+        }
+      }
+    },
+    {
+      "description": "Incorrect custom interaction comma: RESPONSE 0,6301",
+      "responses": {
+        "ITM-210091": {
+          "RESPONSE": {
+            "baseType": "float",
+            "cardinality": "single",
+            "value": "0,6301"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "ITM-210091": {
+            "SCORE": "0"
+          }
+        }
+      }
+    },
+    {
+      "description": "Correct custom interaction comma2: RESPONSE 0,6300",
+      "responses": {
+        "ITM-210091": {
+          "RESPONSE": {
+            "baseType": "float",
+            "cardinality": "single",
+            "value": "0,6300"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "ITM-210091": {
+            "SCORE": "1"
+          }
+        }
+      }
+    }
+  ]
+}

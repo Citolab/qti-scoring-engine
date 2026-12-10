@@ -1,0 +1,96 @@
+{
+  "description": "Graphic associate interaction: 2x/ResponseProcessing/IMS-examples/graphic_associate.xml.",
+  "processing": "responses",
+  "items": [
+    "2x/ResponseProcessing/IMS-examples/graphic_associate.xml"
+  ],
+  "candidates": [
+    {
+      "description": "Incorrect: RESPONSE [D B, B A]",
+      "responses": {
+        "graphicAssociate": {
+          "RESPONSE": {
+            "baseType": "identifier",
+            "cardinality": "ordered",
+            "values": [
+              "D B",
+              "B A"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "graphicAssociate": {
+            "SCORE": "0"
+          }
+        }
+      }
+    },
+    {
+      "description": "Correct2: RESPONSE [D C, B C]",
+      "responses": {
+        "graphicAssociate": {
+          "RESPONSE": {
+            "baseType": "identifier",
+            "cardinality": "ordered",
+            "values": [
+              "D C",
+              "B C"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "graphicAssociate": {
+            "SCORE": "2"
+          }
+        }
+      }
+    },
+    {
+      "description": "Partly correct: RESPONSE [D C]",
+      "responses": {
+        "graphicAssociate": {
+          "RESPONSE": {
+            "baseType": "identifier",
+            "cardinality": "ordered",
+            "values": [
+              "D C"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "graphicAssociate": {
+            "SCORE": "1"
+          }
+        }
+      }
+    },
+    {
+      "description": "Correct: RESPONSE [C B, C D]",
+      "responses": {
+        "graphicAssociate": {
+          "RESPONSE": {
+            "baseType": "identifier",
+            "cardinality": "ordered",
+            "values": [
+              "C B",
+              "C D"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "graphicAssociate": {
+            "SCORE": "2"
+          }
+        }
+      }
+    }
+  ]
+}

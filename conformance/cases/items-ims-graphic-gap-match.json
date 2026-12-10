@@ -1,0 +1,101 @@
+{
+  "description": "Graphic gap match interaction: 2x/ResponseProcessing/IMS-examples/graphic_gap_match.xml.",
+  "processing": "responses",
+  "items": [
+    "2x/ResponseProcessing/IMS-examples/graphic_gap_match.xml"
+  ],
+  "candidates": [
+    {
+      "description": "Partly correct: RESPONSE [EBG C, GLA A, EDI B]",
+      "responses": {
+        "graphicGapfill": {
+          "RESPONSE": {
+            "baseType": "directedPair",
+            "cardinality": "multiple",
+            "values": [
+              "EBG C",
+              "GLA A",
+              "EDI B"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "graphicGapfill": {
+            "SCORE": "1"
+          }
+        }
+      }
+    },
+    {
+      "description": "Incorrect: RESPONSE [EBG C, GLA A, MCH B]",
+      "responses": {
+        "graphicGapfill": {
+          "RESPONSE": {
+            "baseType": "directedPair",
+            "cardinality": "multiple",
+            "values": [
+              "EBG C",
+              "GLA A",
+              "MCH B"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "graphicGapfill": {
+            "SCORE": "0"
+          }
+        }
+      }
+    },
+    {
+      "description": "Correct2: RESPONSE [MAN C, GLA A, EDI B]",
+      "responses": {
+        "graphicGapfill": {
+          "RESPONSE": {
+            "baseType": "directedPair",
+            "cardinality": "multiple",
+            "values": [
+              "MAN C",
+              "GLA A",
+              "EDI B"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "graphicGapfill": {
+            "SCORE": "3"
+          }
+        }
+      }
+    },
+    {
+      "description": "Correct: RESPONSE [GLA A, EDI B, MAN C]",
+      "responses": {
+        "graphicGapfill": {
+          "RESPONSE": {
+            "baseType": "directedPair",
+            "cardinality": "multiple",
+            "values": [
+              "GLA A",
+              "EDI B",
+              "MAN C"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "graphicGapfill": {
+            "SCORE": "3"
+          }
+        }
+      }
+    }
+  ]
+}

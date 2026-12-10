@@ -1,0 +1,78 @@
+{
+  "description": "Graphic order interaction: 2x/ResponseProcessing/IMS-examples/graphic_order.xml.",
+  "processing": "responses",
+  "items": [
+    "2x/ResponseProcessing/IMS-examples/graphic_order.xml"
+  ],
+  "candidates": [
+    {
+      "description": "Correct: RESPONSE [A, D, C, B]",
+      "responses": {
+        "graphicOrder": {
+          "RESPONSE": {
+            "baseType": "identifier",
+            "cardinality": "ordered",
+            "values": [
+              "A",
+              "D",
+              "C",
+              "B"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "graphicOrder": {
+            "SCORE": "1"
+          }
+        }
+      }
+    },
+    {
+      "description": "Incorrect2: RESPONSE [A]",
+      "responses": {
+        "graphicOrder": {
+          "RESPONSE": {
+            "baseType": "identifier",
+            "cardinality": "ordered",
+            "values": [
+              "A"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "graphicOrder": {
+            "SCORE": "0"
+          }
+        }
+      }
+    },
+    {
+      "description": "Incorrect: RESPONSE [A, B, C, D]",
+      "responses": {
+        "graphicOrder": {
+          "RESPONSE": {
+            "baseType": "identifier",
+            "cardinality": "ordered",
+            "values": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "graphicOrder": {
+            "SCORE": "0"
+          }
+        }
+      }
+    }
+  ]
+}

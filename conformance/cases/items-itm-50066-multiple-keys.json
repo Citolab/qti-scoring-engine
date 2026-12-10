@@ -1,0 +1,81 @@
+{
+  "description": "Choice interaction: 2x/ResponseProcessing/ITM-50066_Multiple_Keys.xml.",
+  "processing": "responses",
+  "items": [
+    "2x/ResponseProcessing/ITM-50066_Multiple_Keys.xml"
+  ],
+  "candidates": [
+    {
+      "description": "Multiple keys: num_attempts 1; RESPONSE A",
+      "responses": {
+        "ITM-50066": {
+          "num_attempts": {
+            "baseType": "integer",
+            "cardinality": "single",
+            "value": "1"
+          },
+          "RESPONSE": {
+            "baseType": "identifier",
+            "cardinality": "single",
+            "value": "A"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "ITM-50066": {
+            "SCORE": "1"
+          }
+        }
+      }
+    },
+    {
+      "description": "Multiple keys: num_attempts 1; RESPONSE B",
+      "responses": {
+        "ITM-50066": {
+          "num_attempts": {
+            "baseType": "integer",
+            "cardinality": "single",
+            "value": "1"
+          },
+          "RESPONSE": {
+            "baseType": "identifier",
+            "cardinality": "single",
+            "value": "B"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "ITM-50066": {
+            "SCORE": "0"
+          }
+        }
+      }
+    },
+    {
+      "description": "Multiple keys: num_attempts 1; RESPONSE C",
+      "responses": {
+        "ITM-50066": {
+          "num_attempts": {
+            "baseType": "integer",
+            "cardinality": "single",
+            "value": "1"
+          },
+          "RESPONSE": {
+            "baseType": "identifier",
+            "cardinality": "single",
+            "value": "C"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "ITM-50066": {
+            "SCORE": "1"
+          }
+        }
+      }
+    }
+  ]
+}

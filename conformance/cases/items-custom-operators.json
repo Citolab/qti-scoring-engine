@@ -1,0 +1,85 @@
+{
+  "description": "Text entry with a string response.: 2x/ResponseProcessing/CustomOperators.xml.",
+  "processing": "responses",
+  "items": [
+    "2x/ResponseProcessing/CustomOperators.xml"
+  ],
+  "candidates": [
+    {
+      "description": "Custom operator ascii correct2: RESPONSE tḝst",
+      "responses": {
+        "ITM-1": {
+          "RESPONSE": {
+            "baseType": "string",
+            "cardinality": "single",
+            "value": "tḝst"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "ITM-1": {
+            "SCORE": "1"
+          }
+        }
+      }
+    },
+    {
+      "description": "Custom operator ascii and trim incorrect: RESPONSE  fout ",
+      "responses": {
+        "ITM-1": {
+          "RESPONSE": {
+            "baseType": "string",
+            "cardinality": "single",
+            "value": " fout "
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "ITM-1": {
+            "SCORE": "0"
+          }
+        }
+      }
+    },
+    {
+      "description": "Custom operator ascii and trim correct: RESPONSE  tḝst ",
+      "responses": {
+        "ITM-1": {
+          "RESPONSE": {
+            "baseType": "string",
+            "cardinality": "single",
+            "value": " tḝst "
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "ITM-1": {
+            "SCORE": "1"
+          }
+        }
+      }
+    },
+    {
+      "description": "Custom operator ascii correct: RESPONSE tést",
+      "responses": {
+        "ITM-1": {
+          "RESPONSE": {
+            "baseType": "string",
+            "cardinality": "single",
+            "value": "tést"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "ITM-1": {
+            "SCORE": "1"
+          }
+        }
+      }
+    }
+  ]
+}

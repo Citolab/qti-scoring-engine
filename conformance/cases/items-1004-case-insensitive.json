@@ -1,0 +1,28 @@
+{
+  "description": "Text entry with a string response.: 2x/ResponseProcessing/1004-CaseInsensitive.xml.",
+  "processing": "responses",
+  "items": [
+    "2x/ResponseProcessing/1004-CaseInsensitive.xml"
+  ],
+  "candidates": [
+    {
+      "description": "Correct casing: RESPONSE rEK",
+      "responses": {
+        "ITM-1004": {
+          "RESPONSE": {
+            "baseType": "string",
+            "cardinality": "single",
+            "value": "rEK"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "ITM-1004": {
+            "SCORE": "1"
+          }
+        }
+      }
+    }
+  ]
+}

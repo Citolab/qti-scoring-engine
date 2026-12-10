@@ -1,0 +1,66 @@
+{
+  "description": "Slider interaction: 2x/ResponseProcessing/IMS-examples/slider.xml.",
+  "processing": "responses",
+  "items": [
+    "2x/ResponseProcessing/IMS-examples/slider.xml"
+  ],
+  "candidates": [
+    {
+      "description": "Partly incorrect: RESPONSE 21",
+      "responses": {
+        "slider": {
+          "RESPONSE": {
+            "baseType": "integer",
+            "cardinality": "single",
+            "value": "21"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "slider": {
+            "SCORE": "0"
+          }
+        }
+      }
+    },
+    {
+      "description": "Correct: RESPONSE 16",
+      "responses": {
+        "slider": {
+          "RESPONSE": {
+            "baseType": "integer",
+            "cardinality": "single",
+            "value": "16"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "slider": {
+            "SCORE": "1"
+          }
+        }
+      }
+    },
+    {
+      "description": "Partly correct: RESPONSE 20",
+      "responses": {
+        "slider": {
+          "RESPONSE": {
+            "baseType": "integer",
+            "cardinality": "single",
+            "value": "20"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "slider": {
+            "SCORE": "0.5"
+          }
+        }
+      }
+    }
+  ]
+}

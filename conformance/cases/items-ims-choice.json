@@ -1,0 +1,66 @@
+{
+  "description": "Choice interaction: 2x/ResponseProcessing/IMS-examples/choice.xml.",
+  "processing": "responses",
+  "items": [
+    "2x/ResponseProcessing/IMS-examples/choice.xml"
+  ],
+  "candidates": [
+    {
+      "description": "Dictotoom: RESPONSE ChoiceA",
+      "responses": {
+        "choice": {
+          "RESPONSE": {
+            "baseType": "identifier",
+            "cardinality": "single",
+            "value": "ChoiceA"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "choice": {
+            "SCORE": "1"
+          }
+        }
+      }
+    },
+    {
+      "description": "Dictotoom: RESPONSE ChoiceB",
+      "responses": {
+        "choice": {
+          "RESPONSE": {
+            "baseType": "identifier",
+            "cardinality": "single",
+            "value": "ChoiceB"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "choice": {
+            "SCORE": "0"
+          }
+        }
+      }
+    },
+    {
+      "description": "Dictotoom: RESPONSE ChoiceC",
+      "responses": {
+        "choice": {
+          "RESPONSE": {
+            "baseType": "identifier",
+            "cardinality": "single",
+            "value": "ChoiceC"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "choice": {
+            "SCORE": "0"
+          }
+        }
+      }
+    }
+  ]
+}

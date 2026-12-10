@@ -1,0 +1,57 @@
+{
+  "description": "Graphic gap match interaction: 30/ResponseProcessing/IMS-examples/graphic-gap-match-qti3.xml.",
+  "processing": "responses",
+  "items": [
+    "30/ResponseProcessing/IMS-examples/graphic-gap-match-qti3.xml"
+  ],
+  "candidates": [
+    {
+      "description": "IMS example graphic gap match interaction QTI3 correct: RESPONSE [DraggerD B, DraggerC C, DraggerA D, DraggerB A]",
+      "responses": {
+        "qti3-graphic-gap-match-01": {
+          "RESPONSE": {
+            "baseType": "directedPair",
+            "cardinality": "multiple",
+            "values": [
+              "DraggerD B",
+              "DraggerC C",
+              "DraggerA D",
+              "DraggerB A"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "qti3-graphic-gap-match-01": {
+            "SCORE": "1"
+          }
+        }
+      }
+    },
+    {
+      "description": "IMS example graphic gap match interaction QTI3 incorrect: RESPONSE [DraggerD B, DraggerC C, DraggerA A, DraggerB D]",
+      "responses": {
+        "qti3-graphic-gap-match-01": {
+          "RESPONSE": {
+            "baseType": "directedPair",
+            "cardinality": "multiple",
+            "values": [
+              "DraggerD B",
+              "DraggerC C",
+              "DraggerA A",
+              "DraggerB D"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "qti3-graphic-gap-match-01": {
+            "SCORE": "0"
+          }
+        }
+      }
+    }
+  ]
+}

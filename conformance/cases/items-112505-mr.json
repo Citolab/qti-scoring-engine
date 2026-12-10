@@ -1,0 +1,97 @@
+{
+  "description": "Choice interaction with multiple answers: 2x/ResponseProcessing/112505-MR.xml.",
+  "processing": "responses",
+  "items": [
+    "2x/ResponseProcessing/112505-MR.xml"
+  ],
+  "candidates": [
+    {
+      "description": "Multiple incorrect: RESPONSE [E, F]",
+      "responses": {
+        "ITM-112505": {
+          "RESPONSE": {
+            "baseType": "identifier",
+            "cardinality": "multiple",
+            "values": [
+              "E",
+              "F"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "ITM-112505": {
+            "SCORE": "0"
+          }
+        }
+      }
+    },
+    {
+      "description": "Multiple correct: RESPONSE [D, E, F]",
+      "responses": {
+        "ITM-112505": {
+          "RESPONSE": {
+            "baseType": "identifier",
+            "cardinality": "multiple",
+            "values": [
+              "D",
+              "E",
+              "F"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "ITM-112505": {
+            "SCORE": "1"
+          }
+        }
+      }
+    },
+    {
+      "description": "Multiple incorrect2: RESPONSE [A, D, E, F]",
+      "responses": {
+        "ITM-112505": {
+          "RESPONSE": {
+            "baseType": "identifier",
+            "cardinality": "multiple",
+            "values": [
+              "A",
+              "D",
+              "E",
+              "F"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "ITM-112505": {
+            "SCORE": "0"
+          }
+        }
+      }
+    },
+    {
+      "description": "Multiple incorrect3: RESPONSE []",
+      "responses": {
+        "ITM-112505": {
+          "RESPONSE": {
+            "baseType": "identifier",
+            "cardinality": "multiple",
+            "values": []
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "ITM-112505": {
+            "SCORE": "0"
+          }
+        }
+      }
+    }
+  ]
+}

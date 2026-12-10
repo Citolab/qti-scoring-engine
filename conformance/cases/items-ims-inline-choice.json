@@ -1,0 +1,60 @@
+{
+  "description": "Inline choice interaction: 2x/ResponseProcessing/IMS-examples/inline_choice.xml.",
+  "processing": "responses",
+  "items": [
+    "2x/ResponseProcessing/IMS-examples/inline_choice.xml"
+  ],
+  "candidates": [
+    {
+      "description": "Missing: no response",
+      "responses": {
+        "inlineChoice": {}
+      },
+      "expected": {
+        "itemResults": {
+          "inlineChoice": {
+            "SCORE": "0"
+          }
+        }
+      }
+    },
+    {
+      "description": "Incorrect: RESPONSE L",
+      "responses": {
+        "inlineChoice": {
+          "RESPONSE": {
+            "baseType": "identifier",
+            "cardinality": "single",
+            "value": "L"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "inlineChoice": {
+            "SCORE": "0"
+          }
+        }
+      }
+    },
+    {
+      "description": "Correct: RESPONSE Y",
+      "responses": {
+        "inlineChoice": {
+          "RESPONSE": {
+            "baseType": "identifier",
+            "cardinality": "single",
+            "value": "Y"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "inlineChoice": {
+            "SCORE": "1"
+          }
+        }
+      }
+    }
+  ]
+}

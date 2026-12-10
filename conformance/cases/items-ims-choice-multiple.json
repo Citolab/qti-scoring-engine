@@ -1,0 +1,99 @@
+{
+  "description": "Choice interaction with multiple answers: 2x/ResponseProcessing/IMS-examples/choice_multiple.xml.",
+  "processing": "responses",
+  "items": [
+    "2x/ResponseProcessing/IMS-examples/choice_multiple.xml"
+  ],
+  "candidates": [
+    {
+      "description": "Multiple ims site correct: RESPONSE [H, O]",
+      "responses": {
+        "choiceMultiple": {
+          "RESPONSE": {
+            "baseType": "identifier",
+            "cardinality": "multiple",
+            "values": [
+              "H",
+              "O"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "choiceMultiple": {
+            "SCORE": "2"
+          }
+        }
+      }
+    },
+    {
+      "description": "Multiple ims site partly1: RESPONSE [O]",
+      "responses": {
+        "choiceMultiple": {
+          "RESPONSE": {
+            "baseType": "identifier",
+            "cardinality": "multiple",
+            "values": [
+              "O"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "choiceMultiple": {
+            "SCORE": "1"
+          }
+        }
+      }
+    },
+    {
+      "description": "Multiple ims site incorrect: RESPONSE [He, Cl, H, O]",
+      "responses": {
+        "choiceMultiple": {
+          "RESPONSE": {
+            "baseType": "identifier",
+            "cardinality": "multiple",
+            "values": [
+              "He",
+              "Cl",
+              "H",
+              "O"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "choiceMultiple": {
+            "SCORE": "0"
+          }
+        }
+      }
+    },
+    {
+      "description": "Multiple ims site partly2: RESPONSE [Cl, H, O]",
+      "responses": {
+        "choiceMultiple": {
+          "RESPONSE": {
+            "baseType": "identifier",
+            "cardinality": "multiple",
+            "values": [
+              "Cl",
+              "H",
+              "O"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "choiceMultiple": {
+            "SCORE": "1"
+          }
+        }
+      }
+    }
+  ]
+}

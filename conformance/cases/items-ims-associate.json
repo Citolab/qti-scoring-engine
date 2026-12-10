@@ -1,0 +1,100 @@
+{
+  "description": "Associate interaction: 2x/ResponseProcessing/IMS-examples/associate.xml.",
+  "processing": "responses",
+  "items": [
+    "2x/ResponseProcessing/IMS-examples/associate.xml"
+  ],
+  "candidates": [
+    {
+      "description": "Partly correct: RESPONSE [P A, D L]",
+      "responses": {
+        "associate": {
+          "RESPONSE": {
+            "baseType": "pair",
+            "cardinality": "ordered",
+            "values": [
+              "P A",
+              "D L"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "associate": {
+            "SCORE": "3"
+          }
+        }
+      }
+    },
+    {
+      "description": "Incorrect: RESPONSE [P C, D M, L A]",
+      "responses": {
+        "associate": {
+          "RESPONSE": {
+            "baseType": "pair",
+            "cardinality": "ordered",
+            "values": [
+              "P C",
+              "D M",
+              "L A"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "associate": {
+            "SCORE": "0"
+          }
+        }
+      }
+    },
+    {
+      "description": "Correct: RESPONSE [A P, C M, D L]",
+      "responses": {
+        "associate": {
+          "RESPONSE": {
+            "baseType": "pair",
+            "cardinality": "ordered",
+            "values": [
+              "A P",
+              "C M",
+              "D L"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "associate": {
+            "SCORE": "4"
+          }
+        }
+      }
+    },
+    {
+      "description": "Correct2: RESPONSE [P A, C M, D L]",
+      "responses": {
+        "associate": {
+          "RESPONSE": {
+            "baseType": "pair",
+            "cardinality": "ordered",
+            "values": [
+              "P A",
+              "C M",
+              "D L"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "associate": {
+            "SCORE": "4"
+          }
+        }
+      }
+    }
+  ]
+}

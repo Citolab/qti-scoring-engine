@@ -1,0 +1,87 @@
+{
+  "description": "Order interaction scored on the position of each choice with qti-index, QTI 3.: 30/ResponseProcessing/order-interaction-index.xml.",
+  "processing": "responses",
+  "items": [
+    "30/ResponseProcessing/order-interaction-index.xml"
+  ],
+  "candidates": [
+    {
+      "description": "Two positions correct scores zero: RESPONSE [D, C, B, E, A]",
+      "responses": {
+        "ORDER-INTERACTION-INDEX": {
+          "RESPONSE": {
+            "baseType": "identifier",
+            "cardinality": "ordered",
+            "values": [
+              "D",
+              "C",
+              "B",
+              "E",
+              "A"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "ORDER-INTERACTION-INDEX": {
+            "NCORRECT": "2",
+            "SCORE": "0"
+          }
+        }
+      }
+    },
+    {
+      "description": "Three positions correct scores one: RESPONSE [D, A, B, E, C]",
+      "responses": {
+        "ORDER-INTERACTION-INDEX": {
+          "RESPONSE": {
+            "baseType": "identifier",
+            "cardinality": "ordered",
+            "values": [
+              "D",
+              "A",
+              "B",
+              "E",
+              "C"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "ORDER-INTERACTION-INDEX": {
+            "NCORRECT": "3",
+            "SCORE": "1"
+          }
+        }
+      }
+    },
+    {
+      "description": "All five positions correct scores two: RESPONSE [D, A, B, C, E]",
+      "responses": {
+        "ORDER-INTERACTION-INDEX": {
+          "RESPONSE": {
+            "baseType": "identifier",
+            "cardinality": "ordered",
+            "values": [
+              "D",
+              "A",
+              "B",
+              "C",
+              "E"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "ORDER-INTERACTION-INDEX": {
+            "NCORRECT": "5",
+            "SCORE": "2"
+          }
+        }
+      }
+    }
+  ]
+}

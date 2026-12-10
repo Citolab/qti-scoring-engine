@@ -43,6 +43,35 @@ A single value is a string, exactly as it is written in the result; `multiple` a
 values are arrays, a `record` is an object by field identifier, and an outcome without a value
 is `null`. `testResults` is left out when a result has none.
 
+## Candidates: responses in the case
+
+Instead of `results`, a case can list `candidates`: each one's responses, by item and response
+identifier, and the outcome values they score. Every candidate is scored on its own, with the
+items of the case; the runner builds the assessment result from the responses (an `itemResult`
+per item, a `responseVariable` per response). Name an item with no responses to score an
+attempt without any.
+
+```json
+{
+  "description": "Text entry with a string response: 2x/ResponseProcessing/1004.xml.",
+  "processing": "responses",
+  "items": ["2x/ResponseProcessing/1004.xml"],
+  "candidates": [
+    {
+      "description": "Correct: RESPONSE rek",
+      "responses": {
+        "ITM-1004": { "RESPONSE": { "baseType": "string", "cardinality": "single", "value": "rek" } }
+      },
+      "expected": { "itemResults": { "ITM-1004": { "SCORE": "1" } } }
+    }
+  ]
+}
+```
+
+A single response has a `value`; a `multiple` or `ordered` one has `values`, which may be
+empty. `expected` is written by the generator, in the form described above for one result. Keep
+the items of a case apart when they share an identifier: put them in separate cases.
+
 ## An expression case
 
 An expression case checks QTI expressions on their own, without files to score. Each

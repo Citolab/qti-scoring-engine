@@ -7,6 +7,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 from typing import Any
+from xml.sax.saxutils import escape as xml_escape
 
 import pytest
 from lxml import etree
@@ -27,8 +28,14 @@ from qti_scoring_engine import (
 REPOSITORY = Path(__file__).resolve().parents[2]
 FIXTURES = REPOSITORY / "fixtures"
 CASES = sorted((REPOSITORY / "conformance" / "cases").glob("*.json"))
+_LOADED = {path: json.loads(path.read_text(encoding="utf-8")) for path in CASES}
 SCORING_CASES = [
-    path for path in CASES if json.loads(path.read_text(encoding="utf-8"))["processing"] != "expressions"
+    path for path, case in _LOADED.items() if case["processing"] != "expressions" and "candidates" not in case
+]
+CANDIDATES = [
+    pytest.param(case, candidate, id=f"{path.stem}: {candidate['description']}")
+    for path, case in _LOADED.items()
+    for candidate in case.get("candidates", [])
 ]
 EXPRESSIONS = [
     pytest.param(entry, id=f"{path.stem}: {entry['description']}")
@@ -130,8 +137,34 @@ def _options(case: dict[str, Any]) -> ResponseProcessingOptions | None:
     )
 
 
-def _run(case: dict[str, Any]) -> list[etree._ElementTree]:
-    results = [_read(path) for path in case["results"]]
+def _candidate_result(responses: dict[str, dict[str, dict[str, Any]]]) -> str:
+    """The assessment result of a candidate, as the C# generator builds it (CandidateResult)."""
+    item_results = []
+    for item, variables in responses.items():
+        response_variables = []
+        for identifier, variable in variables.items():
+            values = variable.get("values")
+            if values is None:
+                values = [] if variable.get("value") is None else [variable["value"]]
+            value_elements = "".join(f"<value>{xml_escape(value)}</value>" for value in values)
+            response_variables.append(
+                f'<responseVariable identifier="{identifier}" cardinality="{variable["cardinality"]}" '
+                f'baseType="{variable["baseType"]}"><candidateResponse>{value_elements}</candidateResponse>'
+                "</responseVariable>"
+            )
+        item_results.append(
+            f'<itemResult identifier="{item}" sessionStatus="final">'
+            f"{''.join(response_variables)}</itemResult>"
+        )
+    return (
+        '<assessmentResult xmlns="http://www.imsglobal.org/xsd/imsqti_result_v2p2">'
+        f'<context sourcedId="900001"/>{"".join(item_results)}</assessmentResult>'
+    )
+
+
+def _run(case: dict[str, Any], results: list[str] | None = None) -> list[etree._ElementTree]:
+    if results is None:
+        results = [_read(path) for path in case.get("results", [])]
     items = [_read(path) for path in case.get("items", [])]
     test = _read(case["test"]) if "test" in case else None
     processing = case.get("processing", "both")
@@ -147,6 +180,14 @@ def _run(case: dict[str, Any]) -> list[etree._ElementTree]:
 def test_finds_the_cases() -> None:
     assert SCORING_CASES
     assert EXPRESSIONS
+    assert CANDIDATES
+
+
+@pytest.mark.parametrize(("case", "candidate"), CANDIDATES)
+def test_candidate(case: dict[str, Any], candidate: dict[str, Any]) -> None:
+    assert "expected" in candidate, "run the generator: dotnet run --project dotnet/Conformance"
+    (scored,) = _run(case, [_candidate_result(candidate["responses"])])
+    assert _outcomes(scored) == candidate["expected"]
 
 
 @pytest.mark.parametrize("entry", EXPRESSIONS)

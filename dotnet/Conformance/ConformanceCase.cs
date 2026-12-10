@@ -30,6 +30,9 @@ namespace Citolab.QTI.ScoringEngine.Conformance
 
         public JsonNode Expected => Json["expected"];
 
+        /// <summary>A case with candidates: each candidate's responses with the outcome values they score.</summary>
+        public bool HasCandidates => Json["candidates"] != null;
+
         /// <summary>An expression case: expressions with their results instead of files to score.</summary>
         public bool IsExpressionCase => Json["processing"]?.GetValue<string>() == "expressions";
 
@@ -59,6 +62,14 @@ namespace Citolab.QTI.ScoringEngine.Conformance
                     entry["expected"] = ExpressionCase.Evaluate(entry["expression"].GetValue<string>());
                 }
             }
+            else if (json["candidates"] is JsonArray candidates)
+            {
+                foreach (var candidate in candidates.Select(node => node.AsObject()))
+                {
+                    var result = CandidateResult(candidate["responses"].AsObject());
+                    candidate["expected"] = Outcomes(Score(fixturesFolder, new List<XDocument> { result })[0]);
+                }
+            }
             else
             {
                 json["expected"] = Run(fixturesFolder);
@@ -72,6 +83,19 @@ namespace Citolab.QTI.ScoringEngine.Conformance
         /// </summary>
         public IEnumerable<string> Differences(JsonObject withExpectedValues)
         {
+            if (Json["candidates"] is JsonArray candidates)
+            {
+                var scoredCandidates = withExpectedValues["candidates"].AsArray();
+                for (var i = 0; i < candidates.Count; i++)
+                {
+                    var candidate = candidates[i].AsObject();
+                    if (!candidate.ContainsKey("expected") || !JsonNode.DeepEquals(candidate["expected"], scoredCandidates[i]["expected"]))
+                    {
+                        yield return $"{candidate["description"]}\n  scores {scoredCandidates[i]["expected"].ToJsonString()}";
+                    }
+                }
+                yield break;
+            }
             if (!IsExpressionCase)
             {
                 if (!JsonNode.DeepEquals(Expected, withExpectedValues["expected"]))
@@ -100,6 +124,23 @@ namespace Citolab.QTI.ScoringEngine.Conformance
                 Json[key]?.AsArray().Select(node => node.GetValue<string>()).ToList() ?? new List<string>();
 
             var resultPaths = paths("results");
+            var scored = Score(fixturesFolder, resultPaths.Select(load).ToList());
+
+            var expected = new JsonObject();
+            for (var i = 0; i < resultPaths.Count; i++)
+            {
+                expected[resultPaths[i]] = Outcomes(scored[i]);
+            }
+            return expected;
+        }
+
+        /// <summary>Scores assessment results with the items, test and options of the case.</summary>
+        private List<XDocument> Score(string fixturesFolder, List<XDocument> assessmentResults)
+        {
+            XDocument load(string path) => XDocument.Load(Path.Combine(fixturesFolder, path));
+            List<string> paths(string key) =>
+                Json[key]?.AsArray().Select(node => node.GetValue<string>()).ToList() ?? new List<string>();
+
             var items = paths("items").Select(load).ToList();
             var test = Json["test"] is JsonNode testPath ? load(testPath.GetValue<string>()) : null;
 
@@ -118,24 +159,45 @@ namespace Citolab.QTI.ScoringEngine.Conformance
             {
                 AssessmentItems = items,
                 AssessmentTest = test,
-                AssessmentmentResults = resultPaths.Select(load).ToList(),
+                AssessmentmentResults = assessmentResults,
             };
             var engine = new ScoringEngine();
             var processing = Json["processing"]?.GetValue<string>() ?? "both";
-            var scored = processing switch
+            return processing switch
             {
                 "responses" => engine.ProcessResponses(context, options),
                 "outcomes" => engine.ProcessOutcomes(context),
                 "both" => engine.ProcessResponsesAndOutcomes(context, options),
                 _ => throw new InvalidOperationException($"{Name}: unknown processing '{processing}'"),
             };
+        }
 
-            var expected = new JsonObject();
-            for (var i = 0; i < resultPaths.Count; i++)
+        /// <summary>
+        /// The assessment result of a candidate in a case: an itemResult for every item the
+        /// responses name, with a responseVariable for every response. See conformance/README.md.
+        /// </summary>
+        public static XDocument CandidateResult(JsonObject responses)
+        {
+            XNamespace ns = "http://www.imsglobal.org/xsd/imsqti_result_v2p2";
+            var root = new XElement(ns + "assessmentResult", new XElement(ns + "context", new XAttribute("sourcedId", "900001")));
+            foreach (var item in responses)
             {
-                expected[resultPaths[i]] = Outcomes(scored[i]);
+                var itemResult = new XElement(ns + "itemResult", new XAttribute("identifier", item.Key), new XAttribute("sessionStatus", "final"));
+                foreach (var response in item.Value.AsObject())
+                {
+                    var variable = response.Value.AsObject();
+                    var values = variable["values"] is JsonArray members
+                        ? members.Select(member => member.GetValue<string>()).ToList()
+                        : variable["value"] is JsonNode single ? new List<string> { single.GetValue<string>() } : new List<string>();
+                    itemResult.Add(new XElement(ns + "responseVariable",
+                        new XAttribute("identifier", response.Key),
+                        new XAttribute("cardinality", variable["cardinality"].GetValue<string>()),
+                        new XAttribute("baseType", variable["baseType"].GetValue<string>()),
+                        new XElement(ns + "candidateResponse", values.Select(value => new XElement(ns + "value", value)))));
+                }
+                root.Add(itemResult);
             }
-            return expected;
+            return new XDocument(root);
         }
 
         /// <summary>The outcome variables of every item and test result, by identifier.</summary>

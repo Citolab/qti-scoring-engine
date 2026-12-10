@@ -1,0 +1,47 @@
+{
+  "description": "Text entry with a float response.: 2x/ResponseProcessing/210091.xml.",
+  "processing": "responses",
+  "items": [
+    "2x/ResponseProcessing/210091.xml"
+  ],
+  "candidates": [
+    {
+      "description": "Correct: RESPONSE 0.63",
+      "responses": {
+        "ITM-210091": {
+          "RESPONSE": {
+            "baseType": "float",
+            "cardinality": "single",
+            "value": "0.63"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "ITM-210091": {
+            "SCORE": "1"
+          }
+        }
+      }
+    },
+    {
+      "description": "Incorrect: RESPONSE 0.65",
+      "responses": {
+        "ITM-210091": {
+          "RESPONSE": {
+            "baseType": "float",
+            "cardinality": "single",
+            "value": "0.65"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "ITM-210091": {
+            "SCORE": "0"
+          }
+        }
+      }
+    }
+  ]
+}

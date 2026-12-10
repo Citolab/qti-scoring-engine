@@ -1,0 +1,51 @@
+{
+  "description": "Gap match interaction with directed pairs: 30/ResponseProcessing/7281.xml.",
+  "processing": "responses",
+  "items": [
+    "30/ResponseProcessing/7281.xml"
+  ],
+  "candidates": [
+    {
+      "description": "Item7281 incorrect response scores zero: RESPONSE [A G6]",
+      "responses": {
+        "ITM-7281": {
+          "RESPONSE": {
+            "baseType": "directedPair",
+            "cardinality": "multiple",
+            "values": [
+              "A G6"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "ITM-7281": {
+            "SCORE": "0"
+          }
+        }
+      }
+    },
+    {
+      "description": "Item7281 correct response AG7 scores one: RESPONSE [A G7]",
+      "responses": {
+        "ITM-7281": {
+          "RESPONSE": {
+            "baseType": "directedPair",
+            "cardinality": "multiple",
+            "values": [
+              "A G7"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "ITM-7281": {
+            "SCORE": "1"
+          }
+        }
+      }
+    }
+  ]
+}

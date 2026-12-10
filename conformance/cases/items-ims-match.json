@@ -1,0 +1,80 @@
+{
+  "description": "Match interaction: 2x/ResponseProcessing/IMS-examples/match.xml.",
+  "processing": "responses",
+  "items": [
+    "2x/ResponseProcessing/IMS-examples/match.xml"
+  ],
+  "candidates": [
+    {
+      "description": "Incorrect: RESPONSE [P R, D M, L M, P T]",
+      "responses": {
+        "match": {
+          "RESPONSE": {
+            "baseType": "directedPair",
+            "cardinality": "multiple",
+            "values": [
+              "P R",
+              "D M",
+              "L M",
+              "P T"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "match": {
+            "SCORE": "2"
+          }
+        }
+      }
+    },
+    {
+      "description": "Incorrect2: RESPONSE [D M, L M, P T]",
+      "responses": {
+        "match": {
+          "RESPONSE": {
+            "baseType": "directedPair",
+            "cardinality": "multiple",
+            "values": [
+              "D M",
+              "L M",
+              "P T"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "match": {
+            "SCORE": "2"
+          }
+        }
+      }
+    },
+    {
+      "description": "Correct: RESPONSE [C R, D M, L M, P T]",
+      "responses": {
+        "match": {
+          "RESPONSE": {
+            "baseType": "directedPair",
+            "cardinality": "multiple",
+            "values": [
+              "C R",
+              "D M",
+              "L M",
+              "P T"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "match": {
+            "SCORE": "3"
+          }
+        }
+      }
+    }
+  ]
+}

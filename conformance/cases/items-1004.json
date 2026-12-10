@@ -1,0 +1,66 @@
+{
+  "description": "Text entry with a string response.: 2x/ResponseProcessing/1004.xml.",
+  "processing": "responses",
+  "items": [
+    "2x/ResponseProcessing/1004.xml"
+  ],
+  "candidates": [
+    {
+      "description": "Correct: RESPONSE rek",
+      "responses": {
+        "ITM-1004": {
+          "RESPONSE": {
+            "baseType": "string",
+            "cardinality": "single",
+            "value": "rek"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "ITM-1004": {
+            "SCORE": "1"
+          }
+        }
+      }
+    },
+    {
+      "description": "Incorrect: RESPONSE fout",
+      "responses": {
+        "ITM-1004": {
+          "RESPONSE": {
+            "baseType": "string",
+            "cardinality": "single",
+            "value": "fout"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "ITM-1004": {
+            "SCORE": "0"
+          }
+        }
+      }
+    },
+    {
+      "description": "Incorrect casing: RESPONSE rEK",
+      "responses": {
+        "ITM-1004": {
+          "RESPONSE": {
+            "baseType": "string",
+            "cardinality": "single",
+            "value": "rEK"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "ITM-1004": {
+            "SCORE": "0"
+          }
+        }
+      }
+    }
+  ]
+}

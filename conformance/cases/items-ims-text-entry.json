@@ -1,0 +1,66 @@
+{
+  "description": "Text entry with a string response.: 2x/ResponseProcessing/IMS-examples/text_entry.xml.",
+  "processing": "responses",
+  "items": [
+    "2x/ResponseProcessing/IMS-examples/text_entry.xml"
+  ],
+  "candidates": [
+    {
+      "description": "Partially correct: RESPONSE york",
+      "responses": {
+        "textEntry": {
+          "RESPONSE": {
+            "baseType": "string",
+            "cardinality": "single",
+            "value": "york"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "textEntry": {
+            "SCORE": "0.5"
+          }
+        }
+      }
+    },
+    {
+      "description": "Incorrect: RESPONSE newyork",
+      "responses": {
+        "textEntry": {
+          "RESPONSE": {
+            "baseType": "string",
+            "cardinality": "single",
+            "value": "newyork"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "textEntry": {
+            "SCORE": "0"
+          }
+        }
+      }
+    },
+    {
+      "description": "Correct: RESPONSE York",
+      "responses": {
+        "textEntry": {
+          "RESPONSE": {
+            "baseType": "string",
+            "cardinality": "single",
+            "value": "York"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "textEntry": {
+            "SCORE": "1"
+          }
+        }
+      }
+    }
+  ]
+}

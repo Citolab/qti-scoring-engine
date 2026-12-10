@@ -1,0 +1,104 @@
+{
+  "description": "Select point interaction: 2x/ResponseProcessing/IMS-examples/select_point.xml.",
+  "processing": "responses",
+  "items": [
+    "2x/ResponseProcessing/IMS-examples/select_point.xml"
+  ],
+  "candidates": [
+    {
+      "description": "Near the centre correct: RESPONSE 110 113",
+      "responses": {
+        "selectPoint": {
+          "RESPONSE": {
+            "baseType": "point",
+            "cardinality": "single",
+            "value": "110 113"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "selectPoint": {
+            "SCORE": "1"
+          }
+        }
+      }
+    },
+    {
+      "description": "In correct: RESPONSE 0 0",
+      "responses": {
+        "selectPoint": {
+          "RESPONSE": {
+            "baseType": "point",
+            "cardinality": "single",
+            "value": "0 0"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "selectPoint": {
+            "SCORE": "0"
+          }
+        }
+      }
+    },
+    {
+      "description": "On the edge correct: RESPONSE 118 113",
+      "responses": {
+        "selectPoint": {
+          "RESPONSE": {
+            "baseType": "point",
+            "cardinality": "single",
+            "value": "118 113"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "selectPoint": {
+            "SCORE": "1"
+          }
+        }
+      }
+    },
+    {
+      "description": "Correct: RESPONSE 102 113",
+      "responses": {
+        "selectPoint": {
+          "RESPONSE": {
+            "baseType": "point",
+            "cardinality": "single",
+            "value": "102 113"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "selectPoint": {
+            "SCORE": "1"
+          }
+        }
+      }
+    },
+    {
+      "description": "Just outside the radius in correct: RESPONSE 119 113",
+      "responses": {
+        "selectPoint": {
+          "RESPONSE": {
+            "baseType": "point",
+            "cardinality": "single",
+            "value": "119 113"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "selectPoint": {
+            "SCORE": "0"
+          }
+        }
+      }
+    }
+  ]
+}

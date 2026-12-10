@@ -1,0 +1,47 @@
+{
+  "description": "Hotspot interaction: 2x/ResponseProcessing/IMS-examples/hotspot.xml.",
+  "processing": "responses",
+  "items": [
+    "2x/ResponseProcessing/IMS-examples/hotspot.xml"
+  ],
+  "candidates": [
+    {
+      "description": "Inorrect: RESPONSE B",
+      "responses": {
+        "hotspot": {
+          "RESPONSE": {
+            "baseType": "identifier",
+            "cardinality": "single",
+            "value": "B"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "hotspot": {
+            "SCORE": "0"
+          }
+        }
+      }
+    },
+    {
+      "description": "Correct: RESPONSE A",
+      "responses": {
+        "hotspot": {
+          "RESPONSE": {
+            "baseType": "identifier",
+            "cardinality": "single",
+            "value": "A"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "hotspot": {
+            "SCORE": "1"
+          }
+        }
+      }
+    }
+  ]
+}

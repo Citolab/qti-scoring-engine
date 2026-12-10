@@ -1,0 +1,142 @@
+{
+  "description": "Choice interaction scored with qti-match on the correct response, QTI 3.: 30/ResponseProcessing/choice-interaction-correct.xml.",
+  "processing": "responses",
+  "items": [
+    "30/ResponseProcessing/choice-interaction-correct.xml"
+  ],
+  "candidates": [
+    {
+      "description": "Correct choice scores one: RESPONSE1 CHOICE_4",
+      "responses": {
+        "CHOICE-INTERACTION-CORRECT": {
+          "RESPONSE1": {
+            "baseType": "identifier",
+            "cardinality": "single",
+            "value": "CHOICE_4"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "CHOICE-INTERACTION-CORRECT": {
+            "SCORE": "1"
+          }
+        }
+      }
+    },
+    {
+      "description": "Incorrect choice scores zero: RESPONSE1 CHOICE_1",
+      "responses": {
+        "CHOICE-INTERACTION-CORRECT": {
+          "RESPONSE1": {
+            "baseType": "identifier",
+            "cardinality": "single",
+            "value": "CHOICE_1"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "CHOICE-INTERACTION-CORRECT": {
+            "SCORE": "0"
+          }
+        }
+      }
+    },
+    {
+      "description": "All choices scored correctly: RESPONSE1 CHOICE_1",
+      "responses": {
+        "CHOICE-INTERACTION-CORRECT": {
+          "RESPONSE1": {
+            "baseType": "identifier",
+            "cardinality": "single",
+            "value": "CHOICE_1"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "CHOICE-INTERACTION-CORRECT": {
+            "SCORE": "0"
+          }
+        }
+      }
+    },
+    {
+      "description": "All choices scored correctly: RESPONSE1 CHOICE_2",
+      "responses": {
+        "CHOICE-INTERACTION-CORRECT": {
+          "RESPONSE1": {
+            "baseType": "identifier",
+            "cardinality": "single",
+            "value": "CHOICE_2"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "CHOICE-INTERACTION-CORRECT": {
+            "SCORE": "0"
+          }
+        }
+      }
+    },
+    {
+      "description": "All choices scored correctly: RESPONSE1 CHOICE_3",
+      "responses": {
+        "CHOICE-INTERACTION-CORRECT": {
+          "RESPONSE1": {
+            "baseType": "identifier",
+            "cardinality": "single",
+            "value": "CHOICE_3"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "CHOICE-INTERACTION-CORRECT": {
+            "SCORE": "0"
+          }
+        }
+      }
+    },
+    {
+      "description": "All choices scored correctly: RESPONSE1 CHOICE_4",
+      "responses": {
+        "CHOICE-INTERACTION-CORRECT": {
+          "RESPONSE1": {
+            "baseType": "identifier",
+            "cardinality": "single",
+            "value": "CHOICE_4"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "CHOICE-INTERACTION-CORRECT": {
+            "SCORE": "1"
+          }
+        }
+      }
+    },
+    {
+      "description": "All choices scored correctly: RESPONSE1 CHOICE_5",
+      "responses": {
+        "CHOICE-INTERACTION-CORRECT": {
+          "RESPONSE1": {
+            "baseType": "identifier",
+            "cardinality": "single",
+            "value": "CHOICE_5"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "CHOICE-INTERACTION-CORRECT": {
+            "SCORE": "0"
+          }
+        }
+      }
+    }
+  ]
+}
