@@ -3,7 +3,7 @@
 The NuGet, npm and PyPI packages are released together, under one version. Each entry covers
 all three unless it names one.
 
-## 1.7.0 (unreleased)
+## 1.7.0 (2026-12-10)
 
 ### Added
 
