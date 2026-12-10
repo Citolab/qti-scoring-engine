@@ -15,6 +15,21 @@ namespace Citolab.QTI.ScoringEngine
 {
     public class ScoringEngine : IScoringEngine
     {
+        /// <summary>
+        /// Adds a total and a weighted score of all items to a test, and the same per category:
+        /// SCORE_TOTAL, SCORE_TOTAL_WEIGHTED, SCORE_TOTAL_{category} and
+        /// SCORE_TOTAL_WEIGHTED_{category}. Returns a new document, upgraded to QTI 3 when the test
+        /// is 2.x; the one handed in is not changed.
+        /// </summary>
+        public static XDocument AddTotalAndCategoryScores(XDocument assessmentTest)
+        {
+            if (assessmentTest == null)
+            {
+                throw new ScoringEngineException("assessmentTest cannot be null");
+            }
+            return Helpers.Extensions.AddTotalAndCategoryScores(new XDocument(assessmentTest));
+        }
+
         public List<XDocument> ProcessOutcomes(IOutcomeProcessingContext ctx)
         {
             if (ctx == null)
@@ -31,7 +46,8 @@ namespace Citolab.QTI.ScoringEngine
             }
             // built per call: caching it meant CustomOperators passed to a later call were dropped.
             var expressionFactory = new ExpressionFactory(ctx.CustomOperators, ctx.Logger);
-            var assessmentTest = new AssessmentTest(ctx.Logger, ctx.AssessmentTest, expressionFactory);
+            // a copy: reading a 2.x test upgrades it in place, which must not change the caller's document
+            var assessmentTest = new AssessmentTest(ctx.Logger, new XDocument(ctx.AssessmentTest), expressionFactory);
 
             if (ctx.ProcessParallel == true)
             {
@@ -78,7 +94,8 @@ namespace Citolab.QTI.ScoringEngine
             // built per call: caching it meant CustomOperators passed to a later call were dropped.
             var expressionFactory = new ExpressionFactory(ctx.CustomOperators, ctx.Logger);
             var assessmentItems = ctx.AssessmentItems
-                .Select(assessmentItemDoc => new AssessmentItem(ctx.Logger, assessmentItemDoc, expressionFactory))
+                // copies: reading a 2.x item upgrades it in place, which must not change the caller's document
+                .Select(assessmentItemDoc => new AssessmentItem(ctx.Logger, new XDocument(assessmentItemDoc), expressionFactory))
                 .ToList();
             // Indexed once, so each result only walks the items it actually has a result for
             // instead of every item in the test.

@@ -11,6 +11,13 @@ all three unless it names one.
   reads as in the TypeScript and Python packages, which already did this.
 - The number tests of the TypeScript and Python packages are conformance cases now
   (`numbers.json`, `expressions-numbers.json`), so the C# package runs them too.
+- Fixed (C#): a 2.x item or test passed in was upgraded to QTI 3 in place, so the engine changed
+  the caller's documents, and left them in a state that could not be written as XML. The engine
+  now scores copies, as the README says and the TypeScript and Python packages do.
+- Added (C#): `ScoringEngine.AddTotalAndCategoryScores`, which the TypeScript and Python packages
+  already had. It no longer fails on a test without `qti-outcome-processing`.
+- `conformance/public-api.json` lists what the public API of every package does; each package
+  has a test for every behaviour that applies to it.
 
 ## 1.7.0 (2026-12-10)
 

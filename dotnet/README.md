@@ -23,6 +23,7 @@ on npm, from the same repository and checked against the same conformance cases.
   - [Options](#options)
   - [What the engine changes](#what-the-engine-changes)
   - [Adaptive items](#adaptive-items)
+  - [Total and category scores](#total-and-category-scores)
 - [What is supported](#what-is-supported)
   - [Cardinality](#cardinality)
   - [Base types](#base-types)
@@ -132,6 +133,23 @@ Per test result:
 
 - A `testResult` is added when the result does not have one yet.
 - The outcomes that the outcome processing writes are reset to 0 and recalculated.
+
+### Total and category scores
+
+`ScoringEngine.AddTotalAndCategoryScores(assessmentTest)` returns a copy of a test with
+`SCORE_TOTAL`, `SCORE_TOTAL_WEIGHTED` and the same per category of its items
+(`SCORE_TOTAL_{category}`, `SCORE_TOTAL_WEIGHTED_{category}`) added to its outcome processing.
+The copy is upgraded to QTI 3 when the test is 2.x; the test you pass in is not changed. Score
+with the copy:
+
+```csharp
+var test = ScoringEngine.AddTotalAndCategoryScores(assessmentTest);
+var scored = scoringEngine.ProcessOutcomes(new OutcomeProcessingContext
+{
+    AssessmentTest = test,
+    AssessmentmentResults = assessmentResults,
+});
+```
 
 ### Adaptive items
 

@@ -9,7 +9,8 @@
   ],
   "test": "2x/QTI-Packages/RW/Test/RW_E7_4ITM.xml",
   "results": [
-    "2x/QTI-Packages/RW/AssessmentResults/result1.xml"
+    "2x/QTI-Packages/RW/AssessmentResults/result1.xml",
+    "2x/ResponseProcessing/AssessmentResult_RW_Wrong_And_Missing.xml"
   ],
   "expected": {
     "2x/QTI-Packages/RW/AssessmentResults/result1.xml": {
@@ -40,6 +41,33 @@
           "SCORE": "7",
           "SCORE_N": "4",
           "SCORE_CATEGORY_aftrekken": "3",
+          "SCORE_CATEGORY_optellen": "4"
+        }
+      }
+    },
+    "2x/ResponseProcessing/AssessmentResult_RW_Wrong_And_Missing.xml": {
+      "itemResults": {
+        "ITM-72757": {
+          "ItemFunctionalType": "Regular",
+          "completionStatus": "completed",
+          "SCORE": "0"
+        },
+        "ITM-72784": {
+          "ItemFunctionalType": "Regular",
+          "completionStatus": "completed",
+          "SCORE": "1"
+        },
+        "ITM-72833": {
+          "ItemFunctionalType": "Regular",
+          "completionStatus": "completed",
+          "SCORE": "1"
+        }
+      },
+      "testResults": {
+        "TST-RW_E7_4ITM": {
+          "SCORE": "4",
+          "SCORE_N": "3",
+          "SCORE_CATEGORY_aftrekken": "0",
           "SCORE_CATEGORY_optellen": "4"
         }
       }

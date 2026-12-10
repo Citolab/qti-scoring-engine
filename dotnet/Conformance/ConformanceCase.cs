@@ -146,7 +146,7 @@ namespace Citolab.QTI.ScoringEngine.Conformance
             var test = Json["test"] is JsonNode testPath ? load(testPath.GetValue<string>()) : null;
             if (test != null && (Json["addTotalAndCategoryScores"]?.GetValue<bool>() ?? false))
             {
-                test = test.AddTotalAndCategoryScores();
+                test = ScoringEngine.AddTotalAndCategoryScores(test);
             }
 
             var options = new ResponseProcessingScoringsOptions();

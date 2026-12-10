@@ -27,6 +27,7 @@
     <None Include="..\..\fixtures\**\*.xml" Link="Resources\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <!-- the conformance cases, and the code that runs them, shared with the generator -->
     <None Include="..\..\conformance\cases\*.json" Link="Conformance\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\conformance\public-api.json" Link="public-api.json" CopyToOutputDirectory="PreserveNewest" />
     <Compile Include="..\Conformance\ConformanceCase.cs" Link="Conformance\ConformanceCase.cs" />
     <Compile Include="..\Conformance\ExpressionCase.cs" Link="Conformance\ExpressionCase.cs" />
   </ItemGroup>

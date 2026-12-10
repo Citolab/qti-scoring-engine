@@ -105,6 +105,20 @@ A value is compared as text, the way the engine writes it: `"150"` is not `"150.
 Keep a test in the package itself when it checks what no case can: what is logged, a random
 value, or the API of the package.
 
+## The public API
+
+The APIs differ per language, so their tests cannot be cases. `public-api.json` lists what the
+public API of every package does instead: one behaviour per entry, with an `id` and a
+`description`, and under `notIn` the packages it cannot apply to, and why.
+
+Each package runs one test per behaviour that applies to it, named by its `id`, and fails when it
+has no test for one, or has a test for a behaviour that is not listed. To add a behaviour, add it
+to the list and write its test in every package:
+
+- C#: `dotnet/Scoring.Tests/PublicApiTests.cs`
+- TypeScript: `typescript/test/public-api.spec.ts`, for each entry of the package
+- Python: `python/tests/test_public_api.py`
+
 ## Adding or changing a case
 
 1. Put any new XML in `fixtures/` and write the case file, with `"expected": {}`. In an

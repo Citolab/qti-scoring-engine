@@ -614,8 +614,9 @@ namespace Citolab.QTI.ScoringEngine.Helpers
 
                 if (outcomeProcessing == null)
                 {
-                    assessmentTest.Add(new XElement("qti-outcome-processing"));
-                    outcomeProcessing = assessmentTest.FindElementByName("qti-outcome-processing");
+                    // inside the test, in its namespace: added to the document it was a second root
+                    outcomeProcessing = new XElement(assessmentTest.Root.GetDefaultNamespace() + "qti-outcome-processing");
+                    assessmentTest.Root.Add(outcomeProcessing);
                 }
                 outcomeProcessing.Add(testVariableElement.AddDefaultNamespace(assessmentTest.Root.GetDefaultNamespace()));
                 return assessmentTest;

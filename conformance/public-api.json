@@ -1,0 +1,62 @@
+{
+  "description": "What the public API of every package does. Each package runs one test per behaviour, named by its id, and fails when it has no test for one. A behaviour that cannot apply to a package says why under notIn. See conformance/README.md.",
+  "behaviours": [
+    {
+      "id": "takes-parsed-documents",
+      "description": "Scores items and results handed in as parsed documents: XDocument in C#, a DOM Document in TypeScript, an lxml tree in Python."
+    },
+    {
+      "id": "takes-xml-as-text",
+      "description": "Scores items and results handed in as XML text.",
+      "notIn": {
+        "dotnet": "The C# engine takes XDocuments; text is parsed with XDocument.Parse first."
+      }
+    },
+    {
+      "id": "takes-bytes-and-elements",
+      "description": "Scores items and results handed in as bytes, and as an element instead of a document.",
+      "notIn": {
+        "dotnet": "The C# engine takes XDocuments only.",
+        "typescript": "The TypeScript engine takes text or a DOM Document."
+      }
+    },
+    {
+      "id": "leaves-the-documents-handed-in-alone",
+      "description": "Scoring responses and outcomes does not change the items, the test or the results handed in, 2.x documents included: the scored results are new documents."
+    },
+    {
+      "id": "writes-the-scored-result-back-to-xml",
+      "description": "A scored result written as XML and read back holds the same scores."
+    },
+    {
+      "id": "logs-to-the-logger-handed-in",
+      "description": "Tells the logger handed in what it does, such as 'Setting up' each expression."
+    },
+    {
+      "id": "throws-when-the-items-are-missing",
+      "description": "Throws the engine's own error when response processing gets no items."
+    },
+    {
+      "id": "throws-when-the-test-is-missing",
+      "description": "Throws the engine's own error when outcome processing gets no test."
+    },
+    {
+      "id": "adds-total-and-category-scores-as-a-new-document",
+      "description": "AddTotalAndCategoryScores returns a new test, upgraded to QTI 3 when it is 2.x, with SCORE_TOTAL, SCORE_TOTAL_WEIGHTED and the same per category; the test handed in is not changed."
+    },
+    {
+      "id": "parses-xml-with-a-byte-order-mark-and-a-declaration",
+      "description": "Reads XML text that starts with a byte order mark and an XML declaration.",
+      "notIn": {
+        "dotnet": "Parsing is done by XDocument in C#, before the engine gets the document."
+      }
+    },
+    {
+      "id": "throws-on-xml-that-does-not-parse",
+      "description": "Throws the engine's own error on XML text that does not parse.",
+      "notIn": {
+        "dotnet": "Parsing is done by XDocument in C#, which throws an XmlException before the engine gets the document."
+      }
+    }
+  ]
+}
