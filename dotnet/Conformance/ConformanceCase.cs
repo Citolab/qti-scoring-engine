@@ -6,6 +6,7 @@ using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Xml.Linq;
+using Citolab.QTI.ScoringEngine.Helpers;
 using Citolab.QTI.ScoringEngine.Interfaces;
 
 namespace Citolab.QTI.ScoringEngine.Conformance
@@ -143,6 +144,10 @@ namespace Citolab.QTI.ScoringEngine.Conformance
 
             var items = paths("items").Select(load).ToList();
             var test = Json["test"] is JsonNode testPath ? load(testPath.GetValue<string>()) : null;
+            if (test != null && (Json["addTotalAndCategoryScores"]?.GetValue<bool>() ?? false))
+            {
+                test = test.AddTotalAndCategoryScores();
+            }
 
             var options = new ResponseProcessingScoringsOptions();
             if (Json["options"] is JsonObject optionsJson)

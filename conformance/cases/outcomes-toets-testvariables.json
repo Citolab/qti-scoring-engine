@@ -9,6 +9,7 @@
     "2x/OutcomeProcessing/AssessmentResult_Incorrect.xml",
     "2x/OutcomeProcessing/AssessmentResult_Invalid_ItemRef.xml",
     "2x/OutcomeProcessing/AssessmentResult_Manual_Scored.xml",
+    "2x/OutcomeProcessing/AssessmentResult_One_Correct.xml",
     "2x/OutcomeProcessing/AssessmentResult_Update_OutcomeVariable.xml",
     "2x/OutcomeProcessing/AssessmentResult_Update_OutcomeVariable_With_Score.xml"
   ],
@@ -125,6 +126,26 @@
           "SCORE": "0",
           "SCORE_CAT_1": "0",
           "SCORE_CAT_2": "0",
+          "SCORE_CAT_COMBINED": "0"
+        }
+      }
+    },
+    "2x/OutcomeProcessing/AssessmentResult_One_Correct.xml": {
+      "itemResults": {
+        "ITM-SN02945": {
+          "completion_status": "completed",
+          "SCORE": "0"
+        },
+        "ITM-SN02946": {
+          "completion_status": "completed",
+          "SCORE": "1"
+        }
+      },
+      "testResults": {
+        "TST-Test_toets": {
+          "SCORE": "1",
+          "SCORE_CAT_1": "0",
+          "SCORE_CAT_2": "1",
           "SCORE_CAT_COMBINED": "0"
         }
       }

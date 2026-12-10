@@ -9,7 +9,9 @@ import {
   getExpressionFactory,
   loadResource,
   parseElement,
+  parseXml,
 } from './helpers.js';
+import { addTotalAndCategoryScores } from '../src/core/model/assessment-test.js';
 
 /**
  * The conformance cases at the root of the repository, shared with the C# and Python packages.
@@ -21,6 +23,8 @@ interface ScoringCase {
   processing: 'responses' | 'outcomes' | 'both';
   items?: string[];
   test?: string;
+  /** Adds SCORE_TOTAL and the category scores to the test before scoring. */
+  addTotalAndCategoryScores?: boolean;
   /** Result files to score, or candidates whose responses are in the case. */
   results?: string[];
   candidates?: Candidate[];
@@ -141,7 +145,10 @@ function run(conformanceCase: ScoringCase, results?: string[]): Document[] {
   // the fixtures as text, the way most callers pass them
   const assessmentResults = results ?? (conformanceCase.results ?? []).map(loadResource);
   const assessmentItems = (conformanceCase.items ?? []).map(loadResource);
-  const assessmentTest = conformanceCase.test ? loadResource(conformanceCase.test) : null;
+  let assessmentTest: string | Document | null = conformanceCase.test ? loadResource(conformanceCase.test) : null;
+  if (assessmentTest && conformanceCase.addTotalAndCategoryScores) {
+    assessmentTest = addTotalAndCategoryScores(parseXml(assessmentTest));
+  }
   const options = conformanceCase.options ?? null;
   switch (conformanceCase.processing) {
     case 'responses':

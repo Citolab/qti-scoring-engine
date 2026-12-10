@@ -1,0 +1,240 @@
+{
+  "description": "SCORE_TOTAL, SCORE_TOTAL_WEIGHTED and the category scores, added to a test with a category no item result is in, which scores 0.",
+  "processing": "outcomes",
+  "test": "2x/OutcomeProcessing/Test_Toets_With_Unused_Category.xml",
+  "addTotalAndCategoryScores": true,
+  "results": [
+    "2x/OutcomeProcessing/AssessmentResult_Add_OutcomeVariable.xml",
+    "2x/OutcomeProcessing/AssessmentResult_BaseType_Check.xml",
+    "2x/OutcomeProcessing/AssessmentResult_Correct.xml",
+    "2x/OutcomeProcessing/AssessmentResult_Incorrect.xml",
+    "2x/OutcomeProcessing/AssessmentResult_Invalid_ItemRef.xml",
+    "2x/OutcomeProcessing/AssessmentResult_Manual_Scored.xml",
+    "2x/OutcomeProcessing/AssessmentResult_One_Correct.xml",
+    "2x/OutcomeProcessing/AssessmentResult_Update_OutcomeVariable.xml",
+    "2x/OutcomeProcessing/AssessmentResult_Update_OutcomeVariable_With_Score.xml"
+  ],
+  "expected": {
+    "2x/OutcomeProcessing/AssessmentResult_Add_OutcomeVariable.xml": {
+      "itemResults": {
+        "ITM-SN02945": {
+          "completion_status": "completed",
+          "SCORE": "1"
+        },
+        "ITM-SN02946": {
+          "completion_status": "completed",
+          "SCORE": "1"
+        }
+      },
+      "testResults": {
+        "TST-Test_toets": {
+          "SCORE": "1",
+          "SCORE_TOTAL": "2",
+          "SCORE_TOTAL_WEIGHTED": "6",
+          "SCORE_TOTAL__1F": "2",
+          "SCORE_TOTAL_ACET": "2",
+          "SCORE_TOTAL__8072": "0",
+          "SCORE_TOTAL_WEIGHTED__1F": "6",
+          "SCORE_TOTAL_WEIGHTED_ACET": "6",
+          "SCORE_TOTAL_WEIGHTED__8072": "0"
+        }
+      }
+    },
+    "2x/OutcomeProcessing/AssessmentResult_BaseType_Check.xml": {
+      "itemResults": {
+        "ITM-SN02945": {
+          "completion_status": "completed",
+          "SCORE": "1"
+        },
+        "ITM-SN02946": {
+          "completion_status": "completed",
+          "SCORE": "1"
+        }
+      },
+      "testResults": {
+        "TST-Test_toets": {
+          "SCORE": "1",
+          "SCORE_TOTAL": "2",
+          "SCORE_TOTAL_WEIGHTED": "6",
+          "SCORE_TOTAL__1F": "2",
+          "SCORE_TOTAL_ACET": "2",
+          "SCORE_TOTAL__8072": "0",
+          "SCORE_TOTAL_WEIGHTED__1F": "6",
+          "SCORE_TOTAL_WEIGHTED_ACET": "6",
+          "SCORE_TOTAL_WEIGHTED__8072": "0"
+        }
+      }
+    },
+    "2x/OutcomeProcessing/AssessmentResult_Correct.xml": {
+      "itemResults": {
+        "ITM-SN02945": {
+          "completion_status": "completed",
+          "SCORE": "1"
+        },
+        "ITM-SN02946": {
+          "completion_status": "completed",
+          "SCORE": "1"
+        }
+      },
+      "testResults": {
+        "TST-Test_toets": {
+          "SCORE": "1",
+          "SCORE_TOTAL": "2",
+          "SCORE_TOTAL_WEIGHTED": "6",
+          "SCORE_TOTAL__1F": "2",
+          "SCORE_TOTAL_ACET": "2",
+          "SCORE_TOTAL__8072": "0",
+          "SCORE_TOTAL_WEIGHTED__1F": "6",
+          "SCORE_TOTAL_WEIGHTED_ACET": "6",
+          "SCORE_TOTAL_WEIGHTED__8072": "0"
+        }
+      }
+    },
+    "2x/OutcomeProcessing/AssessmentResult_Incorrect.xml": {
+      "itemResults": {
+        "ITM-SN02945": {
+          "completion_status": "completed",
+          "SCORE": "0"
+        },
+        "ITM-SN02946": {
+          "completion_status": "completed",
+          "SCORE": "0"
+        }
+      },
+      "testResults": {
+        "TST-Test_toets": {
+          "SCORE": "0",
+          "SCORE_TOTAL": "0",
+          "SCORE_TOTAL_WEIGHTED": "0",
+          "SCORE_TOTAL__1F": "0",
+          "SCORE_TOTAL_ACET": "0",
+          "SCORE_TOTAL__8072": "0",
+          "SCORE_TOTAL_WEIGHTED__1F": "0",
+          "SCORE_TOTAL_WEIGHTED_ACET": "0",
+          "SCORE_TOTAL_WEIGHTED__8072": "0"
+        }
+      }
+    },
+    "2x/OutcomeProcessing/AssessmentResult_Invalid_ItemRef.xml": {
+      "itemResults": {
+        "ITM-SN02940": {
+          "completion_status": "completed",
+          "SCORE": "1"
+        },
+        "ITM-SN02946": {
+          "completion_status": "completed",
+          "SCORE": "1"
+        }
+      },
+      "testResults": {
+        "TST-Test_toets": {
+          "SCORE": "0",
+          "SCORE_TOTAL": "1",
+          "SCORE_TOTAL_WEIGHTED": "5",
+          "SCORE_TOTAL__1F": "1",
+          "SCORE_TOTAL_ACET": "1",
+          "SCORE_TOTAL__8072": "0",
+          "SCORE_TOTAL_WEIGHTED__1F": "5",
+          "SCORE_TOTAL_WEIGHTED_ACET": "5",
+          "SCORE_TOTAL_WEIGHTED__8072": "0"
+        }
+      }
+    },
+    "2x/OutcomeProcessing/AssessmentResult_Manual_Scored.xml": {
+      "itemResults": {
+        "extendedTextEntry": {
+          "completion_status": "completed",
+          "SCORE": "2"
+        }
+      },
+      "testResults": {
+        "TST-Test_toets": {
+          "SCORE": "0",
+          "SCORE_TOTAL": "0",
+          "SCORE_TOTAL_WEIGHTED": "0",
+          "SCORE_TOTAL__1F": "0",
+          "SCORE_TOTAL_ACET": "0",
+          "SCORE_TOTAL__8072": "0",
+          "SCORE_TOTAL_WEIGHTED__1F": "0",
+          "SCORE_TOTAL_WEIGHTED_ACET": "0",
+          "SCORE_TOTAL_WEIGHTED__8072": "0"
+        }
+      }
+    },
+    "2x/OutcomeProcessing/AssessmentResult_One_Correct.xml": {
+      "itemResults": {
+        "ITM-SN02945": {
+          "completion_status": "completed",
+          "SCORE": "0"
+        },
+        "ITM-SN02946": {
+          "completion_status": "completed",
+          "SCORE": "1"
+        }
+      },
+      "testResults": {
+        "TST-Test_toets": {
+          "SCORE": "0",
+          "SCORE_TOTAL": "1",
+          "SCORE_TOTAL_WEIGHTED": "5",
+          "SCORE_TOTAL__1F": "1",
+          "SCORE_TOTAL_ACET": "1",
+          "SCORE_TOTAL__8072": "0",
+          "SCORE_TOTAL_WEIGHTED__1F": "5",
+          "SCORE_TOTAL_WEIGHTED_ACET": "5",
+          "SCORE_TOTAL_WEIGHTED__8072": "0"
+        }
+      }
+    },
+    "2x/OutcomeProcessing/AssessmentResult_Update_OutcomeVariable.xml": {
+      "itemResults": {
+        "ITM-SN02945": {
+          "completion_status": "completed",
+          "SCORE": "1"
+        },
+        "ITM-SN02946": {
+          "completion_status": "completed",
+          "SCORE": "1"
+        }
+      },
+      "testResults": {
+        "TST-Test_toets": {
+          "SCORE_TOTAL": "2",
+          "SCORE_TOTAL_WEIGHTED": "6",
+          "SCORE": "1",
+          "SCORE_TOTAL__1F": "2",
+          "SCORE_TOTAL_ACET": "2",
+          "SCORE_TOTAL__8072": "0",
+          "SCORE_TOTAL_WEIGHTED__1F": "6",
+          "SCORE_TOTAL_WEIGHTED_ACET": "6",
+          "SCORE_TOTAL_WEIGHTED__8072": "0"
+        }
+      }
+    },
+    "2x/OutcomeProcessing/AssessmentResult_Update_OutcomeVariable_With_Score.xml": {
+      "itemResults": {
+        "ITM-SN02945": {
+          "completion_status": "completed",
+          "SCORE": "1"
+        },
+        "ITM-SN02946": {
+          "completion_status": "completed",
+          "SCORE": "1"
+        }
+      },
+      "testResults": {
+        "TST-Test_toets": {
+          "SCORE": "1",
+          "SCORE_TOTAL": "2",
+          "SCORE_TOTAL_WEIGHTED": "6",
+          "SCORE_TOTAL__1F": "2",
+          "SCORE_TOTAL_ACET": "2",
+          "SCORE_TOTAL__8072": "0",
+          "SCORE_TOTAL_WEIGHTED__1F": "6",
+          "SCORE_TOTAL_WEIGHTED_ACET": "6",
+          "SCORE_TOTAL_WEIGHTED__8072": "0"
+        }
+      }
+    }
+  }
+}

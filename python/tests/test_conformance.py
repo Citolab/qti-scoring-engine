@@ -20,6 +20,7 @@ from helpers import (
 )
 from qti_scoring_engine import (
     ResponseProcessingOptions,
+    add_total_and_category_scores,
     process_outcomes,
     process_responses,
     process_responses_and_outcomes,
@@ -166,7 +167,9 @@ def _run(case: dict[str, Any], results: list[str] | None = None) -> list[etree._
     if results is None:
         results = [_read(path) for path in case.get("results", [])]
     items = [_read(path) for path in case.get("items", [])]
-    test = _read(case["test"]) if "test" in case else None
+    test: str | etree._ElementTree | None = _read(case["test"]) if "test" in case else None
+    if test is not None and case.get("addTotalAndCategoryScores"):
+        test = add_total_and_category_scores(test)
     processing = case.get("processing", "both")
     if processing == "responses":
         return process_responses(items, results, options=_options(case))

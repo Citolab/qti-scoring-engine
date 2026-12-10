@@ -5,7 +5,8 @@
     "30/ResponseProcessing/d3fc4cde-5dc0-451c-b2a5-3df3ba554e3e.xml"
   ],
   "results": [
-    "30/ResponseProcessing/assessmentresult_DOE.xml"
+    "30/ResponseProcessing/assessmentresult_DOE.xml",
+    "30/ResponseProcessing/assessmentresult_DOE_correct.xml"
   ],
   "expected": {
     "30/ResponseProcessing/assessmentresult_DOE.xml": {
@@ -89,6 +90,386 @@
           "completionStatus": "completed",
           "RAWSCORE": "0",
           "SCORE": "0"
+        },
+        "_94fad2c6-48bf-4a6a-83a3-6fbf78c98076": {
+          "completionStatus": "completed"
+        },
+        "_c43da61a-aa9c-4df0-b7f1-28db761c635b": {
+          "completionStatus": "completed"
+        },
+        "_95c2d40c-fb44-4955-8646-41ebec139709": {
+          "completionStatus": "completed"
+        },
+        "_874398cb-eccd-4138-bdfa-f0f21a2a37d6": {
+          "completionStatus": "completed"
+        },
+        "_55e5aed4-36e5-4b07-af0a-57e099caf31b": {
+          "completionStatus": "completed"
+        },
+        "_134a5184-275f-43c4-83e7-b586e2398ecb": {
+          "completionStatus": "completed"
+        },
+        "_67ddf6d5-8e4f-4a4d-99b5-4938149bb8f4": {
+          "completionStatus": "completed"
+        },
+        "_d270a1f7-023e-41d5-950c-67455509377d": {
+          "completionStatus": "completed"
+        },
+        "_94ff62aa-96d1-47e7-a57e-8e6248b73e57": {
+          "completionStatus": "completed"
+        },
+        "_7dc9641d-583b-4690-aaee-c90ed21f987b": {
+          "completionStatus": "completed"
+        },
+        "_6582cb24-5d85-4ab3-ab71-c4fb93c90c6e": {
+          "completionStatus": "completed"
+        },
+        "_8475656e-6034-4817-a5f4-df661daf0470": {
+          "completionStatus": "completed"
+        },
+        "_2e33bc16-9cac-4639-b32d-41a0356120eb": {
+          "completionStatus": "completed"
+        },
+        "_d15cd79d-221c-4219-b0b1-7db38f90d4d3": {
+          "completionStatus": "completed"
+        },
+        "_112d58ee-00e0-4d07-bb70-f1753e36a72c": {
+          "completionStatus": "completed"
+        },
+        "_3cc97163-f60b-44fa-ac63-9c27826dd62c": {
+          "completionStatus": "completed"
+        },
+        "_d9d5427a-05d4-4c04-8e0e-5d71ea6e8bcb": {
+          "completionStatus": "completed"
+        },
+        "_a66bcfa0-8574-452f-ac55-1eb6535d244b": {
+          "completionStatus": "completed"
+        },
+        "_1815905c-5827-4ad9-9ee9-68d7c1335d1a": {
+          "completionStatus": "completed"
+        },
+        "_838344b8-7172-499a-93a2-f60f99d0cd87": {
+          "completionStatus": "completed"
+        },
+        "_55e29e5a-ea62-4c30-84be-cc5d004325f6": {
+          "completionStatus": "completed"
+        },
+        "_79047e89-f1b6-4a2e-a9a3-89e68288238b": {
+          "completionStatus": "completed"
+        },
+        "_c1013885-7cf1-4a4a-91f6-514fb9f8d4ba": {
+          "completionStatus": "completed"
+        },
+        "_f946be15-a91d-4677-aab2-db0f7e4728a1": {
+          "completionStatus": "completed"
+        },
+        "_939d4602-203e-4a08-9d64-e7e330e6b985": {
+          "completionStatus": "completed"
+        },
+        "_2e167d72-3c30-4c36-8e7a-fb5b211bbb8b": {
+          "completionStatus": "completed"
+        },
+        "_b77da061-ee8d-4edb-8ebf-60f76538cd1c": {
+          "completionStatus": "completed"
+        },
+        "_301ddc78-20f1-4c3f-aea0-9131d4feae95": {
+          "completionStatus": "completed"
+        },
+        "_9cc300f8-9b77-49d1-a513-1f73d3b20dbe": {
+          "completionStatus": "completed"
+        },
+        "_5607aaf4-56ff-4868-802b-6be1d18a8329": {
+          "completionStatus": "completed"
+        },
+        "_9b1d463b-8e0c-42ae-a9eb-1dabfe7ed88f": {
+          "completionStatus": "completed"
+        },
+        "_bc27254c-7794-4d63-8dee-eaf8757e713d": {
+          "completionStatus": "completed"
+        },
+        "_7d626326-2911-498f-8874-b2cdcd1a79e8": {
+          "completionStatus": "completed"
+        },
+        "_12791657-5a79-41ac-b35a-f9959a2ab7be": {
+          "completionStatus": "completed"
+        },
+        "_9fe2ec65-43b1-423c-b325-fe6b5c93cfa7": {
+          "completionStatus": "completed"
+        },
+        "_10a42f77-56db-4747-9be1-461459924135": {
+          "completionStatus": "completed"
+        },
+        "_b3df8ce6-8fe0-47f6-8653-34ab9f22e014": {
+          "completionStatus": "completed"
+        },
+        "_ef2d24da-7b0e-458d-8b88-8acba500ba8a": {
+          "completionStatus": "completed"
+        },
+        "_fd6d9770-f0fa-4424-ac1b-36790725113c": {
+          "completionStatus": "completed"
+        },
+        "_af01488a-9952-4cb0-ac48-c36c2acd99de": {
+          "completionStatus": "completed"
+        },
+        "_e2b591db-a310-4e22-accc-246fb5f0b71d": {
+          "completionStatus": "completed"
+        },
+        "_46bc3002-46a5-46b2-ac28-6ffdb4bc5d5e": {
+          "completionStatus": "completed"
+        },
+        "_ae3f675c-7acd-49a6-8a6e-2e38583c06bc": {
+          "completionStatus": "completed"
+        },
+        "_c4070bea-b1db-4323-8182-ee5c5274e783": {
+          "completionStatus": "completed"
+        },
+        "_d0174c9e-a8d9-45af-a2a7-9152aaed164e": {
+          "completionStatus": "completed"
+        },
+        "_409af1a7-45aa-479b-83e1-5e20a7001ac6": {
+          "completionStatus": "completed"
+        },
+        "_a7c2a52b-b371-4179-a35f-a09e3f16e82e": {
+          "completionStatus": "completed"
+        },
+        "_bf015ee0-e733-4c6b-b7ca-88d6e25ce506": {
+          "completionStatus": "completed"
+        },
+        "_3150cabe-0885-4267-ac40-375f106e8d8a": {
+          "completionStatus": "completed"
+        },
+        "_b07c7bdb-5f9c-4b3a-a798-b09b878ff231": {
+          "completionStatus": "completed"
+        },
+        "_c911c5c6-4da4-4625-a2c4-16a6ca30ed6c": {
+          "completionStatus": "completed"
+        },
+        "_4c4f209e-8bf3-4c0f-a021-99181021302f": {
+          "completionStatus": "completed"
+        },
+        "_a0696555-1773-4cde-9489-9ea986121c88": {
+          "completionStatus": "completed"
+        },
+        "_c5195bbf-dd2a-470e-8a49-de207c5f963c": {
+          "completionStatus": "completed"
+        },
+        "_59c2b38b-166f-4c0d-856f-095bfab91bb4": {
+          "completionStatus": "completed"
+        },
+        "_44856544-c76d-4b6f-93f5-664fd6f75df9": {
+          "completionStatus": "completed"
+        },
+        "_c42c5e05-5ae4-454d-9513-ad2e02391a6c": {
+          "completionStatus": "completed"
+        },
+        "_e1cceb5d-80aa-49db-b31f-8169091f2fe8": {
+          "completionStatus": "completed"
+        },
+        "_7c9a611e-d22d-44eb-a48d-6054eb890a73": {
+          "completionStatus": "completed"
+        },
+        "_4b5e2768-26d7-44be-a430-3fa2b190fd54": {
+          "completionStatus": "completed"
+        },
+        "_d8f45be1-39ae-481e-b7ef-7ebb7e2ea212": {
+          "completionStatus": "completed"
+        },
+        "_9ea2bc11-339f-4e62-9c88-b6a46a1d3552": {
+          "completionStatus": "completed"
+        },
+        "_38e4c584-7f55-4209-8775-18e94f1362fe": {
+          "completionStatus": "completed"
+        },
+        "_ca79d71b-5288-4871-8551-5d4e54a754bc": {
+          "completionStatus": "completed"
+        },
+        "_cedb7125-c0be-49f5-9565-4ab0a33483a7": {
+          "completionStatus": "completed"
+        },
+        "_9ecf876e-379f-4b53-aaa3-5aac1c2754f3": {
+          "completionStatus": "completed"
+        },
+        "_ca9a6961-4d2b-44af-b6d2-25dcb5d61a1e": {
+          "completionStatus": "completed"
+        },
+        "_fa35eb19-cf0c-44ef-be9a-33288de79949": {
+          "completionStatus": "completed"
+        },
+        "_0b23f293-9171-45ad-97ca-be0f01cb0c3d": {
+          "completionStatus": "completed"
+        },
+        "_1d0304ec-2ca3-45bc-b9a6-ef6c81b7d0f1": {
+          "completionStatus": "completed"
+        },
+        "_88db1097-d45d-4a95-ab1c-35b723d1e4d9": {
+          "completionStatus": "completed"
+        },
+        "_cdc4389d-e271-4379-90b6-4d046fe51fd2": {
+          "completionStatus": "completed"
+        },
+        "_1998ff83-c1e7-496e-be33-f26187848d65": {
+          "completionStatus": "completed"
+        },
+        "_dc012d8f-076e-4b73-841f-84015fb4cd73": {
+          "completionStatus": "completed"
+        },
+        "_a1362478-c845-410f-913e-b2463ddd4727": {
+          "completionStatus": "completed"
+        },
+        "_0bedd048-020d-491d-8ba8-33cdd9dfcd89": {
+          "completionStatus": "completed"
+        },
+        "_50133614-5a85-4d43-b094-246105561f12": {
+          "completionStatus": "completed"
+        },
+        "_aacfc7b5-df9a-4849-8e3c-778e53eb2d7d": {
+          "completionStatus": "completed"
+        },
+        "_5e93ba32-83de-43fa-8597-676d8cf39731": {
+          "completionStatus": "completed"
+        },
+        "_0560805c-0294-41b1-9425-a3d173dbad71": {
+          "completionStatus": "completed"
+        },
+        "_c75c92a3-9966-4dcb-a2b5-7d73208cd389": {
+          "completionStatus": "completed"
+        },
+        "_74ed2560-a060-4af3-8184-48f7fc0e62fc": {
+          "completionStatus": "completed"
+        },
+        "_f61188c1-b9da-4759-bb31-1a578477d751": {
+          "completionStatus": "completed"
+        },
+        "_b1d49b99-128c-4a03-b0d7-3987c5ccf7dc": {
+          "completionStatus": "completed"
+        },
+        "_c5a027c9-7247-4b2d-ab8d-175fdb405f54": {
+          "completionStatus": "completed"
+        },
+        "_5afc0199-5caf-4b1d-8a8b-86204a1e8dd9": {
+          "completionStatus": "completed"
+        },
+        "_e905b8d0-cf1c-4afc-bca2-c25ecca21ebb": {
+          "completionStatus": "completed"
+        },
+        "_69952d91-f7b8-4ee6-98e5-d29f50a021fe": {
+          "completionStatus": "completed"
+        },
+        "_41b6d2fc-5068-407b-ac15-caa7960f82c9": {
+          "completionStatus": "completed"
+        },
+        "_11a5e774-d638-459d-a405-ac03b95f7bd8": {
+          "completionStatus": "completed"
+        },
+        "_1bce3047-40fe-4db1-86cc-0d665d2c6b30": {
+          "completionStatus": "completed"
+        },
+        "_dee88c38-7535-4757-9240-d7b6e0ffd018": {
+          "completionStatus": "completed"
+        },
+        "_f7e27474-1734-4e12-9d46-211b13285e6c": {
+          "completionStatus": "completed"
+        },
+        "_11a7b0ad-75a3-4d28-976e-31806b9954e8": {
+          "completionStatus": "completed"
+        },
+        "_67f5541f-7b1a-4114-a2dc-3b7c575d0b92": {
+          "completionStatus": "completed"
+        },
+        "_767b8391-e4af-4684-8eab-cf6861a5ea6f": {
+          "completionStatus": "completed"
+        },
+        "_c216f7a5-1acf-43ed-8c66-e03ad3a65827": {
+          "completionStatus": "completed"
+        }
+      },
+      "testResults": {
+        "_2c5fa3d8-7a09-4df3-8e16-3dc4135858d6": {
+          "AFNAME_DATUM": "2024-2-6"
+        }
+      }
+    },
+    "30/ResponseProcessing/assessmentresult_DOE_correct.xml": {
+      "itemResults": {
+        "_ddd07e46-7ca7-410c-9e72-4fa5603851ec": {
+          "completionStatus": "completed"
+        },
+        "_23ca6ea5-5488-4de3-bd51-857ec0681c06": {
+          "completionStatus": "completed"
+        },
+        "_b6e053c9-cf19-4000-89a5-7b8ec9e96972": {
+          "completionStatus": "completed"
+        },
+        "_efaafb53-5fd9-47dd-a88b-3b8dd4ceecc0": {
+          "completionStatus": "completed"
+        },
+        "_ae8a4990-8654-46ff-81f3-7a2aa8ab726e": {
+          "completionStatus": "completed"
+        },
+        "_4ecf0090-6222-4420-9b50-bd2abee174ea": {
+          "completionStatus": "completed"
+        },
+        "_4ee7e6bd-0753-41ba-8ff2-e3797375ea35": {
+          "completionStatus": "completed"
+        },
+        "_b58a7db3-6978-4cfc-9ca2-535e95192fb6": {
+          "completionStatus": "completed"
+        },
+        "_0c881ba6-12fc-4cf0-a3cb-690692d0a8cf": {
+          "completionStatus": "completed"
+        },
+        "_148cc139-2e0e-402f-901f-c3cc953ac6d8": {
+          "completionStatus": "completed"
+        },
+        "_b722062d-87f5-4fd4-9c17-0095907f72a7": {
+          "completionStatus": "completed"
+        },
+        "_b970efc6-6dd5-4951-b38f-c03a19975c60": {
+          "completionStatus": "completed"
+        },
+        "_6fea6606-2360-43f5-a508-60aa18558081": {
+          "completionStatus": "completed"
+        },
+        "_aabab683-c334-42a2-908f-720b5ac4f923": {
+          "completionStatus": "completed"
+        },
+        "_e940db51-51e9-4754-b53e-75717780925e": {
+          "completionStatus": "completed"
+        },
+        "_9dc0647b-53ac-49c5-b0d9-13d198aacee7": {
+          "completionStatus": "completed"
+        },
+        "_7cf264e1-905e-4084-9d3d-553144aabeee": {
+          "completionStatus": "completed"
+        },
+        "_44d91855-7dc7-4d0b-85cf-97e93b76d85d": {
+          "completionStatus": "completed"
+        },
+        "_3b9ac418-273a-45e3-bf05-65150fad6b6b": {
+          "completionStatus": "completed"
+        },
+        "_8402112a-594b-4ff9-9548-109df9646e69": {
+          "completionStatus": "completed"
+        },
+        "_8b1611b3-4490-402b-8e86-2012672ddec1": {
+          "completionStatus": "completed"
+        },
+        "_28bdd40d-711c-4e03-80d0-ba383e987c68": {
+          "completionStatus": "completed"
+        },
+        "_2a01c01c-b685-46e2-bf40-e8dcf268eb27": {
+          "completionStatus": "completed"
+        },
+        "_3941bad3-c868-4c98-a71e-bc614d6a6343": {
+          "completionStatus": "completed"
+        },
+        "_48a1b38c-0cce-4a28-b495-0de798159e10": {
+          "completionStatus": "completed"
+        },
+        "_d3fc4cde-5dc0-451c-b2a5-3df3ba554e3e": {
+          "completionStatus": "completed",
+          "RAWSCORE": "1",
+          "SCORE": "1"
         },
         "_94fad2c6-48bf-4a6a-83a3-6fbf78c98076": {
           "completionStatus": "completed"

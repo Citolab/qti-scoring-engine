@@ -8,7 +8,8 @@
     "2x/ResponseProcessing/AssessmentResult_Add_OutcomeVariable.xml",
     "2x/ResponseProcessing/AssessmentResult_Multiple_Responses_01.xml",
     "2x/ResponseProcessing/AssessmentResult_Multiple_Responses_02.xml",
-    "2x/ResponseProcessing/AssessmentResult_Update_OutcomeVariable.xml"
+    "2x/ResponseProcessing/AssessmentResult_Update_OutcomeVariable.xml",
+    "2x/ResponseProcessing/AssessmentResult_Update_OutcomeVariable_Response_A.xml"
   ],
   "expected": {
     "2x/ResponseProcessing/AssessmentResult_Add_OutcomeVariable.xml": {
@@ -47,6 +48,18 @@
         "ITM-50066": {
           "completion_status": "completed",
           "SCORE": "1"
+        }
+      }
+    },
+    "2x/ResponseProcessing/AssessmentResult_Update_OutcomeVariable_Response_A.xml": {
+      "itemResults": {
+        "ITM-50069": {
+          "completion_status": "completed",
+          "SCORE": "2"
+        },
+        "ITM-50066": {
+          "completion_status": "completed",
+          "SCORE": "0"
         }
       }
     }

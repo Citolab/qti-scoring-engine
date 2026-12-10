@@ -1,0 +1,25 @@
+{
+  "description": "A response compared with qti-equal, in a result from a paper session.",
+  "processing": "responses",
+  "items": [
+    "2x/ResponseProcessing/ITM-equal.xml"
+  ],
+  "results": [
+    "2x/ResponseProcessing/AssessmentResult_DST_pap.xml"
+  ],
+  "expected": {
+    "2x/ResponseProcessing/AssessmentResult_DST_pap.xml": {
+      "itemResults": {
+        "ITM-equal": {
+          "completionStatus": "completed",
+          "SCORE": "1"
+        }
+      },
+      "testResults": {
+        "TST-DST2024_pap_v1_test": {
+          "AFNAME_DATUM": "2024-2-6"
+        }
+      }
+    }
+  }
+}

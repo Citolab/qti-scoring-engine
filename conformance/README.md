@@ -25,6 +25,7 @@ One JSON file per case in [`cases/`](cases). Paths are relative to [`fixtures/`]
 | `processing` | `responses` (the items), `outcomes` (the test) or `both`. |
 | `items` | The assessment items. Needed for `responses` and `both`. |
 | `test` | The assessment test. Needed for `outcomes` and `both`. |
+| `addTotalAndCategoryScores` | Optional: `true` adds `SCORE_TOTAL`, `SCORE_TOTAL_WEIGHTED` and the same per category to the test first, as `AddTotalAndCategoryScores` does. |
 | `results` | The assessment results to score, in order. |
 | `options` | Optional: `stripAlphanumericsFromNumericResponses` and `qtiContextFields`, as the engines take them. |
 | `expected` | Written by the generator; do not edit it by hand. |

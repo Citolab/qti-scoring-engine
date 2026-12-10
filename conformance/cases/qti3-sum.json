@@ -6,7 +6,9 @@
   ],
   "results": [
     "30/ResponseProcessing/sum_result.xml",
-    "30/ResponseProcessing/sum_result_2.xml"
+    "30/ResponseProcessing/sum_result_2.xml",
+    "30/ResponseProcessing/sum_result_3_correct.xml",
+    "30/ResponseProcessing/sum_result_0_correct.xml"
   ],
   "expected": {
     "30/ResponseProcessing/sum_result.xml": {
@@ -43,6 +45,44 @@
       "testResults": {
         "_8c1512a5-95f0-422e-a4b8-5a399f424606": {
           "SCORE": "34",
+          "MAXSCORE": "231"
+        }
+      }
+    },
+    "30/ResponseProcessing/sum_result_3_correct.xml": {
+      "itemResults": {
+        "_sum": {
+          "RAWSCORE_RESPONSE2": "1",
+          "RAWSCORE_RESPONSE3": "1",
+          "RAWSCORE_RESPONSE4": "1",
+          "SCORE": "0",
+          "MAXSCORE": "4",
+          "RAWSCORE_RESPONSE1": "0",
+          "completionStatus": "completed"
+        }
+      },
+      "testResults": {
+        "_123": {
+          "SCORE": "36",
+          "MAXSCORE": "231"
+        }
+      }
+    },
+    "30/ResponseProcessing/sum_result_0_correct.xml": {
+      "itemResults": {
+        "_sum": {
+          "RAWSCORE_RESPONSE2": "0",
+          "RAWSCORE_RESPONSE3": "0",
+          "RAWSCORE_RESPONSE4": "0",
+          "SCORE": "0",
+          "MAXSCORE": "4",
+          "RAWSCORE_RESPONSE1": "0",
+          "completionStatus": "completed"
+        }
+      },
+      "testResults": {
+        "_123": {
+          "SCORE": "36",
           "MAXSCORE": "231"
         }
       }
