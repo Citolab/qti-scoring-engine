@@ -1,6 +1,6 @@
 [project]
 name = "citolab-qti-scoring-engine"
-version = "1.7.0"
+version = "1.7.1"
 description = "Scores QTI assessment results: response processing of QTI 2.x and 3.0 items and outcome processing of tests. Python port of Citolab.QTI.ScoringEngine."
 readme = "README.md"
 license = "MIT"

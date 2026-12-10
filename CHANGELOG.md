@@ -3,7 +3,7 @@
 The NuGet, npm and PyPI packages are released together, under one version. Each entry covers
 all three unless it names one.
 
-## Unreleased
+## 1.7.1 (2026-12-10)
 
 - Fixed (C#): an integer compared by `qti-match`, `qti-contains`, `qti-delete` or a
   `qti-map-response` mapping was read without its sign and with the culture of the machine, so
