@@ -3,6 +3,15 @@
 The NuGet, npm and PyPI packages are released together, under one version. Each entry covers
 all three unless it names one.
 
+## Unreleased
+
+- Fixed (C#): an integer compared by `qti-match`, `qti-contains`, `qti-delete` or a
+  `qti-map-response` mapping was read without its sign and with the culture of the machine, so
+  `-1` never matched `-1`, and `1.0` did not match `1` on a machine with a decimal comma. It now
+  reads as in the TypeScript and Python packages, which already did this.
+- The number tests of the TypeScript and Python packages are conformance cases now
+  (`numbers.json`, `expressions-numbers.json`), so the C# package runs them too.
+
 ## 1.7.0 (2026-12-10)
 
 ### Added

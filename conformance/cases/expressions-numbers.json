@@ -1,0 +1,162 @@
+{
+  "description": "Numbers in expressions as the C# engine handles them (.NET 9): rounding, truncating to int, reading integers and float arithmetic.",
+  "processing": "expressions",
+  "expressions": [
+    {
+      "description": "qti-round-to rounds 2.5 half away from zero to 0 decimal places",
+      "expression": "<qti-round-to figures='0' rounding-mode='decimalPlaces'><qti-base-value base-type='float'>2.5</qti-base-value></qti-round-to>",
+      "expected": {
+        "baseType": "float",
+        "value": "3"
+      }
+    },
+    {
+      "description": "qti-round-to rounds -2.5 half away from zero to 0 decimal places",
+      "expression": "<qti-round-to figures='0' rounding-mode='decimalPlaces'><qti-base-value base-type='float'>-2.5</qti-base-value></qti-round-to>",
+      "expected": {
+        "baseType": "float",
+        "value": "-3"
+      }
+    },
+    {
+      "description": "qti-round-to rounds 1.235 half away from zero to 2 decimal places",
+      "expression": "<qti-round-to figures='2' rounding-mode='decimalPlaces'><qti-base-value base-type='float'>1.235</qti-base-value></qti-round-to>",
+      "expected": {
+        "baseType": "float",
+        "value": "1.24"
+      }
+    },
+    {
+      "description": "qti-round-to rounds 1.005 to 3 significant figures on the decimal value",
+      "expression": "<qti-round-to figures='3' rounding-mode='significantFigures'><qti-base-value base-type='float'>1.005</qti-base-value></qti-round-to>",
+      "expected": {
+        "baseType": "float",
+        "value": "1.01"
+      }
+    },
+    {
+      "description": "qti-round-to rounds 3.175 to 3 significant figures on the decimal value",
+      "expression": "<qti-round-to figures='3' rounding-mode='significantFigures'><qti-base-value base-type='float'>3.175</qti-base-value></qti-round-to>",
+      "expected": {
+        "baseType": "float",
+        "value": "3.18"
+      }
+    },
+    {
+      "description": "qti-round-to rounds 3.1749 to 3 significant figures on the decimal value",
+      "expression": "<qti-round-to figures='3' rounding-mode='significantFigures'><qti-base-value base-type='float'>3.1749</qti-base-value></qti-round-to>",
+      "expected": {
+        "baseType": "float",
+        "value": "3.17"
+      }
+    },
+    {
+      "description": "qti-round-to rounds -1234.5 to 2 significant figures on the decimal value",
+      "expression": "<qti-round-to figures='2' rounding-mode='significantFigures'><qti-base-value base-type='float'>-1234.5</qti-base-value></qti-round-to>",
+      "expected": {
+        "baseType": "float",
+        "value": "-1200"
+      }
+    },
+    {
+      "description": "qti-truncate of 3.7 casts like (int) in .NET 9",
+      "expression": "<qti-truncate><qti-base-value base-type='float'>3.7</qti-base-value></qti-truncate>",
+      "expected": {
+        "baseType": "integer",
+        "value": "3"
+      }
+    },
+    {
+      "description": "qti-truncate of -3.7 casts like (int) in .NET 9",
+      "expression": "<qti-truncate><qti-base-value base-type='float'>-3.7</qti-base-value></qti-truncate>",
+      "expected": {
+        "baseType": "integer",
+        "value": "-3"
+      }
+    },
+    {
+      "description": "qti-truncate of 2147483647.9 casts like (int) in .NET 9",
+      "expression": "<qti-truncate><qti-base-value base-type='float'>2147483647.9</qti-base-value></qti-truncate>",
+      "expected": {
+        "baseType": "integer",
+        "value": "2147483647"
+      }
+    },
+    {
+      "description": "qti-truncate of 1e10 casts like (int) in .NET 9",
+      "expression": "<qti-truncate><qti-base-value base-type='float'>1e10</qti-base-value></qti-truncate>",
+      "expected": {
+        "baseType": "integer",
+        "value": "2147483647"
+      }
+    },
+    {
+      "description": "qti-truncate of -1e10 casts like (int) in .NET 9",
+      "expression": "<qti-truncate><qti-base-value base-type='float'>-1e10</qti-base-value></qti-truncate>",
+      "expected": {
+        "baseType": "integer",
+        "value": "-2147483648"
+      }
+    },
+    {
+      "description": "qti-truncate of Infinity casts like (int) in .NET 9",
+      "expression": "<qti-truncate><qti-base-value base-type='float'>Infinity</qti-base-value></qti-truncate>",
+      "expected": {
+        "baseType": "integer",
+        "value": "2147483647"
+      }
+    },
+    {
+      "description": "qti-truncate of -Infinity casts like (int) in .NET 9",
+      "expression": "<qti-truncate><qti-base-value base-type='float'>-Infinity</qti-base-value></qti-truncate>",
+      "expected": {
+        "baseType": "integer",
+        "value": "-2147483648"
+      }
+    },
+    {
+      "description": "qti-truncate of NaN casts like (int) in .NET 9",
+      "expression": "<qti-truncate><qti-base-value base-type='float'>NaN</qti-base-value></qti-truncate>",
+      "expected": {
+        "baseType": "integer",
+        "value": "0"
+      }
+    },
+    {
+      "description": "qti-match reads the integer 1.0",
+      "expression": "<qti-match><qti-base-value base-type='integer'>1.0</qti-base-value><qti-base-value base-type='integer'>1</qti-base-value></qti-match>",
+      "expected": true
+    },
+    {
+      "description": "qti-match reads the integer -1",
+      "expression": "<qti-match><qti-base-value base-type='integer'>-1</qti-base-value><qti-base-value base-type='integer'>-1</qti-base-value></qti-match>",
+      "expected": true
+    },
+    {
+      "description": "qti-match reads the integer 1.5",
+      "expression": "<qti-match><qti-base-value base-type='integer'>1.5</qti-base-value><qti-base-value base-type='integer'>1</qti-base-value></qti-match>",
+      "expected": false
+    },
+    {
+      "description": "qti-sum adds 0.1 and 0.2 up to 0.3 in float",
+      "expression": "<qti-sum><qti-base-value base-type='float'>0.1</qti-base-value><qti-base-value base-type='float'>0.2</qti-base-value></qti-sum>",
+      "expected": {
+        "baseType": "float",
+        "value": "0.3"
+      }
+    },
+    {
+      "description": "qti-equal finds 0.1 + 0.2 equal to 0.3",
+      "expression": "<qti-equal tolerance-mode='exact'><qti-sum><qti-base-value base-type='float'>0.1</qti-base-value><qti-base-value base-type='float'>0.2</qti-base-value></qti-sum><qti-base-value base-type='float'>0.3</qti-base-value></qti-equal>",
+      "expected": true
+    },
+    {
+      "description": "qti-product keeps the float precision of 3.14159265358979",
+      "expression": "<qti-product><qti-base-value base-type='float'>3.14159265358979</qti-base-value><qti-base-value base-type='float'>1</qti-base-value></qti-product>",
+      "expected": {
+        "baseType": "float",
+        "value": "3.14159265358979"
+      }
+    }
+  ]
+}

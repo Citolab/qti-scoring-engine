@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Numbers as the C# engine writes and reads them (.NET 9, InvariantCulture), for conformance/cases/numbers.json.
+  WRITTEN_nn: a float outcome set from a base value, written like float.ToString("0.############").
+  SUM_0_1_AND_0_2: 0.1 + 0.2 in float. PI and LARGE: a float product, written as the shortest text of the float.
+  RESPONSE_SUM: how a float response is read, like float.TryParse(NumberStyles.Float).
+-->
+<qti-assessment-item xmlns="http://www.imsglobal.org/xsd/imsqtiasi_v3p0" identifier="ITM-NUMBERS" title="numbers" adaptive="false" time-dependent="false">
+  <qti-response-declaration identifier="RESPONSE" cardinality="single" base-type="float"/>
+  <qti-outcome-declaration identifier="WRITTEN_01" cardinality="single" base-type="float"/>
+  <qti-outcome-declaration identifier="WRITTEN_02" cardinality="single" base-type="float"/>
+  <qti-outcome-declaration identifier="WRITTEN_03" cardinality="single" base-type="float"/>
+  <qti-outcome-declaration identifier="WRITTEN_04" cardinality="single" base-type="float"/>
+  <qti-outcome-declaration identifier="WRITTEN_05" cardinality="single" base-type="float"/>
+  <qti-outcome-declaration identifier="WRITTEN_06" cardinality="single" base-type="float"/>
+  <qti-outcome-declaration identifier="WRITTEN_07" cardinality="single" base-type="float"/>
+  <qti-outcome-declaration identifier="WRITTEN_08" cardinality="single" base-type="float"/>
+  <qti-outcome-declaration identifier="WRITTEN_09" cardinality="single" base-type="float"/>
+  <qti-outcome-declaration identifier="WRITTEN_10" cardinality="single" base-type="float"/>
+  <qti-outcome-declaration identifier="WRITTEN_11" cardinality="single" base-type="float"/>
+  <qti-outcome-declaration identifier="WRITTEN_12" cardinality="single" base-type="float"/>
+  <qti-outcome-declaration identifier="WRITTEN_13" cardinality="single" base-type="float"/>
+  <qti-outcome-declaration identifier="SUM_0_1_AND_0_2" cardinality="single" base-type="float"/>
+  <qti-outcome-declaration identifier="PI" cardinality="single" base-type="float"/>
+  <qti-outcome-declaration identifier="LARGE" cardinality="single" base-type="float"/>
+  <qti-outcome-declaration identifier="RESPONSE_SUM" cardinality="single" base-type="float"/>
+  <qti-item-body/>
+  <qti-response-processing>
+    <!-- 0.1 -->
+    <qti-set-outcome-value identifier="WRITTEN_01"><qti-base-value base-type="float">0.1</qti-base-value></qti-set-outcome-value>
+    <!-- 0.3 -->
+    <qti-set-outcome-value identifier="WRITTEN_02"><qti-base-value base-type="float">0.3</qti-base-value></qti-set-outcome-value>
+    <!-- 1.5 -->
+    <qti-set-outcome-value identifier="WRITTEN_03"><qti-base-value base-type="float">1.5</qti-base-value></qti-set-outcome-value>
+    <!-- 2 -->
+    <qti-set-outcome-value identifier="WRITTEN_04"><qti-base-value base-type="float">2</qti-base-value></qti-set-outcome-value>
+    <!-- 1234567.8 -->
+    <qti-set-outcome-value identifier="WRITTEN_05"><qti-base-value base-type="float">1234567.8</qti-base-value></qti-set-outcome-value>
+    <!-- 12345678 -->
+    <qti-set-outcome-value identifier="WRITTEN_06"><qti-base-value base-type="float">12345678</qti-base-value></qti-set-outcome-value>
+    <!-- 0.000001 -->
+    <qti-set-outcome-value identifier="WRITTEN_07"><qti-base-value base-type="float">0.000001</qti-base-value></qti-set-outcome-value>
+    <!-- 1e-7 -->
+    <qti-set-outcome-value identifier="WRITTEN_08"><qti-base-value base-type="float">1e-7</qti-base-value></qti-set-outcome-value>
+    <!-- 0.30000000000000004 -->
+    <qti-set-outcome-value identifier="WRITTEN_09"><qti-base-value base-type="float">0.30000000000000004</qti-base-value></qti-set-outcome-value>
+    <!-- 3.14159265358979 -->
+    <qti-set-outcome-value identifier="WRITTEN_10"><qti-base-value base-type="float">3.14159265358979</qti-base-value></qti-set-outcome-value>
+    <!-- -0.5 -->
+    <qti-set-outcome-value identifier="WRITTEN_11"><qti-base-value base-type="float">-0.5</qti-base-value></qti-set-outcome-value>
+    <!-- 1e20 -->
+    <qti-set-outcome-value identifier="WRITTEN_12"><qti-base-value base-type="float">1e20</qti-base-value></qti-set-outcome-value>
+    <!-- 100.25 -->
+    <qti-set-outcome-value identifier="WRITTEN_13"><qti-base-value base-type="float">100.25</qti-base-value></qti-set-outcome-value>
+    <qti-set-outcome-value identifier="SUM_0_1_AND_0_2">
+      <qti-sum><qti-base-value base-type="float">0.1</qti-base-value><qti-base-value base-type="float">0.2</qti-base-value></qti-sum>
+    </qti-set-outcome-value>
+    <qti-set-outcome-value identifier="PI">
+      <qti-product><qti-base-value base-type="float">3.14159265358979</qti-base-value><qti-base-value base-type="float">1</qti-base-value></qti-product>
+    </qti-set-outcome-value>
+    <qti-set-outcome-value identifier="LARGE">
+      <qti-product><qti-base-value base-type="float">1234567.8</qti-base-value><qti-base-value base-type="float">1</qti-base-value></qti-product>
+    </qti-set-outcome-value>
+    <qti-set-outcome-value identifier="RESPONSE_SUM">
+      <qti-sum><qti-variable identifier="RESPONSE"/><qti-base-value base-type="float">0</qti-base-value></qti-sum>
+    </qti-set-outcome-value>
+  </qti-response-processing>
+</qti-assessment-item>

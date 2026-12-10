@@ -1,0 +1,324 @@
+{
+  "description": "Numbers written and read as the C# engine does (.NET 9, InvariantCulture): float outcomes, a float sum and product, and float responses.",
+  "processing": "responses",
+  "items": [
+    "30/ResponseProcessing/numbers.xml"
+  ],
+  "candidates": [
+    {
+      "description": "reads the response \"2\"",
+      "responses": {
+        "ITM-NUMBERS": {
+          "RESPONSE": {
+            "baseType": "float",
+            "cardinality": "single",
+            "value": "2"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "ITM-NUMBERS": {
+            "WRITTEN_01": "0.1",
+            "WRITTEN_02": "0.3",
+            "WRITTEN_03": "1.5",
+            "WRITTEN_04": "2",
+            "WRITTEN_05": "1234568",
+            "WRITTEN_06": "12345680",
+            "WRITTEN_07": "0.000001",
+            "WRITTEN_08": "0.0000001",
+            "WRITTEN_09": "0.3",
+            "WRITTEN_10": "3.141593",
+            "WRITTEN_11": "-0.5",
+            "WRITTEN_12": "100000000000000000000",
+            "WRITTEN_13": "100.25",
+            "SUM_0_1_AND_0_2": "0.3",
+            "PI": "3.141593",
+            "LARGE": "1234568",
+            "RESPONSE_SUM": "2"
+          }
+        }
+      }
+    },
+    {
+      "description": "reads the response \"  2 \"",
+      "responses": {
+        "ITM-NUMBERS": {
+          "RESPONSE": {
+            "baseType": "float",
+            "cardinality": "single",
+            "value": "  2 "
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "ITM-NUMBERS": {
+            "WRITTEN_01": "0.1",
+            "WRITTEN_02": "0.3",
+            "WRITTEN_03": "1.5",
+            "WRITTEN_04": "2",
+            "WRITTEN_05": "1234568",
+            "WRITTEN_06": "12345680",
+            "WRITTEN_07": "0.000001",
+            "WRITTEN_08": "0.0000001",
+            "WRITTEN_09": "0.3",
+            "WRITTEN_10": "3.141593",
+            "WRITTEN_11": "-0.5",
+            "WRITTEN_12": "100000000000000000000",
+            "WRITTEN_13": "100.25",
+            "SUM_0_1_AND_0_2": "0.3",
+            "PI": "3.141593",
+            "LARGE": "1234568",
+            "RESPONSE_SUM": "2"
+          }
+        }
+      }
+    },
+    {
+      "description": "reads the response \".5\"",
+      "responses": {
+        "ITM-NUMBERS": {
+          "RESPONSE": {
+            "baseType": "float",
+            "cardinality": "single",
+            "value": ".5"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "ITM-NUMBERS": {
+            "WRITTEN_01": "0.1",
+            "WRITTEN_02": "0.3",
+            "WRITTEN_03": "1.5",
+            "WRITTEN_04": "2",
+            "WRITTEN_05": "1234568",
+            "WRITTEN_06": "12345680",
+            "WRITTEN_07": "0.000001",
+            "WRITTEN_08": "0.0000001",
+            "WRITTEN_09": "0.3",
+            "WRITTEN_10": "3.141593",
+            "WRITTEN_11": "-0.5",
+            "WRITTEN_12": "100000000000000000000",
+            "WRITTEN_13": "100.25",
+            "SUM_0_1_AND_0_2": "0.3",
+            "PI": "3.141593",
+            "LARGE": "1234568",
+            "RESPONSE_SUM": "0.5"
+          }
+        }
+      }
+    },
+    {
+      "description": "reads the response \"5.\"",
+      "responses": {
+        "ITM-NUMBERS": {
+          "RESPONSE": {
+            "baseType": "float",
+            "cardinality": "single",
+            "value": "5."
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "ITM-NUMBERS": {
+            "WRITTEN_01": "0.1",
+            "WRITTEN_02": "0.3",
+            "WRITTEN_03": "1.5",
+            "WRITTEN_04": "2",
+            "WRITTEN_05": "1234568",
+            "WRITTEN_06": "12345680",
+            "WRITTEN_07": "0.000001",
+            "WRITTEN_08": "0.0000001",
+            "WRITTEN_09": "0.3",
+            "WRITTEN_10": "3.141593",
+            "WRITTEN_11": "-0.5",
+            "WRITTEN_12": "100000000000000000000",
+            "WRITTEN_13": "100.25",
+            "SUM_0_1_AND_0_2": "0.3",
+            "PI": "3.141593",
+            "LARGE": "1234568",
+            "RESPONSE_SUM": "5"
+          }
+        }
+      }
+    },
+    {
+      "description": "reads the response \"NaN\"",
+      "responses": {
+        "ITM-NUMBERS": {
+          "RESPONSE": {
+            "baseType": "float",
+            "cardinality": "single",
+            "value": "NaN"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "ITM-NUMBERS": {
+            "WRITTEN_01": "0.1",
+            "WRITTEN_02": "0.3",
+            "WRITTEN_03": "1.5",
+            "WRITTEN_04": "2",
+            "WRITTEN_05": "1234568",
+            "WRITTEN_06": "12345680",
+            "WRITTEN_07": "0.000001",
+            "WRITTEN_08": "0.0000001",
+            "WRITTEN_09": "0.3",
+            "WRITTEN_10": "3.141593",
+            "WRITTEN_11": "-0.5",
+            "WRITTEN_12": "100000000000000000000",
+            "WRITTEN_13": "100.25",
+            "SUM_0_1_AND_0_2": "0.3",
+            "PI": "3.141593",
+            "LARGE": "1234568",
+            "RESPONSE_SUM": "NaN"
+          }
+        }
+      }
+    },
+    {
+      "description": "reads the response \"Infinity\"",
+      "responses": {
+        "ITM-NUMBERS": {
+          "RESPONSE": {
+            "baseType": "float",
+            "cardinality": "single",
+            "value": "Infinity"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "ITM-NUMBERS": {
+            "WRITTEN_01": "0.1",
+            "WRITTEN_02": "0.3",
+            "WRITTEN_03": "1.5",
+            "WRITTEN_04": "2",
+            "WRITTEN_05": "1234568",
+            "WRITTEN_06": "12345680",
+            "WRITTEN_07": "0.000001",
+            "WRITTEN_08": "0.0000001",
+            "WRITTEN_09": "0.3",
+            "WRITTEN_10": "3.141593",
+            "WRITTEN_11": "-0.5",
+            "WRITTEN_12": "100000000000000000000",
+            "WRITTEN_13": "100.25",
+            "SUM_0_1_AND_0_2": "0.3",
+            "PI": "3.141593",
+            "LARGE": "1234568",
+            "RESPONSE_SUM": "Infinity"
+          }
+        }
+      }
+    },
+    {
+      "description": "reads the response \"1,5\"",
+      "responses": {
+        "ITM-NUMBERS": {
+          "RESPONSE": {
+            "baseType": "float",
+            "cardinality": "single",
+            "value": "1,5"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "ITM-NUMBERS": {
+            "WRITTEN_01": "0.1",
+            "WRITTEN_02": "0.3",
+            "WRITTEN_03": "1.5",
+            "WRITTEN_04": "2",
+            "WRITTEN_05": "1234568",
+            "WRITTEN_06": "12345680",
+            "WRITTEN_07": "0.000001",
+            "WRITTEN_08": "0.0000001",
+            "WRITTEN_09": "0.3",
+            "WRITTEN_10": "3.141593",
+            "WRITTEN_11": "-0.5",
+            "WRITTEN_12": "100000000000000000000",
+            "WRITTEN_13": "100.25",
+            "SUM_0_1_AND_0_2": "0.3",
+            "PI": "3.141593",
+            "LARGE": "1234568",
+            "RESPONSE_SUM": "0"
+          }
+        }
+      }
+    },
+    {
+      "description": "reads the response \"12 euro\"",
+      "responses": {
+        "ITM-NUMBERS": {
+          "RESPONSE": {
+            "baseType": "float",
+            "cardinality": "single",
+            "value": "12 euro"
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "ITM-NUMBERS": {
+            "WRITTEN_01": "0.1",
+            "WRITTEN_02": "0.3",
+            "WRITTEN_03": "1.5",
+            "WRITTEN_04": "2",
+            "WRITTEN_05": "1234568",
+            "WRITTEN_06": "12345680",
+            "WRITTEN_07": "0.000001",
+            "WRITTEN_08": "0.0000001",
+            "WRITTEN_09": "0.3",
+            "WRITTEN_10": "3.141593",
+            "WRITTEN_11": "-0.5",
+            "WRITTEN_12": "100000000000000000000",
+            "WRITTEN_13": "100.25",
+            "SUM_0_1_AND_0_2": "0.3",
+            "PI": "3.141593",
+            "LARGE": "1234568",
+            "RESPONSE_SUM": "0"
+          }
+        }
+      }
+    },
+    {
+      "description": "reads the response \"\"",
+      "responses": {
+        "ITM-NUMBERS": {
+          "RESPONSE": {
+            "baseType": "float",
+            "cardinality": "single",
+            "value": ""
+          }
+        }
+      },
+      "expected": {
+        "itemResults": {
+          "ITM-NUMBERS": {
+            "WRITTEN_01": "0.1",
+            "WRITTEN_02": "0.3",
+            "WRITTEN_03": "1.5",
+            "WRITTEN_04": "2",
+            "WRITTEN_05": "1234568",
+            "WRITTEN_06": "12345680",
+            "WRITTEN_07": "0.000001",
+            "WRITTEN_08": "0.0000001",
+            "WRITTEN_09": "0.3",
+            "WRITTEN_10": "3.141593",
+            "WRITTEN_11": "-0.5",
+            "WRITTEN_12": "100000000000000000000",
+            "WRITTEN_13": "100.25",
+            "SUM_0_1_AND_0_2": "0.3",
+            "PI": "3.141593",
+            "LARGE": "1234568",
+            "RESPONSE_SUM": "0"
+          }
+        }
+      }
+    }
+  ]
+}

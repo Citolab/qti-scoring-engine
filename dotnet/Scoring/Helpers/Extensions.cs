@@ -232,10 +232,14 @@ namespace Citolab.QTI.ScoringEngine.Helpers
             return result.ToString();
         }
 
+        /// <summary>
+        /// Reads an integer: an optional sign, digits and a fraction of zeros (1.0), the same on
+        /// every machine.
+        /// </summary>
         internal static bool TryParseInt(this string value, out Single result)
         {
-            var style = NumberStyles.AllowDecimalPoint;
-            var culture = CultureInfo.CurrentCulture;
+            var style = NumberStyles.Integer | NumberStyles.AllowDecimalPoint;
+            var culture = CultureInfo.InvariantCulture;
             if (int.TryParse(value, style, culture, out var intValue))
             {
                 result = intValue;
