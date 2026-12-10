@@ -56,7 +56,10 @@ same scoring everywhere. To release:
    python3 scripts/version.py 1.8.0
    ```
 
-2. Commit, then push a tag with that version:
+2. Commit. Before the first release, or after changing the npm settings, check that npm still
+   trusts the workflow to publish: Actions > TypeScript > Run workflow. It publishes nothing.
+
+3. Push a tag with that version:
 
    ```bash
    git tag v1.8.0 && git push origin v1.8.0
